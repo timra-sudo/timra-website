@@ -1,0 +1,7 @@
+---
+import Page from '../Page.astro';
+import { routes } from '../lib/pages.mjs';
+
+const home = routes.find(({ path }) => path === '/');
+---
+<Page page={home} />

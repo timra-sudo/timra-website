@@ -1,0 +1,14 @@
+{
+  "slug": "automate-invoice-reminders",
+  "title": "How to automate overdue invoice reminders",
+  "description": "Design a small-business invoice reminder workflow that respects paid, partly paid and disputed invoices.",
+  "category": "Invoice follow-up",
+  "date": "2026-11-29",
+  "summary": "Use the accounting record as the source of truth. Recheck each invoice before sending and route disputes, partial payments and unclear records to a human.",
+  "sections": [
+    { "title": "Write down who should receive a reminder", "body": ["Define when an invoice becomes eligible, who receives the message and which statuses suppress it. Use an approved billing contact and include the minimum reference information needed to recognise the invoice.", "Specify how credit notes, partial payments and disputed items are handled with the person responsible for the accounts."] },
+    { "title": "Start with a draft queue", "body": ["Generate sample reminders into a queue the owner can review. Include the invoice reference, the reason it qualified and a link back to the accounting record where appropriate.", "Test a payment recorded between the first check and the scheduled send. Recheck status immediately before sending and record each sent reminder to prevent duplicates."] },
+    { "title": "Track the work still done by hand", "body": ["Compare time to prepare and check a batch before and after introducing the workflow. Include time spent on mismatches and replies in the comparison.", "Keep a named person responsible for pausing the workflow and resolving a bad record. Run a small pilot with approved examples before expanding it."] }
+  ],
+  "service": "invoice-follow-up-automation"
+}

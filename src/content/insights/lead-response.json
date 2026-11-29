@@ -1,0 +1,14 @@
+{
+  "slug": "automate-lead-follow-up",
+  "title": "How to automate lead follow-up for a small service business",
+  "description": "Set up a reliable lead follow-up workflow with an approved first reply, duplicate checks, a booking link and a human handoff.",
+  "category": "Lead response",
+  "date": "2026-11-29",
+  "summary": "Start with one enquiry source. Acknowledge the request, give the prospect one clear next step and send anything unusual to the person who can make a decision.",
+  "sections": [
+    { "title": "Map one enquiry from start to finish", "body": ["Follow a recent enquiry from the moment it arrived to the person who acted on it. Record where the message landed, what someone copied across, and where the customer waited.", "Choose one form or inbox for the first version. List the fields you need to reply and agree who handles a duplicate or an incomplete request."] },
+    { "title": "Write the reply before you build the workflow", "body": ["A first reply needs to confirm receipt and explain what happens next. If a booking link applies, keep it to one clear action. Keep custom quotes and ambiguous requests in the team’s queue.", "Use a fixed template where the message follows known rules. Review any generated text before it can represent your business to a lead."] },
+    { "title": "Test what happens on a busy day", "body": ["Run examples with a missing phone number, a duplicate enquiry, an unavailable slot and an after-hours message. Check the recipient and the handoff on each case.", "Measure hands-on time and time to the first acknowledgement separately. An automated reply can be fast while exceptions still take time to handle."] }
+  ],
+  "service": "lead-response-automation"
+}

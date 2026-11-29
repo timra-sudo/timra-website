@@ -1,0 +1,7 @@
+Recurring task,Owner,Runs per week,Hands-on minutes per run,Manual hours per week,Common exceptions,Tools involved,Priority
+,,,,=C2*D2/60,,,
+,,,,=C3*D3/60,,,
+,,,,=C4*D4/60,,,
+,,,,=C5*D5/60,,,
+,,,,=C6*D6/60,,,
+Total,,,,=SUM(E2:E6),,,

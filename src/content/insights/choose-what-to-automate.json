@@ -1,0 +1,14 @@
+{
+  "slug": "what-to-automate-first",
+  "title": "What should a small business automate first?",
+  "description": "Choose one repeatable admin task by measuring frequency, effort, common exceptions and the cost of getting it wrong.",
+  "category": "Workflow planning",
+  "date": "2026-11-29",
+  "summary": "Pick a repetitive task with clear inputs, a predictable outcome and a safe way to catch exceptions. Measure the manual effort before you compare automation tools.",
+  "sections": [
+    { "title": "Look for repetitive work with a clear finish line", "body": ["List tasks somebody did at least weekly for the last month. Write down who starts each task, where the inputs live, and how the team knows it is finished.", "A strong starting point is moving known information between systems, creating a routine task or sending an approved message after a check."] },
+    { "title": "Write down the exceptions", "body": ["For each candidate, name the cases that need judgement and the person who should receive them. A high volume of unusual cases can eat into the time you expect to save.", "Choose a small part of the process where the result is easy to check. Keep sensitive decisions and approvals with an accountable person."] },
+    { "title": "Compare the full cost of the first workflow", "body": ["Track hands-on minutes, frequency, software cost and setup time. Include approvals and corrections when you time the new process.", "Agree what would make the workflow worth keeping, then test that decision on a few representative tasks before expanding the scope."] }
+  ],
+  "service": "client-onboarding-automation"
+}

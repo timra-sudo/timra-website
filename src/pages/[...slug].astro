@@ -1,0 +1,14 @@
+---
+import Page from '../Page.astro';
+import { routes } from '../lib/pages.mjs';
+
+export function getStaticPaths() {
+  return routes.filter(({ path }) => path !== '/').map((page) => ({
+    params: { slug: page.path.slice(1, -1) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+<Page page={page} />
