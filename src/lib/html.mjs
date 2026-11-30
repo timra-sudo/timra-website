@@ -10,10 +10,10 @@ export const link = (href, label, className = 'text-link', glyph = '↗') =>
   `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
 
 const navItems = [
-  ['/services/', 'Services'], ['/method/', 'Our method'], ['/insights/', 'Insights'], ['/about/', 'About'],
+  ['/custom/', 'AI Solutions'], ['/learn/', 'Guides'], ['/systems/', 'Systems'], ['/results/', 'Results'],
 ];
 
-export function chromeStart(page) {
+export function chromeStart(page, settings) {
   const links = navItems.map(([url, label]) =>
     `<a href="${url}"${page.path.startsWith(url) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
   return `
@@ -22,7 +22,7 @@ export function chromeStart(page) {
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
         <nav aria-label="Main navigation">${links}</nav>
-        ${link('/contact/', 'Start a project', 'button outline')}
+        ${link('/contact/', settings.booking ? 'Book free audit' : 'Free workflow audit', 'button outline')}
       </div>
     </header>
     <main id="main">`;
@@ -34,9 +34,9 @@ export function chromeEnd() {
       <div class="container">
         <div class="footer-main">
           <div><a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
-          <p>Workflow automation for small service businesses.</p></div>
+          <p>Custom AI systems and workflow automation.</p></div>
           <nav aria-label="Footer navigation">
-            <a href="/services/">Services</a><a href="/method/">Our method</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
+            <a href="/about/">About</a><a href="/services/">Workflow services</a><a href="/method/">Our method</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
           </nav>
           <nav aria-label="Markets">${markets.map((market) => `<a href="/markets/${market.slug}/">${market.label ?? market.name}</a>`).join('')}</nav>
         </div>
@@ -55,7 +55,7 @@ export function htmlHead(page, settings) {
   const graph = [
     {
       '@type': 'Organization', '@id': org, name: 'Timra', url: absolute('/'),
-      logo: absolute('/assets/timra-logo.png'), description: 'AI workflow testing and automation for small service businesses.',
+      logo: absolute('/assets/timra-logo.png'), description: 'Custom AI business systems, workflow automation and practical AI testing.',
     },
     { '@type': 'WebSite', '@id': site, url: absolute('/'), name: 'Timra', publisher: { '@id': org }, inLanguage: 'en' },
     { '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: page.heading, description: page.description, isPartOf: { '@id': site }, inLanguage: 'en' },
