@@ -1,6 +1,7 @@
 import { articles, services, markets, articlePath, marketPath, servicePath } from './catalog.mjs';
 import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
+import { offerPages } from './offers.mjs';
 
 const serviceCrumb = [['Services', '/services/']];
 const insightCrumb = [['Insights', '/insights/']];
@@ -50,8 +51,8 @@ function articleDetail(page, article) {
 
 const fixed = [
   {
-    path: '/', title: 'AI Workflow Automation for Small Service Businesses', heading: 'Get the admin hours back.',
-    description: 'Timra tests and builds practical AI workflows for small service businesses in South Africa, the UK and the US. Get a fixed-scope 7-day workflow sprint.',
+    path: '/', title: 'Custom AI Systems and Business Automation', heading: 'Give your team hours back.',
+    description: 'Timra builds and tests custom AI business systems and automation for recurring admin, reporting and handoffs. Explore guides, systems and custom builds.',
     render: home,
   },
   {
@@ -131,9 +132,9 @@ const fixed = [
       <p class="small">CSV template for Excel, Google Sheets or Numbers.</p>`)}`,
   },
   {
-    path: '/contact/', title: 'Start a Workflow Automation Project', heading: 'Start a project',
-    description: 'Tell Timra which recurring admin task you want to fix and prepare a brief for the 7-Day Workflow Fix Sprint.',
-    intro: 'Pick a task your team does every week. Prepare a short brief so we can see where the time goes and what a fix would need to do.',
+    path: '/contact/', title: 'Free 20-Minute Workflow Audit', heading: 'Free workflow audit',
+    description: 'Prepare a brief for a free 20-minute Timra workflow audit. Identify where your team spends time and what could be automated first.',
+    intro: 'Bring one recurring task to a 20-minute conversation. We’ll map where the time goes and identify a practical first step for your team.',
     render: contact,
   },
   {
@@ -152,7 +153,7 @@ const fixed = [
 
 function contact(page, settings) {
   const emailLink = settings.email ? link('mailto:' + settings.email, 'Email Timra') : '';
-  const bookingLink = settings.booking ? link(settings.booking, 'Book a call', 'button primary') : '';
+  const bookingLink = settings.booking ? link(settings.booking, 'Book your free 20-minute audit', 'button primary') : '';
   return `${intro(page, 'Project enquiry')}
     <section class="section"><div class="container detail-grid">
       <div class="prose"><h2>Prepare your workflow brief</h2>
@@ -171,7 +172,7 @@ function contact(page, settings) {
         </form>
       </div>
       <aside class="side-panel"><p class="eyebrow"><i></i>Next step</p>
-      ${emailLink || bookingLink ? '<h2>Talk to Timra</h2><p>Bring the workflow and your current tools.</p>' + bookingLink + emailLink : '<h2>Project enquiries opening soon</h2><p>Save your brief now. Timra’s email and booking link will be added here.</p>'}
+      ${bookingLink ? '<h2>Choose a time</h2><p>Bring your brief and the names of the tools you use.</p>' + bookingLink + emailLink : emailLink ? '<h2>Request an audit by email</h2><p>Send your brief and suggest a time that works for your team.</p>' + emailLink : '<h2>Online booking is coming soon</h2><p>Download your brief now or use the worksheet to estimate the time your team spends on the task.</p>' + link('/resources/owner-hours-audit/', 'Use the Owner Hours Audit')}
       ${link(sprintPath, 'See the sprint scope')}</aside>
     </div></section>
     <script src="/assets/brief.js" defer></script>`;
@@ -196,7 +197,7 @@ const articlePages = articles.map((article) => ({
   intro: article.summary, crumbs: insightCrumb, article, render: (page) => articleDetail(page, article),
 }));
 
-export const routes = [...fixed, ...servicePages, ...marketPages, ...articlePages];
+export const routes = [...fixed, ...offerPages, ...servicePages, ...marketPages, ...articlePages];
 export const notFound = {
   path: '/404/', title: 'Page not found', heading: 'We couldn’t find that page.',
   description: 'Find your way back to Timra’s services, workflow testing method or insights.',

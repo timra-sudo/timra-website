@@ -1,6 +1,7 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { esc, icon, link, endCta } from './html.mjs';
 import { contentSystemProof } from './proof.mjs';
+import { pathwayCards } from './offers.mjs';
 
 export function serviceCards() {
   return `<div class="cards">${services.map((service) => `<article class="service-card">
@@ -45,17 +46,17 @@ function workflow() {
   </div>`;
 }
 
-export function home() {
+export function home(_page, settings) {
   return `
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>AI automation for small businesses</p>
-        <h1>Get the <em>admin</em><br class="hero-break"> <em>hours</em> back.</h1>
-        <p class="lede">Timra tests and builds workflows for small service teams. See what saves time, where it breaks and what it costs before you put it to work.</p>
+        <p class="eyebrow"><i></i>Custom AI systems and business automation</p>
+        <h1>Give your team <em>hours back.</em></h1>
+        <p class="lede">Timra builds and tests AI workflows that take recurring admin, reporting and handoffs off your team's plate.</p>
         <div class="actions">
-          ${link('/services/workflow-fix-sprint/', 'Explore the 7-day sprint', 'button primary')}
-          ${link('/method/', 'See how we test', 'text-link')}
+          ${link('/contact/', settings.booking ? 'Book your free workflow audit' : 'Explore the free workflow audit', 'button primary')}
+          ${link('/learn/', 'Explore guides', 'text-link')}
         </div>
       </div>
       ${workflow()}
@@ -66,13 +67,13 @@ export function home() {
     <span><b>◷</b> Tested against real tasks</span>
     <span><b>↳</b> Clear handover for your team</span>
   </div></div>
+  ${contentSystemProof()}
   <section class="section services-block" id="services">
     <div class="container">
-      <div class="section-head"><div><p class="eyebrow"><i></i>Services</p><h2>What keeps your team<br class="desktop-break"> doing it twice?</h2></div><p>Start with one recurring task. Timra checks the normal cases and the messy ones before handing it over.</p></div>
-      ${serviceCards()}
+      <div class="section-head"><h2>Choose how to get started.</h2><p>Learn the workflow, configure a ready-made system, or have Timra build it for your team.</p></div>
+      ${pathwayCards()}
     </div>
   </section>
-  ${contentSystemProof()}
   <section class="section method-band" id="method">
     <div class="container split-section">
       <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>
@@ -85,6 +86,10 @@ export function home() {
       </ol>
     </div>
   </section>
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>What could you automate first?</h2></div>
+    ${serviceCards()}
+  </div></section>
   <section class="section markets-block"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>Where we work</p><h2>Built remotely for<br class="desktop-break"> small service teams.</h2></div>
     <p>Work with Timra from South Africa, the UK or the US. See local pricing and examples for your team.</p></div>

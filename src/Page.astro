@@ -8,5 +8,5 @@ const settings = getAstroSettings();
 <!doctype html>
 <html lang="en">
   <head><Fragment set:html={htmlHead(page, settings)} /></head>
-  <body><Fragment set:html={chromeStart(page) + page.render(page, settings) + chromeEnd()} /></body>
+  <body><Fragment set:html={chromeStart(page, settings) + page.render(page, settings) + chromeEnd()} /></body>
 </html>
