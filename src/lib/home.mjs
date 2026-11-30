@@ -1,5 +1,6 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { esc, icon, link, endCta } from './html.mjs';
+import { contentSystemProof } from './proof.mjs';
 
 export function serviceCards() {
   return `<div class="cards">${services.map((service) => `<article class="service-card">
@@ -71,6 +72,7 @@ export function home() {
       ${serviceCards()}
     </div>
   </section>
+  ${contentSystemProof()}
   <section class="section method-band" id="method">
     <div class="container split-section">
       <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>
