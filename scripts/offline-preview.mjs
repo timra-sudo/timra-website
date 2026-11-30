@@ -15,7 +15,7 @@ await cp('public', output, { recursive: true });
 for (const page of [...routes, notFound]) {
   const filename = join(output, page === notFound ? '404.html' : join(page.path, 'index.html'));
   const html = '<!doctype html><html lang="en"><head>' + htmlHead(page, settings) + '</head><body>'
-    + chromeStart(page) + page.render(page, settings) + chromeEnd() + '</body></html>';
+    + chromeStart(page, settings) + page.render(page, settings) + chromeEnd() + '</body></html>';
   await mkdir(dirname(filename), { recursive: true });
   await writeFile(filename, html);
 }
