@@ -240,7 +240,6 @@ button{cursor:pointer}
  .form-row{grid-template-columns:1fr;gap:0}
  .footer-bottom{flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .automation-demo{margin:32px auto 0}
 .automation-demo figcaption{font-weight:600;margin-bottom:10px}
@@ -359,47 +358,45 @@ button{cursor:pointer}
   .story-steps li { padding-block: 19px; }
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  .hero .workflow-steps li { animation: workflow-arrive var(--motion-medium) var(--motion-ease) both; }
-  .hero .workflow-steps li:nth-child(2) { animation-delay: 80ms; }
-  .hero .workflow-steps li:nth-child(3) { animation-delay: 160ms; }
-  .hero .workflow-steps li:nth-child(4) { animation-delay: 240ms; }
-  .department-panel[role="tabpanel"]:not([hidden]) { animation: workflow-arrive var(--motion-fast) var(--motion-ease) both; }
-  .button,.service-card,.text-link .icon { transition: transform var(--motion-fast) var(--motion-ease),border-color var(--motion-fast),background-color var(--motion-fast); }
+.hero .workflow-steps li { animation: workflow-arrive var(--motion-medium) var(--motion-ease) both; }
+.hero .workflow-steps li:nth-child(2) { animation-delay: 80ms; }
+.hero .workflow-steps li:nth-child(3) { animation-delay: 160ms; }
+.hero .workflow-steps li:nth-child(4) { animation-delay: 240ms; }
+.department-panel[role="tabpanel"]:not([hidden]) { animation: workflow-arrive var(--motion-fast) var(--motion-ease) both; }
+.button,.service-card,.text-link .icon { transition: transform var(--motion-fast) var(--motion-ease),border-color var(--motion-fast),background-color var(--motion-fast); }
 
-  @media (hover:hover) and (pointer:fine) {
-    .button:hover,.service-card:hover { transform: translateY(-2px); }
-    .text-link:hover .icon { transform: translateX(3px); }
+@media (hover:hover) and (pointer:fine) {
+  .button:hover,.service-card:hover { transform: translateY(-2px); }
+  .text-link:hover .icon { transform: translateX(3px); }
+}
+
+@media (min-width:861px) {
+  .story-board { position: sticky; top: max(20px, calc((100vh - 330px) / 2)); }
+  .story-steps li { min-height: 22vh; align-content: center; }
+  .story-inputs span,.story-core,.story-connectors i { transition: transform var(--motion-medium) var(--motion-ease),opacity var(--motion-medium); }
+  .story-board[data-stage="0"] .story-inputs span:first-child { transform: translate(-4px,-5px); }
+  .story-board[data-stage="0"] .story-inputs span:last-child { transform: translate(4px,5px); }
+  .story-board[data-stage="0"] .story-connectors i { transform: scaleY(.18); opacity: .25; }
+  .story-board[data-stage="3"] .story-core { transform: translateY(-3px); }
+}
+
+@supports (animation-timeline:view()) {
+  .proof-visual figure,.method-steps li {
+    animation: workflow-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
   }
-
+  .proof-timing::before {
+    transform-origin: left;
+    animation: workflow-measure linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
   @media (min-width:861px) {
-    .story-board { position: sticky; top: max(20px, calc((100vh - 330px) / 2)); }
-    .story-steps li { min-height: 22vh; align-content: center; }
-    .story-inputs span,.story-core,.story-connectors i { transition: transform var(--motion-medium) var(--motion-ease),opacity var(--motion-medium); }
-    .story-board[data-stage="0"] .story-inputs span:first-child { transform: translate(-4px,-5px); }
-    .story-board[data-stage="0"] .story-inputs span:last-child { transform: translate(4px,5px); }
-    .story-board[data-stage="0"] .story-connectors i { transform: scaleY(.18); opacity: .25; }
-    .story-board[data-stage="3"] .story-core { transform: translateY(-3px); }
-  }
-
-  @supports (animation-timeline:view()) {
-    .proof-visual figure,.method-steps li {
-      animation: workflow-arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    .proof-timing::before {
-      transform-origin: left;
-      animation: workflow-measure linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    @media (min-width:861px) {
-      .hero::before {
-        animation: workflow-grid-shift linear both;
-        animation-timeline: scroll();
-        animation-range: 0px 650px;
-      }
+    .hero::before {
+      animation: workflow-grid-shift linear both;
+      animation-timeline: scroll();
+      animation-range: 0px 650px;
     }
   }
 }
@@ -411,23 +408,21 @@ button{cursor:pointer}
 @keyframes workflow-measure { from { transform: scaleX(.24); } to { transform: scaleX(1); } }
 @keyframes workflow-grid-shift { from { transform: translateY(0); } to { transform: translateY(50px); } }
 
-@media (min-width:861px) and (prefers-reduced-motion:no-preference) {
+@media (min-width:861px) {
   .story-steps li[data-active] { border-color: #809448; }
   .story-steps li[data-active]>span { color: var(--lime); }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .workflow-steps { position: relative; }
-  .workflow-steps::before {
-    content: "";
-    position: absolute;
-    top: 14px;
-    bottom: 14px;
-    left: 26px;
-    width: 1px;
-    background: #99b352;
-    transform-origin: top;
-    animation: workflow-connect 700ms var(--motion-ease) both;
-  }
-  .workflow-steps li { position: relative; }
+.workflow-steps { position: relative; }
+.workflow-steps::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 26px;
+  width: 1px;
+  background: #99b352;
+  transform-origin: top;
+  animation: workflow-connect 700ms var(--motion-ease) both;
 }
+.workflow-steps li { position: relative; }
 @keyframes workflow-connect { from { transform: scaleY(0); } to { transform: scaleY(1); } }
