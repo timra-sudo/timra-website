@@ -5,6 +5,7 @@ const blueprintPath = '/learn/ai-video-editing-blueprint/';
 const guideTitle = 'AI Video Editing Guide';
 const guideDeliveryPath = blueprintPath + 'download/';
 const guidePrice = 'US$15';
+const guideRegularPrice = 'US$50';
 const guideCheckout = 'https://www.paypal.com/ncp/payment/VJFCQRDTJZFSQ';
 const deliveryEmail = 'info@ninetydays.space';
 const deliveryRequest = 'mailto:' + deliveryEmail + '?' + new URLSearchParams({
@@ -79,7 +80,7 @@ export const offerPages = [
         <div class="prose">
           <h2>${guideTitle}</h2>
           <p>Set up an AI-assisted edit with your own colours, fonts, caption style and brand rules. Follow the walkthrough from a short practice clip to a reviewed export.</p>
-          <p><strong>${guidePrice}</strong> · 21-page digital PDF</p>
+          <p><del>${guideRegularPrice}</del> <strong>${guidePrice}</strong> · 21-page digital PDF</p>
           ${link(blueprintPath, 'View the guide', 'button primary')}
         </div>
         <a href="${blueprintPath}" aria-label="View the AI Video Editing Guide">${guideCover()}</a>
@@ -127,6 +128,7 @@ export const offerPages = [
         </div>
         <aside class="side-panel" aria-label="Buy the AI Video Editing Guide">
           ${guideCover()}
+          <p class="small">Regular price <del>${guideRegularPrice}</del></p>
           <p class="price mono">${guidePrice}</p><p>One-time payment · 21-page digital PDF</p>
           <div class="actions">${link(guideCheckout, 'Buy with PayPal', 'button primary')}</div>
           <p class="small">After payment, send your PayPal transaction ID so Timra can verify the order and email your PDF.</p>
