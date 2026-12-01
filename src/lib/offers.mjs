@@ -1,4 +1,5 @@
 import { esc, formatList, intro, link } from './html.mjs';
+import { capabilityCards, deliverySection } from './positioning.mjs';
 
 const blueprintPath = '/learn/ai-video-editing-blueprint/';
 const pathways = [
@@ -43,15 +44,12 @@ const blueprintPreview = [
 export const offerPages = [
   {
     path: '/custom/', title: 'Custom AI Solutions and Workflow Automation', heading: 'Custom AI systems for your team',
-    description: 'Timra builds custom AI workflows, business dashboards and reusable agents for operations, reporting and service teams.',
-    intro: 'Bring a process your team repeats. Timra maps it, builds around your existing tools, tests the exceptions and hands it over with clear operating instructions.',
+    description: 'Have Timra scope, configure and test a custom build with specialised AI agents, intelligent tools or connected automation.',
+    intro: 'Timra handles the technical build, from one AI agent to a system of agents, tools and workflows built around how your team works.',
     service: true,
     render: (page) => `${intro(page, 'Timra Custom')}
-      ${section(`<h2>What we build</h2>
-        <h3>Business operating systems</h3><p>Run a process from one shared place using task ownership, dashboards, reporting and operating notes.</p>
-        <h3>Workflow automation</h3><p>Connect routine steps such as lead follow-up, invoice reminders and client onboarding. Keep approvals with the people responsible for them.</p>
-        <h3>Custom AI agents and assistants</h3><p>Give your team reusable instructions and review rules for work such as preparing a report or producing a first draft.</p>
-        ${link('/services/', 'Explore specific workflows')}`)}
+      <section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}</div></section>
+      ${deliverySection()}
       ${section(`<h2>Where this can help</h2><p>These are examples of possible builds. Scope and outcomes depend on your process and tools.</p>
         ${questions(departmentExamples)}`)}
       ${section(`<h2>Start with one workflow</h2><p>Use the free audit to identify a sensible starting point. The 7-Day Workflow Fix Sprint is available for suitable single-workflow scopes. Larger systems get a custom quote.</p>
