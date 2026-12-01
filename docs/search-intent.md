@@ -1,18 +1,39 @@
 # Search intent and publishing map
 
-| Page | Primary search intent | Connect to |
+## What the search results showed
+
+Research on 1 December 2026 used English-language results with explicit South Africa, UK and US terms, alongside unqualified capability and task queries. This is a qualitative review of the pages returned, with no claims about rankings, search volume or local demand. Priorities reflect fit with Timra's services and the strength of the buying intent.
+
+- **Custom AI agents have a clear development intent.** Service results in all three countries describe building agents from business rules, connecting tools and handling exceptions. Broader queries such as “AI agents for businesses” and “AI agents for small businesses” also return guides. Lead the service page with what Timra builds, then answer who the agents are for and where people review their work. [IndunAI](https://indunai.co.za/ai-agents/) · [APPS 365](https://apps365ltd.com/services/custom-ai-agents/) · [Echoaeon](https://echoaeon.com/ai-agents.html) · [Salesforce small-business guide](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/small-business/5-steps-to-implementing-ai-agent-for-small-business-salesforce.pdf)
+- **Custom AI tools serve buyers looking for something built around their own work.** Providers describe bespoke internal apps, document tools, portals and dashboards. “AI tools for businesses” also returns comparisons of off-the-shelf products. Make the custom development and intended users explicit, with example inputs, outputs and access requirements. [Grizzlyware](https://www.grizzlyware.com/custom-ai-tools/) · [PGH Networks](https://pghnetworks.com/services/custom-ai-apps/) · [AMEA Technologies](https://www.ameatech.co.za/insights/ai-tools-for-south-african-smes)
+- **Workflow automation combines service buying and software selection.** “AI workflow automation services” is the commercial page target. Broad process-automation searches also return software roundups and guides. Specific searches such as overdue invoice reminders or lead follow-up can reach buyers who already know which process they need to fix. [Quantum Automations](https://quantumautomations.ai/services) · [SiteFusion](https://sitefusion.dev/services/ai-automation) · [TechnologyAdvice](https://technologyadvice.com/blog/information-technology/best-ai-workflow-automation-tools/)
+- **Enterprise language is secondary.** “Multi-agent AI systems”, “AI agent consulting” and “AI agent implementation” can serve technical research or larger implementation buyers. Explain what happens when several specialised assistants share an approved process on the main agents page. Treat “AI employee assistants” as supporting vocabulary and describe the agent's bounded responsibilities in plain language. [IBM Consulting](https://www.ibm.com/consulting/ai-integration) · [Aslan Intelligence](https://aslanintelligence.com/blog/custom-ai-agents-for-business/)
+
+## Page targets
+
+| Page | Main intent | Supporting language and links |
 | --- | --- | --- |
-| Home | AI workflow automation for small service businesses | Sprint, services, markets, method |
-| Sprint | Done-for-you or fixed-price small-business automation | Contact, services, regional pricing |
-| Lead response & booking | Lead follow-up automation and appointment scheduling | Sprint, guide, US and SA context |
-| Invoice follow-up | Overdue invoice reminders for small businesses | Sprint, guide, UK context |
-| Client onboarding | Service-business onboarding workflow automation | Sprint, guide and US context |
-| South Africa | WhatsApp enquiry handoffs, booking admin, ZAR scope | Lead service and sprint |
-| United Kingdom | Admin and invoice follow-up, GBP scope | Invoice service and sprint |
-| United States | Lead intake, appointment scheduling and time zones, USD scope | Onboarding service and sprint |
-| Insights | How-to questions and workflow selection | Relevant service and Owner Hours Audit |
+| Home `/` | Find a partner to build AI for a small business | Introduce custom agents, custom tools and workflow automation. Link to the service hub, three capabilities and the existing Learn, Systems and Custom pathways. |
+| Services `/services/` | Compare Timra's custom AI and automation services | Explain when each capability fits and link to its page, the method and the project enquiry. |
+| Agents `/services/custom-ai-agents/` | Custom AI agent development and AI agent development services | Use AI agents for businesses, small business, companies and business operations naturally. Explain scoped agent automation, implementation, knowledge, integrations and review. Link to the tools and workflow pages for combined builds. |
+| Tools `/services/custom-ai-tools/` | Custom AI tools for businesses and custom internal AI tools | Include bespoke AI tools, internal applications and AI-powered business systems as appropriate. Describe tools through what users put in and what the tool returns. Link to Custom for scoping and Systems when a ready-made option fits. |
+| Automation `/services/ai-workflow-automation/` | AI workflow automation services and AI business process automation | Cover triggers, connected systems, approvals and exceptions. Link to the task-specific services and fixed-scope sprint. |
+| 7-Day Workflow Fix Sprint `/services/workflow-fix-sprint/` | Fixed-price, done-for-you workflow automation | Keep the scope to one agreed workflow. Link to regional pricing, the method and contact. |
+| Lead response and booking `/services/lead-response-automation/` | Lead follow-up and appointment booking automation | Connect to US lead intake, South African enquiry handoffs and the relevant guide. |
+| Invoice follow-up `/services/invoice-follow-up-automation/` | Overdue invoice reminders for small businesses | Connect to UK invoice chasing, the relevant guide and the sprint. |
+| Client onboarding `/services/client-onboarding-automation/` | Client onboarding workflow automation for service businesses | Connect to intake forms, responsibilities, the sprint and US context. |
+| Insights `/insights/` | How-to questions, AI tools research and workflow selection | Link useful guides to the appropriate service or Owner Hours Audit. Consider “AI agents for small businesses” as a guide only if it answers a distinct evaluative question. |
 
-Take these as intent hypotheses. Refine with verified Search Console queries and country segments after launch. Write a materially different market page only when local examples, offer details or workflows justify it. These are separate market landing pages. Add reciprocal hreflang if you later publish true locale alternatives of the same page.
+## Regional opportunities
 
-For search and AI discovery, keep key information in the initial HTML, state who a service helps, provide the steps and limits in plain text and link to the method and dated evidence where available. Keep the sitemap focused on canonical indexable pages. Check OAI-SearchBot access and Cloudflare bot controls on the actual deployed hostname. Google’s AI features use the same foundational SEO practices.
-[Google’s AI features guide](https://developers.google.com/search/docs/appearance/ai-features) · [International targeting](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites/)
+| Market | Practical first opportunity | Intent observed |
+| --- | --- | --- |
+| [South Africa](/markets/south-africa/) | WhatsApp enquiry-to-booking handoffs and follow-up, with ZAR scope. Use “custom AI agents South Africa” and “small business automation South Africa” where they describe the offer. | Results include custom builds and WhatsApp Business products. Explain the connection to the customer's current booking or CRM process and when a person takes over. [IndunAI](https://indunai.co.za/ai-agents/) · [MoJuKo](https://mojuko.com/) · [Convoo](https://convoo.co.za/) |
+| [United Kingdom](/markets/united-kingdom/) | Invoice chasing and recurring admin for small businesses, with GBP scope. “Bespoke AI tools” and “custom AI agent development UK” fit where supported by the copy. | Results combine done-for-you builds, accounting software and specialist credit-control products. Explain the value of connecting existing invoice information, schedules and exceptions. [APPS 365](https://apps365ltd.com/services/custom-ai-agents/) · [Grizzlyware](https://www.grizzlyware.com/custom-ai-tools/) · [Xero UK](https://www.xero.com/uk/explore/invoicing-software-for-small-businesses/) |
+| [United States](/markets/united-states/) | Lead intake, CRM follow-up and client onboarding, with USD scope and time-zone context. Test “AI agent development for US small businesses” and “lead follow-up automation for service businesses”. | Results include development partners and software with built-in intake and follow-up features. Show how the work fits existing forms, inboxes, calendars or CRM. [Good At Marketing](https://goodatmarketing.com/services/ai-development/) · [Echoaeon](https://echoaeon.com/ai-agents.html) · [Housecall Pro](https://www.housecallpro.com/features/automated-marketing/) |
+
+## Publishing and measurement
+
+- Give each commercial intent one primary page. Keep regional pages focused on local workflows, terminology and pricing. Add reciprocal hreflang only when publishing true locale variants of the same page. [Google Search Central on multi-regional sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites/)
+- Keep primary copy and links in the initial HTML. Give each capability one descriptive heading and distinct metadata. Keep canonicals, sitemap entries and structured data aligned with visible offers. Link capabilities to the method and genuinely available examples. Verify OAI-SearchBot and Cloudflare bot settings on the deployed hostname. [Google Search Central on AI features](https://developers.google.com/search/docs/appearance/ai-features)
+- Track Search Console queries and landing pages by country after indexing. Use impressions, clicks and CTR by page, plus qualified enquiries for commercial evaluation. Use Google Trends only to compare relative interest within the same comparison. Low or missing signals are inconclusive. [Search Console performance data and limits](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive) · [Google Trends data FAQ](https://support.google.com/trends/answer/4365533)
