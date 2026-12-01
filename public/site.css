@@ -97,8 +97,11 @@ button{cursor:pointer}
 .content-proof .text-link .icon,.content-proof .text-link:hover{color:#45591d}
 .content-proof :focus-visible{outline-color:#45591d}
 .proof-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(22px,5vw,72px);align-items:start}
-.proof-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:clamp(12px,3vw,28px);border:1px solid #34423a;border-radius:12px;background:#151b18}
-.proof-visual span{aspect-ratio:9/16;border:1px solid #36423a;border-radius:8px;background:radial-gradient(ellipse at 75% 12%,#242f27,transparent 65%),linear-gradient(150deg,#1c2520,#131a16)}
+.proof-visual{display:grid;gap:18px;min-width:0}
+.proof-visual figure{margin:0}
+.proof-visual a{display:block;border-radius:10px}
+.proof-visual img{display:block;width:100%;height:auto;border:1px solid #34423a;border-radius:10px}
+.proof-visual figcaption{margin-top:7px;color:#46504b;font-size:.875rem}
 .proof-summary{padding-top:4px}
 .proof-benefits{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid #d6ddd5}
 .proof-benefits li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #d6ddd5}
@@ -109,7 +112,6 @@ button{cursor:pointer}
 .proof-label{margin:0;font-size:11px;color:#46504b;text-transform:uppercase;letter-spacing:.04em}
 .proof-number{margin:4px 0 0;font-size:clamp(21px,3vw,36px);line-height:1.15;font-weight:700;color:var(--canvas)}
 @media(max-width:780px){.proof-layout{grid-template-columns:1fr}.proof-layout .proof-summary{padding-top:0}}
-@media(max-width:380px){.proof-visual{gap:8px}}
 .method-band .eyebrow{color:#454a4e}
 .method-band .eyebrow i{background:#637728}
 .method-band .lede{margin:19px 0 10px;color:#454a4e}
@@ -239,3 +241,8 @@ button{cursor:pointer}
  .footer-bottom{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.automation-demo{margin:32px auto 0}
+.automation-demo figcaption{font-weight:600;margin-bottom:10px}
+.automation-demo video{display:block;width:100%;max-width:720px;height:auto;border-radius:10px;background:#111315}
+.automation-demo p{margin:10px 0 0}
