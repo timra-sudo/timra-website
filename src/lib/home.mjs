@@ -46,6 +46,67 @@ function workflow() {
   </div>`;
 }
 
+const workflowStages = [
+  ['Give an instruction', 'Turn new enquiries into booking requests. Flag unclear requests for a person.', 'Shared brief'],
+  ['Activate the workflow', 'Bring the inbox, enquiry form and calendar into one process.', 'Inbox · Form · Calendar'],
+  ['Build the output', 'Check the details, prepare an approved reply and attach the right booking link.', 'Reply and booking link'],
+  ['Review the result', 'See what is ready to send, what needs approval and who owns the next step.', 'Ready for review'],
+];
+
+function workflowStory() {
+  return `<section class="section systems-story" id="workflow-story" aria-labelledby="workflow-story-title">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow"><i></i>Workflow example</p><h2 id="workflow-story-title">From instruction to review.</h2></div>
+        <p>See how a shared inbox and calendar become one process with a clear handoff.</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-board" data-story-board data-stage="0" aria-hidden="true">
+          <div class="story-window">
+            <p class="story-label mono">LEAD-TO-BOOKING</p>
+            <div class="story-inputs"><span>Inbox</span><span>Enquiry form</span><span>Calendar</span></div>
+            <div class="story-connectors"><i></i><i></i><i></i></div>
+            <div class="story-core"><span class="mono">SHARED WORKFLOW</span><strong data-story-output>Shared brief</strong></div>
+            <div class="story-meter"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <ol class="story-steps">${workflowStages.map(([title, detail, output], index) => `
+          <li data-story-step data-output="${esc(output)}">
+            <span class="mono" aria-hidden="true">0${index + 1}</span>
+            <div><h3>${esc(title)}</h3><p>${esc(detail)}</p></div>
+          </li>`).join('')}</ol>
+      </div>
+    </div>
+  </section>`;
+}
+
+const departmentWorkflows = [
+  ['Operations', 'Task ownership', 'Collect status updates and route overdue work to the person responsible.'],
+  ['Marketing', 'Content review', 'Use a shared brief to route drafts and creative assets for approval.'],
+  ['Finance', 'Reporting and exceptions', 'Collect inputs for recurring reports and flag missing figures for review.'],
+  ['Sales', 'Lead handoff', 'Capture new enquiries, draft an approved response and assign the next step.'],
+  ['HR', 'Staff onboarding', 'Turn an approved starter brief into a checklist and route tasks to their owners.'],
+  ['Customer service', 'Request routing', 'Sort requests by type and send ambiguous cases to a person.'],
+  ['IT and data', 'Data quality checks', 'Flag missing fields or duplicates before records feed a shared report.'],
+  ['Procurement', 'Purchase requests', 'Gather supplier details and route requests to the person who can approve them.'],
+  ['Administration', 'Document intake', 'File incoming records against a checklist and flag missing documents.'],
+];
+
+function departmentShowcase() {
+  return `<div class="department-showcase" data-departments>
+    <h3>One system for the whole team.</h3>
+    <p>Choose a department to see an illustrative workflow.</p>
+    <div class="department-tabs" data-department-tabs>${departmentWorkflows.map(([name], index) =>
+      `<a id="department-tab-${index}" href="#department-panel-${index}">${esc(name)}</a>`).join('')}</div>
+    <div class="department-panels">${departmentWorkflows.map(([name, title, detail], index) => `
+      <div class="department-panel" data-department-panel id="department-panel-${index}">
+        <p class="story-label mono">${esc(name)}</p>
+        <h4>${esc(title)}</h4><p>${esc(detail)}</p>
+        <ul aria-label="Shared system components"><li>Task owner</li><li>Shared records</li><li>Review status</li></ul>
+      </div>`).join('')}</div>
+  </div>`;
+}
+
 export function home(_page, settings) {
   return `
   <section class="hero">
@@ -68,6 +129,7 @@ export function home(_page, settings) {
     <span><b>↳</b> Clear handover for your team</span>
   </div></div>
   ${contentSystemProof()}
+  ${workflowStory()}
   <section class="section services-block" id="services">
     <div class="container">
       <div class="section-head"><h2>Choose how to get started.</h2><p>Learn the workflow, configure a ready-made system, or have Timra build it for your team.</p></div>
@@ -87,7 +149,7 @@ export function home(_page, settings) {
     </div>
     <figure class="container automation-demo">
       <figcaption id="automation-demo-title">AI automation in action</figcaption>
-      <video controls autoplay muted loop playsinline poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
+      <video controls muted loop playsinline preload="none" poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
         <a href="/assets/timra-ai-automation.mp4">Download the AI automation demo</a>
       </video>
       <p>A screen recording of connected workflow steps in an automation editor.</p>
@@ -96,6 +158,7 @@ export function home(_page, settings) {
   <section class="section"><div class="container">
     <div class="section-head"><h2>What could you automate first?</h2></div>
     ${serviceCards()}
+    ${departmentShowcase()}
   </div></section>
   <section class="section markets-block"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>Where we work</p><h2>Built remotely for<br class="desktop-break"> small service teams.</h2></div>
@@ -106,5 +169,6 @@ export function home(_page, settings) {
     <div class="section-head"><div><p class="eyebrow"><i></i>Insights</p><h2>Start with better questions.</h2></div>${link('/insights/', 'All guides', 'text-link')}</div>
     ${articleCards()}
   </div></section>
-  ${endCta()}`;
+  ${endCta()}
+  <script src="/assets/home-motion.js" defer></script>`;
 }
