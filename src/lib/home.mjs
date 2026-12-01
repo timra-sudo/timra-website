@@ -2,6 +2,7 @@ import { services, markets, articles, servicePath, marketPath, articlePath } fro
 import { esc, icon, link, endCta } from './html.mjs';
 import { contentSystemProof } from './proof.mjs';
 import { pathwayCards } from './offers.mjs';
+import { agentShowcase, capabilityCards, deliverySection } from './positioning.mjs';
 
 export function serviceCards() {
   return `<div class="cards">${services.map((service) => `<article class="service-card">
@@ -47,27 +48,30 @@ function workflow() {
 }
 
 const workflowStages = [
-  ['Give an instruction', 'Turn new enquiries into booking requests. Flag unclear requests for a person.', 'Shared brief'],
-  ['Activate the workflow', 'Bring the inbox, enquiry form and calendar into one process.', 'Inbox · Form · Calendar'],
-  ['Build the output', 'Check the details, prepare an approved reply and attach the right booking link.', 'Reply and booking link'],
-  ['Review the result', 'See what is ready to send, what needs approval and who owns the next step.', 'Ready for review'],
+  ['Map the repeat work', 'The team pulls updates from spreadsheets, email and notes and reassembles the same report each week.', 'Manual handoffs', ['Spreadsheets', 'Inbox threads', 'Weekly notes']],
+  ['Give agents a role', 'Timra assigns research, reporting and quality checks to specialised agents with a clear scope.', 'Specialised agents', ['Research', 'Reporting', 'Quality checks']],
+  ['Configure what they know', 'Each agent gets approved company context, reusable skills and instructions for the expected output.', 'Company knowledge', ['Approved SOP', 'Brand rules', 'Report template']],
+  ['Connect the right tools', 'Timra connects authorised files, tables and dashboards, with limits on which actions the workflow can perform.', 'Approved connections', ['Shared files', 'Data table', 'Dashboard']],
+  ['Give one instruction', 'A team member asks for a weekly summary. The configured workflow collects and checks the agreed inputs.', 'Prepare this week’s report', ['Collect inputs', 'Check totals', 'Draft summary']],
+  ['Review the output', 'The workflow prepares a draft with missing data flagged and a named owner to check it before sharing.', 'Report ready for human review', ['Summary draft', 'Exceptions', 'Team reviewer']],
 ];
 
 function workflowStory() {
   return `<section class="section systems-story" id="workflow-story" aria-labelledby="workflow-story-title">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow"><i></i>Workflow example</p><h2 id="workflow-story-title">From instruction to review.</h2></div>
-        <p>See how a shared inbox and calendar become one process with a clear handoff.</p>
+        <div><p class="eyebrow"><i></i>Illustrative workflow</p><h2 id="workflow-story-title">From repeat work to an AI team.</h2></div>
+        <p>See how Timra configures agents, connects the tools and turns one instruction into a report your team can review.</p>
       </div>
       <div class="story-grid">
-        <div class="story-board" data-story-board data-stage="0" aria-hidden="true">
+        <div class="story-board agent-story" data-story-board data-stage="0" aria-hidden="true">
           <div class="story-window">
-            <p class="story-label mono">LEAD-TO-BOOKING</p>
-            <div class="story-inputs"><span>Inbox</span><span>Enquiry form</span><span>Calendar</span></div>
+            <p class="story-label mono">WEEKLY REPORT WORKFLOW</p>
+            <div class="agent-story-inputs">${workflowStages.map(([, , , inputs]) => `
+              <div class="story-inputs">${inputs.map((item) => `<span>${esc(item)}</span>`).join('')}</div>`).join('')}</div>
             <div class="story-connectors"><i></i><i></i><i></i></div>
-            <div class="story-core"><span class="mono">SHARED WORKFLOW</span><strong data-story-output>Shared brief</strong></div>
-            <div class="story-meter"><i></i><i></i><i></i><i></i></div>
+            <div class="story-core"><span class="mono">TIMRA WORKFLOW</span><strong data-story-output>Manual handoffs</strong></div>
+            <div class="story-meter">${workflowStages.map(() => '<i></i>').join('')}</div>
           </div>
         </div>
         <ol class="story-steps">${workflowStages.map(([title, detail, output], index) => `
@@ -80,42 +84,15 @@ function workflowStory() {
   </section>`;
 }
 
-const departmentWorkflows = [
-  ['Operations', 'Task ownership', 'Collect status updates and route overdue work to the person responsible.'],
-  ['Marketing', 'Content review', 'Use a shared brief to route drafts and creative assets for approval.'],
-  ['Finance', 'Reporting and exceptions', 'Collect inputs for recurring reports and flag missing figures for review.'],
-  ['Sales', 'Lead handoff', 'Capture new enquiries, draft an approved response and assign the next step.'],
-  ['HR', 'Staff onboarding', 'Turn an approved starter brief into a checklist and route tasks to their owners.'],
-  ['Customer service', 'Request routing', 'Sort requests by type and send ambiguous cases to a person.'],
-  ['IT and data', 'Data quality checks', 'Flag missing fields or duplicates before records feed a shared report.'],
-  ['Procurement', 'Purchase requests', 'Gather supplier details and route requests to the person who can approve them.'],
-  ['Administration', 'Document intake', 'File incoming records against a checklist and flag missing documents.'],
-];
-
-function departmentShowcase() {
-  return `<div class="department-showcase" data-departments>
-    <h3>One system for the whole team.</h3>
-    <p>Choose a department to see an illustrative workflow.</p>
-    <div class="department-tabs" data-department-tabs>${departmentWorkflows.map(([name], index) =>
-      `<a id="department-tab-${index}" href="#department-panel-${index}">${esc(name)}</a>`).join('')}</div>
-    <div class="department-panels">${departmentWorkflows.map(([name, title, detail], index) => `
-      <div class="department-panel" data-department-panel id="department-panel-${index}">
-        <p class="story-label mono">${esc(name)}</p>
-        <h4>${esc(title)}</h4><p>${esc(detail)}</p>
-        <ul aria-label="Shared system components"><li>Task owner</li><li>Shared records</li><li>Review status</li></ul>
-      </div>`).join('')}</div>
-  </div>`;
-}
-
 export function home(_page, settings) {
   return `
   <link rel="stylesheet" href="/home-animation.css">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>Custom AI systems and business automation</p>
+        <p class="eyebrow"><i></i>Custom AI agents, tools and workflows</p>
         <h1>Give your team <em>hours back.</em></h1>
-        <p class="lede">Timra builds and tests AI workflows that take recurring admin, reporting and handoffs off your team's plate.</p>
+        <p class="lede">Timra builds the AI agents, tools and workflows your business needs. We handle the setup, integrations and testing so your team can get more done.</p>
         <div class="actions">
           ${link('/contact/', settings.booking ? 'Book your free workflow audit' : 'Explore the free workflow audit', 'button primary')}
           ${link('/learn/', 'Explore guides', 'text-link')}
@@ -125,12 +102,19 @@ export function home(_page, settings) {
     </div>
   </section>
   <div class="trust-bar"><div class="container trust-grid">
-    <span><b>✓</b> One workflow at a time</span>
+    <span><b>✓</b> Built around your business</span>
     <span><b>◷</b> Tested against real tasks</span>
     <span><b>↳</b> Clear handover for your team</span>
   </div></div>
-  ${contentSystemProof()}
+  <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+    <div class="container"><div class="section-head"><div><p class="eyebrow"><i></i>What we build</p><h2 id="capabilities-title">Three ways to solve the work.</h2></div>
+    <p>Use one capability on its own or connect all three in a system built for your team.</p></div>
+    ${capabilityCards()}</div>
+  </section>
+  ${agentShowcase()}
   ${workflowStory()}
+  ${deliverySection()}
+  ${contentSystemProof()}
   <section class="section services-block" id="services">
     <div class="container">
       <div class="section-head"><h2>Choose how to get started.</h2><p>Learn the workflow, configure a ready-made system, or have Timra build it for your team.</p></div>
@@ -159,7 +143,6 @@ export function home(_page, settings) {
   <section class="section"><div class="container">
     <div class="section-head"><h2>What could you automate first?</h2></div>
     ${serviceCards()}
-    ${departmentShowcase()}
   </div></section>
   <section class="section markets-block"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>Where we work</p><h2>Built remotely for<br class="desktop-break"> small service teams.</h2></div>
