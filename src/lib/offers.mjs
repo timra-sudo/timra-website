@@ -2,6 +2,21 @@ import { esc, formatList, intro, link } from './html.mjs';
 import { capabilityCards, deliverySection } from './positioning.mjs';
 
 const blueprintPath = '/learn/ai-video-editing-blueprint/';
+const guideTitle = 'AI Video Editing Guide';
+const guideDeliveryPath = blueprintPath + 'download/';
+const guidePrice = 'US$15';
+const guideCheckout = 'https://www.paypal.com/ncp/payment/VJFCQRDTJZFSQ';
+const deliveryEmail = 'info@ninetydays.space';
+const deliveryRequest = 'mailto:' + deliveryEmail + '?' + new URLSearchParams({
+  subject: 'AI Video Editing Guide order',
+  body: 'Hi Timra, please send my AI Video Editing Guide.\n\nPayPal transaction ID: ',
+}).toString().replaceAll('+', '%20');
+
+function guideCover() {
+  return `<div class="blueprint-cover"><img src="/assets/timra-ai-video-editing-guide.webp"
+    width="560" height="700" decoding="async" alt="Timra AI Video Editing Guide book cover"></div>`;
+}
+
 const pathways = [
   ['/custom/', 'Timra Custom', 'Have it built for you', 'Get a system built around the work your team already does.', 'Explore custom AI solutions'],
   ['/learn/', 'Timra Learn', 'Build it yourself', 'Use a step-by-step guide to set up a workflow you can reuse.', 'Explore guides'],
@@ -57,11 +72,18 @@ export const offerPages = [
   },
   {
     path: '/learn/', title: 'Practical AI Automation Guides', heading: 'Timra Learn',
-    description: 'Explore practical AI guides for building reusable workflows, including Timra’s upcoming AI Video Editing Blueprint.',
+    description: 'Explore practical AI guides for building reusable workflows, including Timra’s AI Video Editing Guide for ChatGPT Codex, Claude Code and CapCut.',
     intro: 'Build a repeatable workflow with instructions you can put to work on your own projects.',
     render: (page) => `${intro(page)}
-      ${section(`<h2>AI Video Editing Blueprint</h2><p>Learn to turn footage, brand rules and a brief into an editable first cut with a repeatable review process. The guide is in development.</p>
-        ${link(blueprintPath, 'Preview the $15 Blueprint', 'button primary')}`)}
+      <section class="section"><div class="container detail-grid">
+        <div class="prose">
+          <h2>${guideTitle}</h2>
+          <p>Set up an AI-assisted edit with your own colours, fonts, caption style and brand rules. Follow the walkthrough from a short practice clip to a reviewed export.</p>
+          <p><strong>${guidePrice}</strong> · 21-page digital PDF</p>
+          ${link(blueprintPath, 'View the guide', 'button primary')}
+        </div>
+        <a href="${blueprintPath}" aria-label="View the AI Video Editing Guide">${guideCover()}</a>
+      </div></section>
       ${section(`<h2>Free workflow guides</h2><p>Start with a practical guide to follow-ups, invoice reminders or deciding what to automate first.</p>${link('/insights/', 'Browse free guides')}`)}`,
   },
   {
@@ -85,28 +107,45 @@ export const offerPages = [
         <div class="actions">${link('/method/', 'Read the test method')}${link('/scoreboard/', 'Visit the Scoreboard')}</div>`)}`,
   },
   {
-    path: blueprintPath, title: 'AI Video Editing Blueprint for CapCut and Codex', heading: 'AI Video Editing Blueprint',
-    description: 'Preview Timra’s forthcoming $15 guide to planning, editing and reviewing short-form video with AI-assisted workflows.',
-    intro: 'Build a repeatable editing workflow that carries your brand, pacing and caption rules from the brief through to the final export.',
+    path: blueprintPath, title: 'AI Video Editing Guide for CapCut, Codex and Claude Code', heading: guideTitle,
+    description: 'A US$15 Windows-first PDF guide for building a branded AI-assisted editing workflow with ChatGPT Codex or Claude Code and CapCut.',
+    intro: 'Connect your tools and follow a step-by-step practice edit using your own colours, typography, captions and brand rules.',
     crumbs: [['Timra Learn', '/learn/']],
-    render: (page) => `${intro(page, 'Guide in development')}
+    render: (page) => `${intro(page, 'Digital guide')}
       <section class="section"><div class="container detail-grid">
-        <div class="prose"><h2>From footage to an editable first cut</h2>
-          <p>For creators and small teams who edit short-form video regularly. The guide focuses on building a reusable process for cuts, captions, overlays, colour, sound and review.</p>
+        <div class="prose"><h2>Build your first branded edit</h2>
+          <p>A Windows-first walkthrough for creators and small teams that edit short-form video. Start with a short practice clip and set up a reusable brief for your brand and approval process.</p>
           <h2>Preview the workflow</h2>${formatList(blueprintPreview, 'ol')}
-          <a class="button primary" href="/assets/timra-editing-brief.txt" download>Download the sample editing brief</a>
-          <h2>Tools and requirements</h2><p>The core workflow uses an AI coding assistant and a video editor. Planned examples cover ChatGPT Codex with CapCut and motion graphics rendered with Remotion. Photoshop and Higgsfield are optional asset tools under review.</p>
+          <a class="button outline" href="/assets/timra-editing-brief.txt" download>Download the sample editing brief</a>
+          <h2>Tools and requirements</h2><p>Start with ChatGPT Codex and CapCut or follow the experimental Claude Code route. The guide also covers optional tools for motion graphics, B-roll and design, including Remotion, Higgsfield, Canva and Photoshop.</p>
           ${questions([
-            ['Do I need every app?', 'The core exercise uses an AI assistant, an editor and footage you can edit. Optional graphics and image tools can be added when needed.'],
-            ['What will it cost?', 'The planned launch price is US$15 for the guide. Any software subscriptions or usage charges are separate.'],
-            ['When can I buy it?', 'The guide is in development. Checkout will open after the setup instructions and download have been tested.'],
+            ['Can I use my own branding?', 'Yes. The onboarding exercises collect brand colours, fonts, preferred keywords, captions and editing preferences. Use those settings throughout the practice edit.'],
+            ['Do I need every app?', 'Start with one AI assistant, CapCut and a short clip you can edit. Add optional tools as needed. Software access, subscriptions and credits may cost extra.'],
+            ['What version will I receive?', 'This is the 21-page working edition. It documents the setup routes. Clean-machine validation is pending.'],
+            ['How do I get my PDF?', 'After paying, email your PayPal transaction ID to ' + deliveryEmail + '. Timra sends the PDF after verifying payment.'],
           ])}
         </div>
-        <aside class="side-panel"><div class="blueprint-cover" aria-hidden="true">
-          <span class="mono">Timra Learn</span><strong>AI Video<br>Editing<br>Blueprint</strong>
-          <div class="cover-tracks"><i></i><i></i><i></i></div>
-        </div><p class="price mono">US$15</p><p>Planned one-time price. Coming soon.</p>
-        ${link('/#content-system', 'See Timra’s content workflow')}</aside>
+        <aside class="side-panel" aria-label="Buy the AI Video Editing Guide">
+          ${guideCover()}
+          <p class="price mono">${guidePrice}</p><p>One-time payment · 21-page digital PDF</p>
+          <div class="actions">${link(guideCheckout, 'Buy with PayPal', 'button primary')}</div>
+          <p class="small">After payment, send your PayPal transaction ID so Timra can verify the order and email your PDF.</p>
+          ${link(guideDeliveryPath, 'Already paid? Request your guide')}
+        </aside>
       </div></section>`,
+  },
+  {
+    path: guideDeliveryPath, title: 'Get Your AI Video Editing Guide', heading: 'Get your AI Video Editing Guide',
+    description: 'Request delivery of the Timra AI Video Editing Guide after completing your PayPal purchase.',
+    intro: 'Have your PayPal receipt ready. Timra sends your PDF by email after checking the payment.',
+    noindex: true, crumbs: [['Timra Learn', '/learn/'], [guideTitle, blueprintPath]], crumbLabel: 'Delivery',
+    render: (page) => `${intro(page, 'Order delivery')}
+      ${section(`<h2>Request your PDF</h2>
+        <ol><li>Find the transaction ID on your PayPal receipt.</li>
+        <li>Email that ID to Timra from the address where you want to receive the guide.</li>
+        <li>Timra verifies the payment and emails the PDF to you.</li></ol>
+        <div class="actions">${link(deliveryRequest, 'Email my transaction ID', 'button primary')}</div>
+        <p>If the button doesn’t open your email app, write to <a href="mailto:${deliveryEmail}">${deliveryEmail}</a>.</p>
+        ${link(blueprintPath, 'Back to the guide')}`)}`,
   },
 ];
