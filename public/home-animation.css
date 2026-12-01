@@ -149,3 +149,33 @@
   to { translate: 0 36px; }
 }
 @keyframes lab-reading-progress { from { scale: 0 1; } to { scale: 1 1; } }
+
+.agent-showcase { margin: 0 0 14px; padding-top: 20px; }
+.agent-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+.agent-panel h3 { font-size: clamp(23px,3vw,34px); }
+.agent-panel h3 span { color: var(--lime); }
+.agent-panel ol { margin: 0; padding-left: 22px; }
+.agent-panel ol li { margin-top: 6px; }
+.agent-prompt { border-left: 2px solid #8ba444; padding: 7px 12px; background: #151b1a; }
+.agent-prompt strong { display: block; color: #d9efa2; }
+.agent-story .story-meter { grid-template-columns: repeat(6,1fr); }
+.agent-story .story-inputs { display: none; }
+.agent-story[data-stage="0"] .story-inputs:nth-child(1),
+.agent-story[data-stage="1"] .story-inputs:nth-child(2),
+.agent-story[data-stage="2"] .story-inputs:nth-child(3),
+.agent-story[data-stage="3"] .story-inputs:nth-child(4),
+.agent-story[data-stage="4"] .story-inputs:nth-child(5),
+.agent-story[data-stage="5"] .story-inputs:nth-child(6) { display: grid; animation: lab-output-up 480ms var(--home-motion-sweep) both; }
+.agent-story[data-stage="3"] .story-core { background: #293322; border-color: #71863b; transform: none; }
+.agent-story[data-stage="3"] .story-meter i:nth-child(n+5),
+.agent-story[data-stage="4"] .story-meter i:nth-child(6) { background: #455052; }
+.agent-story[data-stage="4"] .story-meter i:nth-child(-n+5),
+.agent-story[data-stage="5"] .story-meter i { background: var(--lime); }
+.agent-story[data-stage="4"]::before { opacity: .82; transform: translate(-8%,23%); }
+.agent-story[data-stage="5"]::before { opacity: 1; transform: translate(8%,28%); }
+.agent-story[data-stage="5"] .story-core { background: #334522; border-color: var(--lime); transform: translateY(-3px); }
+.agent-story[data-stage="4"] [data-story-output] { animation: lab-output-up 480ms var(--home-motion-sweep) both; }
+.agent-story[data-stage="5"] [data-story-output] { animation: lab-output-down 480ms var(--home-motion-sweep) both; }
+@media (max-width:700px) {
+  .agent-panel:not([hidden]) { grid-template-columns: 1fr; gap: 12px; }
+}
