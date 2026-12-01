@@ -1,4 +1,3 @@
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 861px)');
 
 function enhanceWorkflowStory() {
@@ -11,7 +10,7 @@ function enhanceWorkflowStory() {
 
   function updateStage() {
     frame = 0;
-    if (reducedMotion.matches || !desktop.matches) return;
+    if (!desktop.matches) return;
     const readingLine = window.innerHeight * 0.56;
     const index = Math.max(0, steps.findLastIndex((step) => step.getBoundingClientRect().top <= readingLine));
     if (board.dataset.stage === String(index)) return;
@@ -94,24 +93,19 @@ function enhanceDemoPlayback() {
   let visible = false;
 
   function updatePlayback() {
-    if (visible && !reducedMotion.matches && playOnReturn) {
+    if (visible && playOnReturn) {
       video.play().catch(() => {
         // Browsers can still require a gesture. Native controls stay available.
       });
     }
   }
 
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) video.pause();
-    else updatePlayback();
-  });
-
   const observer = new IntersectionObserver(([entry]) => {
     const inView = entry.intersectionRatio >= 0.25;
     if (visible === inView) return;
     visible = inView;
     if (visible) updatePlayback();
-    else if (!reducedMotion.matches) {
+    else {
       playOnReturn = !video.paused || video.currentTime === 0;
       video.pause();
     }
