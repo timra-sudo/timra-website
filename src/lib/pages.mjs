@@ -142,7 +142,7 @@ const fixed = [
   {
     path: '/privacy/', title: 'Website Privacy', heading: 'Website privacy',
     description: 'See how Timra handles data on this website and what to include in a first project enquiry.',
-    render: (p, settings) => `${intro(p)}${prose(`<h2>Using the site</h2><p>This site uses no advertising trackers or analytics tags. The hosting provider may process request information such as an IP address and browser details to deliver and protect the site.</p>
+    render: (p, settings) => `${intro(p)}${prose(`<h2>Using the site</h2><p>Timra uses Cloudflare Web Analytics to count page visits and measure website performance. This site uses no advertising trackers. The hosting provider may process request information such as an IP address and browser details to deliver and protect the site.</p>
       <h2>Project briefs</h2><p>${settings.directEnquiry ? 'When you submit a brief, Timra uses the details to review and respond to your enquiry. You can also download a local copy.' : 'The brief builder runs in your browser. You can download a local copy or open the brief in your own email app.'} A booking link, when available, opens the provider’s site.</p>
       <p>Use a short summary and the names of the tools involved. Keep customer details, credentials, invoices and other private records out of a first enquiry.</p>${link('/contact/', 'Project contact')}`)}`,
   },
