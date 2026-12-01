@@ -2,6 +2,7 @@ import { articles, services, markets, articlePath, marketPath, servicePath } fro
 import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
 import { offerPages } from './offers.mjs';
+import { capabilityCards, capabilityPages } from './positioning.mjs';
 
 const serviceCrumb = [['Services', '/services/']];
 const insightCrumb = [['Insights', '/insights/']];
@@ -36,6 +37,7 @@ function marketDetail(page, market) {
       <p class="price mono">${esc(market.price)}</p><p>One workflow, testing, documentation and a recorded handover. We disclose any software costs before we begin.</p>
       ${link(sprintPath, 'See what’s included')}</aside>
     </div></section>
+    ${prose(`<h2>Explore a custom build</h2><p>Timra serves teams remotely with specialised agents, AI tools and connected automation.</p>${link('/services/', 'Explore our AI services')}`)}
     ${prose(`<h2>Start with a common workflow</h2><p>${esc(market.service.description)}</p>${link(servicePath(market.service.slug), market.service.short)}`)}
     ${endCta()}`;
 }
@@ -51,15 +53,15 @@ function articleDetail(page, article) {
 
 const fixed = [
   {
-    path: '/', title: 'Custom AI Systems and Business Automation', heading: 'Give your team hours back.',
-    description: 'Timra builds and tests custom AI business systems and automation for recurring admin, reporting and handoffs. Explore guides, systems and custom builds.',
+    path: '/', title: 'Custom AI Agents, Tools and Workflow Automation', heading: 'Give your team hours back.',
+    description: 'Timra builds custom AI agents, intelligent tools and connected workflows for service businesses. We handle configuration, integration, testing and handover.',
     render: home,
   },
   {
-    path: '/services/', title: 'Small Business Workflow Automation Services', heading: 'Workflow automation services',
-    description: 'Get tested automation for lead response, booking, invoice follow-up and client onboarding. Start with one workflow and a clear handover.',
-    intro: 'Pick one routine that takes time from your team every week. We’ll map how it works, build the parts that make sense and test the exceptions.',
-    render: (p) => `${intro(p, 'Services')}<section class="section"><div class="container"><h2 class="sr-only">Workflows</h2>${serviceCards()}</div></section>
+    path: '/services/', title: 'Custom AI Development and Automation Services', heading: 'AI development and automation services',
+    description: 'Explore custom AI agent development, AI tools and workflow automation. Choose one business task or connect several capabilities in a tailored build.',
+    intro: 'Bring Timra a recurring task. We’ll help you decide whether a specialised agent, a custom tool or a connected workflow fits it best.',
+    render: (p) => `${intro(p, 'Services')}<section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}</div></section><section class="section"><div class="container"><div class="section-head"><h2>Common workflows</h2></div>${serviceCards()}</div></section>
       ${prose(`<h2>One workflow in seven days</h2><p>The 7-Day Workflow Fix Sprint covers one fixed-scope build, testing and handover.</p>${link(sprintPath, 'Explore the sprint', 'button primary')}`)}${endCta()}`,
   },
   {
@@ -95,12 +97,12 @@ const fixed = [
   },
   {
     path: '/about/', title: 'About Timra', heading: 'Small-business automation with receipts.',
-    description: 'Timra tests and builds AI workflows for owners and operations teams at small service businesses in South Africa, the UK and the US.',
-    intro: 'Timra helps owners and operations leads decide which tools are worth their time, then builds the workflows their teams can run.',
+    description: 'Timra builds and tests custom AI agents, tools and workflows for small service businesses in South Africa, the UK and the US.',
+    intro: 'Timra helps owners and operations leads choose where AI can help, then builds and tests the agents, tools and workflows their teams can use.',
     render: (p) => `${intro(p, 'About Timra')}<section class="section"><div class="container detail-grid">
       <div class="prose"><h2>Why Timra exists</h2><p>A polished demo can make a tool look ready. We want to know what happens when it gets a duplicate enquiry, an invoice marked paid or a handover with missing information.</p>
       <p>We focus on service businesses with one to twenty people. That’s where a single inbox or spreadsheet can quietly become someone’s second job.</p>
-      <h2>How we work</h2><p>We measure the manual work, test a representative set of cases and keep a named person in charge of the exceptions. Each build comes with clear ownership and handover notes.</p>${link('/method/', 'Read our testing method')}</div>
+      <h2>How we work</h2><p>We measure the manual work, test a representative set of cases and keep a named person in charge of the exceptions. Each build comes with clear ownership and handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}</div>
       <figure class="about-visual"><picture><source srcset="/assets/owner-desk-480.webp 480w, /assets/owner-desk-920.webp 920w" sizes="(max-width: 780px) 90vw, 410px" type="image/webp"><img src="/assets/owner-desk-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="A small-business operator taking notes at a workbench"></picture></figure>
     </div></section>${endCta()}`,
   },
@@ -197,7 +199,7 @@ const articlePages = articles.map((article) => ({
   intro: article.summary, crumbs: insightCrumb, article, render: (page) => articleDetail(page, article),
 }));
 
-export const routes = [...fixed, ...offerPages, ...servicePages, ...marketPages, ...articlePages];
+export const routes = [...fixed, ...offerPages, ...capabilityPages, ...servicePages, ...marketPages, ...articlePages];
 export const notFound = {
   path: '/404/', title: 'Page not found', heading: 'We couldn’t find that page.',
   description: 'Find your way back to Timra’s services, workflow testing method or insights.',
