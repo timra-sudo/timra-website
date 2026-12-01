@@ -34,9 +34,9 @@ export function chromeEnd() {
       <div class="container">
         <div class="footer-main">
           <div><a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
-          <p>Custom AI systems and workflow automation.</p></div>
+          <p>Custom AI agents, tools and workflow automation.</p></div>
           <nav aria-label="Footer navigation">
-            <a href="/about/">About</a><a href="/services/">Workflow services</a><a href="/method/">Our method</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
+            <a href="/about/">About</a><a href="/services/">AI services</a><a href="/method/">Our method</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
           </nav>
           <nav aria-label="Markets">${markets.map((market) => `<a href="/markets/${market.slug}/">${market.label ?? market.name}</a>`).join('')}</nav>
         </div>
@@ -55,7 +55,7 @@ export function htmlHead(page, settings) {
   const graph = [
     {
       '@type': 'Organization', '@id': org, name: 'Timra', url: absolute('/'),
-      logo: absolute('/assets/timra-logo.png'), description: 'Custom AI business systems, workflow automation and practical AI testing.',
+      logo: absolute('/assets/timra-logo.png'), description: 'Custom AI agent development, intelligent business tools and workflow automation for service teams.',
     },
     { '@type': 'WebSite', '@id': site, url: absolute('/'), name: 'Timra', publisher: { '@id': org }, inLanguage: 'en' },
     { '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: page.heading, description: page.description, isPartOf: { '@id': site }, inLanguage: 'en' },
