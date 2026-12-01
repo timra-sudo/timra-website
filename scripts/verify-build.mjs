@@ -75,7 +75,7 @@ for (const path of [...assets, '/assets/owner-desk-920.webp', '/assets/timra-soc
   const data = await stat(join(output, path));
   assert(data.isFile(), 'Missing internal destination ' + path);
 }
-for (const [path, limit] of [['/site.css', 7000], ['/assets/brief.js', 3000]]) {
+for (const [path, limit] of [['/site.css', 7000], ['/assets/enquiry-brief.js', 3000]]) {
   assert(gzipSync(await read(path)).length < limit, path + ' exceeds gzip budget');
 }
 const robots = await read('/robots.txt');

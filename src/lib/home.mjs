@@ -1,7 +1,7 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { esc, icon, link, endCta } from './html.mjs';
 import { contentSystemProof } from './proof.mjs';
-import { pathwayCards } from './offers.mjs';
+import { packagesSection, homeFaq } from './conversion.mjs';
 import { agentShowcase, capabilityCards, deliverySection } from './positioning.mjs';
 
 export function serviceCards() {
@@ -9,7 +9,7 @@ export function serviceCards() {
     <div class="card-top"><span class="card-icon" aria-hidden="true">${service.symbol}</span></div>
     <h3><a href="${servicePath(service.slug)}">${esc(service.short)}</a></h3>
     <p>${esc(service.description)}</p>
-    <a class="text-link" href="${servicePath(service.slug)}" aria-label="Explore ${esc(service.short)}">Explore workflow${icon()}</a>
+    <a class="text-link" href="${servicePath(service.slug)}" aria-label="Explore workflow for ${esc(service.short)}">Explore workflow${icon()}</a>
   </article>`).join('')}</div>`;
 }
 
@@ -28,21 +28,18 @@ export function marketLinks() {
 }
 
 function workflow() {
-  const steps = [
-    ['01', 'Enquiry received', 'Website form → shared inbox', 'Captured', 'ok', '↘'],
-    ['02', 'Check the details', 'Required fields and duplicates', 'Checked', 'ok', '✓'],
-    ['03', 'Send a booking link', 'Approved reply and calendar', 'Ready', 'ok', '↗'],
-    ['04', 'Route exceptions', 'Unclear requests go to a person', 'Manual review', 'manual', '↳'],
+  const tasks = [
+    ['#', 'Prepares weekly reports', 'Google Sheets'],
+    ['W', 'Drafts documents', 'Microsoft Word'],
+    ['+', 'Organises files', 'Google Drive'],
   ];
   return `<div class="workflow-figure">
     <figure class="workflow-panel">
-      <div class="screen-bar mono"><span><b></b> TIMRA / WORKFLOW LAB</span></div>
+      <figcaption class="screen-bar mono"><span><b></b> EXAMPLE AI TEAM</span></figcaption>
       <div class="screen-body">
-        <div class="screen-head"><div><h2>Lead-to-booking</h2><p>From first enquiry to next step.</p></div><span class="screen-mark" aria-hidden="true">⌖</span></div>
-        <ol class="workflow-steps">${steps.map(([number, title, caption, status, tone, mark]) =>
-          `<li><span class="step-icon" aria-hidden="true">${mark}</span><div><strong>${title}</strong><small>${caption}</small></div><span class="status ${tone} mono">${status}</span><span class="sr-only">Step ${number}</span></li>`).join('')}</ol>
+        <ul class="workflow-steps">${tasks.map(([mark, task, tool]) =>
+          `<li><span class="step-icon" aria-hidden="true">${mark}</span><strong>${task}</strong><span class="status ok mono">${tool}</span></li>`).join('')}</ul>
       </div>
-      <figcaption class="screen-footer mono"><span>Illustrative workflow</span></figcaption>
     </figure>
   </div>`;
 }
@@ -84,18 +81,18 @@ function workflowStory() {
   </section>`;
 }
 
-export function home(_page, settings) {
+export function home() {
   return `
   <link rel="stylesheet" href="/home-animation.css">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>Custom AI agents, tools and workflows</p>
-        <h1>Give your team <em>hours back.</em></h1>
-        <p class="lede">Timra builds the AI agents, tools and workflows your business needs. We handle the setup, integrations and testing so your team can get more done.</p>
+        <p class="eyebrow"><i></i>Custom AI agents for small businesses</p>
+        <h1>Your business.<br>Your own <em>AI team.</em></h1>
+        <p class="lede">We build custom AI agents that handle repetitive tasks and connect the tools you already use. Timra handles setup, testing and handover.</p>
         <div class="actions">
-          ${link('/contact/', settings.booking ? 'Book your free workflow audit' : 'Explore the free workflow audit', 'button primary')}
-          ${link('/learn/', 'Explore guides', 'text-link')}
+          ${link('/contact/#enquiry', 'Build My AI Team', 'button primary')}
+          ${link('#content-system', 'See Our Work', 'text-link')}
         </div>
       </div>
       ${workflow()}
@@ -103,24 +100,16 @@ export function home(_page, settings) {
   </section>
   <div class="trust-bar"><div class="container trust-grid">
     <span><b>✓</b> Built around your business</span>
-    <span><b>◷</b> Tested against real tasks</span>
-    <span><b>↳</b> Clear handover for your team</span>
+    <span><b>✓</b> Tested against real tasks</span>
+    <span><b>✓</b> Clear handover for your team</span>
   </div></div>
   <section class="section" id="capabilities" aria-labelledby="capabilities-title">
     <div class="container"><div class="section-head"><div><p class="eyebrow"><i></i>What we build</p><h2 id="capabilities-title">Three ways to solve the work.</h2></div>
-    <p>Use one capability on its own or connect all three in a system built for your team.</p></div>
+    <p>Chasing enquiries, copying data or rebuilding the same report each week? Start with one recurring task.</p></div>
     ${capabilityCards()}</div>
   </section>
   ${agentShowcase()}
   ${workflowStory()}
-  ${deliverySection()}
-  ${contentSystemProof()}
-  <section class="section services-block" id="services">
-    <div class="container">
-      <div class="section-head"><h2>Choose how to get started.</h2><p>Learn the workflow, configure a ready-made system, or have Timra build it for your team.</p></div>
-      ${pathwayCards()}
-    </div>
-  </section>
   <section class="section method-band" id="method">
     <div class="container split-section">
       <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>
@@ -138,21 +127,13 @@ export function home(_page, settings) {
         <a href="/assets/timra-ai-automation.mp4">Download the AI automation demo</a>
       </video>
       <p>A screen recording of connected workflow steps in an automation editor.</p>
+      <button type="button" class="button outline" data-demo-play hidden>Play demo</button>
     </figure>
   </section>
-  <section class="section"><div class="container">
-    <div class="section-head"><h2>What could you automate first?</h2></div>
-    ${serviceCards()}
-  </div></section>
-  <section class="section markets-block"><div class="container">
-    <div class="section-head"><div><p class="eyebrow"><i></i>Where we work</p><h2>Built remotely for<br class="desktop-break"> small service teams.</h2></div>
-    <p>Work with Timra from South Africa, the UK or the US. See local pricing and examples for your team.</p></div>
-    ${marketLinks()}
-  </div></section>
-  <section class="section insights-block"><div class="container">
-    <div class="section-head"><div><p class="eyebrow"><i></i>Insights</p><h2>Start with better questions.</h2></div>${link('/insights/', 'All guides', 'text-link')}</div>
-    ${articleCards()}
-  </div></section>
+  ${contentSystemProof()}
+  ${packagesSection()}
+  ${deliverySection()}
+  ${homeFaq()}
   ${endCta()}
-  <script src="/assets/home-interactions.js" defer></script>`;
+  <script src="/assets/home-review.js" defer></script>`;
 }

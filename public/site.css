@@ -32,6 +32,10 @@ button{cursor:pointer}
 .button.outline{background:transparent;border-color:#4a5155;color:var(--paper)}
 .button.outline:hover{border-color:var(--lime);color:var(--lime)}
 .icon{font-size:1.04em;font-family:Arial,sans-serif}
+.arrow-icon{display:inline-block;width:.72em;height:.72em;position:relative;flex:none}
+.arrow-icon::before,.arrow-icon::after{content:"";position:absolute}
+.arrow-icon::before{inset:0 0 auto auto;width:.43em;height:.43em;border-top:.1em solid;border-right:.1em solid}
+.arrow-icon::after{top:.04em;right:.04em;width:.82em;border-top:.1em solid;transform:rotate(-45deg);transform-origin:right}
 .text-link{color:var(--paper);width:max-content;max-width:100%;justify-content:flex-start;font-size:15px}
 .text-link .icon{color:var(--lime)}
 .text-link:hover{color:var(--lime)}
@@ -402,7 +406,7 @@ button{cursor:pointer}
 }
 
 @keyframes workflow-arrive {
-  from { transform: translateY(var(--motion-rise)); opacity: .72; }
+  from { transform: translateY(var(--motion-rise)); }
   to { transform: translateY(0); opacity: 1; }
 }
 @keyframes workflow-measure { from { transform: scaleX(.24); } to { transform: scaleX(1); } }
@@ -426,3 +430,15 @@ button{cursor:pointer}
 }
 .workflow-steps li { position: relative; }
 @keyframes workflow-connect { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button:hover,.service-card:hover,.market-links a:hover,.department-tabs a:hover,
+  .text-link:hover .icon,.proof-visual a:is(:hover,:focus-visible) img,.hero .button.primary:hover {
+    transform: none;
+  }
+}

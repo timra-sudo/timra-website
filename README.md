@@ -1,6 +1,6 @@
 # Timra website
 
-A static Astro site for Timra’s workflow automation and testing services. Page content, styles, articles, brand assets and audit checks live here. Build output is ordinary HTML, CSS, JavaScript, images and fonts. It can be served by any static host. The website has no paid API, CMS, analytics, server, form or font dependency.
+A static Astro site for Timra’s workflow automation and testing services. Page content, styles, articles, brand assets and audit checks live here. Build output is ordinary HTML, CSS, JavaScript, images and fonts. It can be served by any static host. The public pages render statically. Cloudflare Pages Functions handle guide checkout and can optionally accept project enquiries.
 
 ## Build and verify
 
@@ -17,7 +17,9 @@ npm run dev
 ## Content and enquiries
 
 - Service, sprint, market and static copy live in `src/lib/catalog.mjs` and `src/lib/pages.mjs`. Publish a clustered guide by adding a JSON entry in `src/content/insights/`; use an existing article as the template. The article index, routes and sitemap update at build time.
-- Set `PUBLIC_CONTACT_EMAIL` and/or `PUBLIC_BOOKING_URL` once verified. These settings are public. With both empty, enquiries remain a placeholder and users can download a local brief. With an address, the tool can open an email draft. It never submits a brief in the background.
+- Set `PUBLIC_CONTACT_EMAIL` and/or `PUBLIC_BOOKING_URL` once verified. These settings are public. The default form can download a local brief or open an email draft for the visitor to send.
+- To enable direct delivery, first configure a private HTTPS transport that accepts the enquiry JSON and returns a successful status with `{"accepted":true}` only after taking responsibility for delivery. Set `ENQUIRY_WEBHOOK_URL` and `ENQUIRY_WEBHOOK_TOKEN` as encrypted Pages Functions settings. Confirm delivery with a controlled preview enquiry before building with `PUBLIC_ENQUIRY_FORM=true`. Add a rate limit for `POST /api/enquiry` before enabling the direct form for public traffic.
+- Approved custom package prices belong in `src/lib/conversion.mjs`. Entries without an approved starting price show scope and an enquiry link.
 - Publish measured proof only after the evidence and release review. Remove the Scoreboard’s `noindex` and build again once there are approved public receipts.
 
 ## GitHub and Cloudflare Pages

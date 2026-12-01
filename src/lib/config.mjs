@@ -30,6 +30,7 @@ export function getSettings(env = {}) {
     hasOfficialOrigin: Boolean(official),
     indexable: Boolean(official) && env.SITE_INDEXABLE === 'true' && !previewBranch,
     verification: previewBranch ? '' : (env.GOOGLE_SITE_VERIFICATION || '').trim(),
+    directEnquiry: env.PUBLIC_ENQUIRY_FORM === 'true',
     email,
     booking,
   };

@@ -101,10 +101,22 @@ const agents = [
   ['Administration', '≡', 'Document intake assistant', 'Prepares incoming documents for filing.', 'Sort this week’s approved documents.', ['Check file types and required fields.', 'Suggest names and destinations.', 'Flag private or incomplete files for review.']],
 ];
 
+const exampleOutputs = [
+  'A handover checklist with owners, deadlines and two missing updates flagged.',
+  'A campaign summary with spend, changes in cost per lead and items to investigate.',
+  'A draft month-end summary with missing entries listed by source.',
+  'A draft follow-up with one qualifying question and a suggested booking link.',
+  'A first-week checklist covering access, training and named task owners.',
+  'A draft support reply with links to the guidance it uses.',
+  'A list of possible duplicates and incomplete rows for the data owner.',
+  'An approval brief with supplier details, missing documents and policy checks.',
+  'A filing list with suggested file names and incomplete documents flagged.',
+];
+
 export function agentShowcase() {
   return `<section class="section" id="ai-agents" aria-labelledby="agent-demo-title"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>Illustrative agent library</p><h2 id="agent-demo-title">Meet your new AI team.</h2></div>
-    <p>Start with one specialist or build a collection of 10–20 agents when the work calls for it. Each has a defined role, approved information and a person responsible for review.</p></div>
+    <p>Start with one specialist or connect agents to handle an entire workflow. Your team decides what each agent can access and which decisions need a person.</p></div>
     <div class="department-showcase agent-showcase" data-departments>
       <p>Choose a department to see an example agent at work.</p>
       <div class="department-tabs" data-department-tabs>${agents.map(([name], index) =>
@@ -114,7 +126,9 @@ export function agentShowcase() {
           <div><p class="story-label mono">${esc(name)}</p>
           <h3><span aria-hidden="true">${symbol}</span> ${esc(title)}</h3><p>${esc(detail)}</p>
           <p class="agent-prompt"><strong>Example instruction</strong> ${esc(prompt)}</p></div>
-          <div><p class="story-label mono">HOW IT COULD WORK</p>${formatList(steps, 'ol')}</div>
+          <div><p class="story-label mono">HOW IT COULD WORK</p>${formatList(steps, 'ol')}
+          <p><strong>Example output</strong> ${esc(exampleOutputs[index])}</p>
+          ${link('/contact/#enquiry', 'Discuss This Agent')}</div>
         </div>`).join('')}</div>
     </div>
     ${link('/services/custom-ai-agents/', 'Explore custom AI agent development')}
