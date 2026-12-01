@@ -106,9 +106,14 @@ function isPaid(order) {
     captures[0].amount?.value === price;
 }
 
+async function storedGuide(config) {
+  const encoded = await config.env.GUIDE_FILES.get(guideFile);
+  return typeof encoded === 'string' && encoded.startsWith('JVBERi0') ? encoded : null;
+}
+
 async function start(config, request, url) {
   if (request.headers.get('Origin') !== url.origin) return message('Open checkout from the Timra guide page.', 403);
-  if (!await config.env.GUIDE_FILES.head(guideFile)) return unavailable();
+  if (!await storedGuide(config)) return unavailable();
   const token = await accessToken(config);
   const {ok, order} = await orderRequest(config, token, '', {
     method: 'POST',
@@ -176,10 +181,11 @@ async function file(config, request) {
   const lookup = await orderRequest(config, token, '/' + session.orderId);
   if (!lookup.ok || !isPaid(lookup.order)) return message('This payment could not be verified.', 403);
 
-  const pdf = await config.env.GUIDE_FILES.get(guideFile);
-  if (!pdf?.body) return unavailable();
+  const encoded = await storedGuide(config);
+  if (!encoded) return unavailable();
 
-  return new Response(pdf.body, { headers: {
+  const pdf = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+  return new Response(pdf, { headers: {
     'Content-Type': 'application/pdf',
     'Content-Disposition': 'attachment; filename="Timra-AI-Video-Editing-Guide.pdf"',
     'Cache-Control': 'private, no-store',
