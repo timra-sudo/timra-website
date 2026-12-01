@@ -53,8 +53,8 @@ function articleDetail(page, article) {
 
 const fixed = [
   {
-    path: '/', title: 'Custom AI Agents, Tools and Workflow Automation', heading: 'Give your team hours back.',
-    description: 'Timra builds custom AI agents, intelligent tools and connected workflows for service businesses. We handle configuration, integration, testing and handover.',
+    path: '/', title: 'Custom AI Agents for Small Businesses', heading: 'Your business. Your own AI team.',
+    description: 'Timra builds custom AI agents and automated workflows around your business. Simplify repetitive tasks, connect your tools and explore tailored AI solutions.',
     render: home,
   },
   {
@@ -134,16 +134,16 @@ const fixed = [
       <p class="small">CSV template for Excel, Google Sheets or Numbers.</p>`)}`,
   },
   {
-    path: '/contact/', title: 'Free 20-Minute Workflow Audit', heading: 'Free workflow audit',
-    description: 'Prepare a brief for a free 20-minute Timra workflow audit. Identify where your team spends time and what could be automated first.',
-    intro: 'Bring one recurring task to a 20-minute conversation. We’ll map where the time goes and identify a practical first step for your team.',
+    path: '/contact/', title: 'Discuss Your Custom AI Project', heading: 'What would you like your AI team to do?',
+    description: 'Tell Timra about a recurring task and the tools your team uses. Discuss a custom AI agent, connected team or complete implementation.',
+    intro: 'Tell us what your business does and which task you want help with. We’ll use your brief to discuss a practical first step.',
     render: contact,
   },
   {
     path: '/privacy/', title: 'Website Privacy', heading: 'Website privacy',
     description: 'See how Timra handles data on this website and what to include in a first project enquiry.',
-    render: (p) => `${intro(p)}${prose(`<h2>Using the site</h2><p>This site uses no advertising trackers or analytics tags. The hosting provider may process request information such as an IP address and browser details to deliver and protect the site.</p>
-      <h2>Project briefs</h2><p>The brief builder runs in your browser. It leaves the site only when you download it or choose to open it in your own email app. A booking link, when available, opens the provider’s site.</p>
+    render: (p, settings) => `${intro(p)}${prose(`<h2>Using the site</h2><p>Timra uses Cloudflare Web Analytics to count page visits and measure website performance. This site uses no advertising trackers. The hosting provider may process request information such as an IP address and browser details to deliver and protect the site.</p>
+      <h2>Project briefs</h2><p>${settings.directEnquiry ? 'When you submit a brief, Timra uses the details to review and respond to your enquiry. You can also download a local copy.' : 'The brief builder runs in your browser. You can download a local copy or open the brief in your own email app.'} A booking link, when available, opens the provider’s site.</p>
       <p>Use a short summary and the names of the tools involved. Keep customer details, credentials, invoices and other private records out of a first enquiry.</p>${link('/contact/', 'Project contact')}`)}`,
   },
   {
@@ -157,27 +157,33 @@ function contact(page, settings) {
   const emailLink = settings.email ? link('mailto:' + settings.email, 'Email Timra') : '';
   const bookingLink = settings.booking ? link(settings.booking, 'Book your free 20-minute audit', 'button primary') : '';
   return `${intro(page, 'Project enquiry')}
-    <section class="section"><div class="container detail-grid">
-      <div class="prose"><h2>Prepare your workflow brief</h2>
-        <p>Describe the task without customer records, login details or private documents.</p>
-        <form class="brief" id="brief-form" data-email="${esc(settings.email)}">
-          <label for="task">What task keeps coming back?</label>
+    <section class="section" id="enquiry"><div class="container detail-grid">
+      <div class="prose"><h2>Tell us about the work</h2>
+        <p>Leave out customer records, passwords and private documents. ${link('/privacy/', 'How we handle your details')}</p>
+        <form class="brief" id="brief-form" method="post" action="/api/enquiry" data-email="${esc(settings.email)}">
+          <div class="form-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+          <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
+          <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
+          <label for="task">Task or challenge</label>
           <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Follow up with new enquiries and send the right booking link." required></textarea>
-          <div class="form-row"><div><label for="region">Where is your team?</label><select id="region" name="region" required>
-            <option value="">Select a market</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Elsewhere</option>
-          </select></div><div><label for="frequency">How often does it happen?</label><input id="frequency" name="frequency" maxlength="120" placeholder="Example: 15 times a week"></div></div>
-          <label for="tools">Which tools are involved?</label><input id="tools" name="tools" maxlength="200" placeholder="Example: Gmail, Calendly and a spreadsheet">
-          <div class="actions"><button type="button" class="button ${settings.email ? 'outline' : 'primary'}" id="download-brief">Download your brief <span aria-hidden="true">↓</span></button>
-          ${settings.email ? '<button type="button" class="button primary" id="email-brief">Open email draft <span aria-hidden="true">↗</span></button>' : ''}</div>
+          <div class="form-row"><div><label for="industry">Industry (optional)</label><input id="industry" name="industry" maxlength="100"></div>
+          <div><label for="budget">Budget and currency (optional)</label><input id="budget" name="budget" maxlength="80"></div></div>
+          <label for="context">Tools, frequency or other context (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
+          <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
+          <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
+          ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
+          <button type="button" class="button ${settings.email || settings.directEnquiry ? 'outline' : 'primary'}" id="download-brief" disabled>Download your brief</button></div>
+          ${settings.email && !settings.directEnquiry ? '<p class="small">Your email app opens a draft for you to send.</p>' : ''}
           <p class="small" id="brief-feedback" role="status"></p>
-          <noscript><p>Enable JavaScript to build a downloadable brief.</p></noscript>
+          <noscript><p>${settings.email ? 'You can send your project details using the email link alongside this form.' : 'Enable JavaScript to use this form.'}</p></noscript>
         </form>
       </div>
-      <aside class="side-panel"><p class="eyebrow"><i></i>Next step</p>
-      ${bookingLink ? '<h2>Choose a time</h2><p>Bring your brief and the names of the tools you use.</p>' + bookingLink + emailLink : emailLink ? '<h2>Request an audit by email</h2><p>Send your brief and suggest a time that works for your team.</p>' + emailLink : '<h2>Online booking is coming soon</h2><p>Download your brief now or use the worksheet to estimate the time your team spends on the task.</p>' + link('/resources/owner-hours-audit/', 'Use the Owner Hours Audit')}
-      ${link(sprintPath, 'See the sprint scope')}</aside>
+      <aside class="side-panel"><h2>What happens next?</h2>
+      <p>We review the task, the tools involved and which decisions need your team’s sign-off. If there’s a fit, we’ll discuss scope and pricing with you.</p>
+      ${bookingLink}${emailLink}
+      ${link(sprintPath, 'See the fixed-scope sprint')}</aside>
     </div></section>
-    <script src="/assets/brief.js" defer></script>`;
+    <script src="/assets/enquiry-brief.js" defer></script>`;
 }
 
 const servicePages = services.map((service) => ({

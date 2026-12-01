@@ -5,15 +5,17 @@ export const esc = (value) => String(value).replace(/[&<>"']/g, (char) => escape
 export const paragraphs = (items) => items.map((item) => `<p>${esc(item)}</p>`).join('');
 export const formatList = (items, tag = 'ul') =>
   `<${tag}>${items.map((item) => `<li>${esc(item)}</li>`).join('')}</${tag}>`;
-export const icon = (value = '↗') => `<span class="icon" aria-hidden="true">${value}</span>`;
+export const icon = (value = '↗') => value === '↗'
+  ? '<span class="icon arrow-icon" aria-hidden="true"></span>'
+  : `<span class="icon" aria-hidden="true">${esc(value)}</span>`;
 export const link = (href, label, className = 'text-link', glyph = '↗') =>
   `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
 
 const navItems = [
-  ['/custom/', 'AI Solutions'], ['/learn/', 'Guides'], ['/systems/', 'Systems'], ['/results/', 'Results'],
+  ['/services/custom-ai-agents/', 'AI Agents'], ['/#content-system', 'Our Work'], ['/#pricing', 'Pricing'], ['/learn/', 'Guides'],
 ];
 
-export function chromeStart(page, settings) {
+export function chromeStart(page) {
   const links = navItems.map(([url, label]) =>
     `<a href="${url}"${page.path.startsWith(url) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
   return `
@@ -22,7 +24,7 @@ export function chromeStart(page, settings) {
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
         <nav aria-label="Main navigation">${links}</nav>
-        ${link('/contact/', settings.booking ? 'Book free audit' : 'Free workflow audit', 'button outline')}
+        ${link('/contact/#enquiry', 'Build My AI Team', 'button outline')}
       </div>
     </header>
     <main id="main">`;
@@ -117,6 +119,6 @@ export function intro(page, label = '') {
 export function endCta() {
   return `<section class="wrap-cta"><div class="container"><div class="end-cta">
     <div><p class="eyebrow"><i></i>Project enquiry</p><h2>Which task keeps coming back?</h2></div>
-    ${link('/contact/', 'Start a project', 'button primary')}
+    ${link('/contact/#enquiry', 'Build My AI Team', 'button primary')}
   </div></div></section>`;
 }
