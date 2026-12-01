@@ -87,7 +87,7 @@ export function home(_page, settings) {
     </div>
     <figure class="container automation-demo">
       <figcaption id="automation-demo-title">AI automation in action</figcaption>
-      <video controls playsinline preload="none" poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
+      <video controls autoplay muted loop playsinline poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
         <a href="/assets/timra-ai-automation.mp4">Download the AI automation demo</a>
       </video>
       <p>A screen recording of connected workflow steps in an automation editor.</p>
