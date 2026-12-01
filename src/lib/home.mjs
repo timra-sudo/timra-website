@@ -170,5 +170,5 @@ export function home(_page, settings) {
     ${articleCards()}
   </div></section>
   ${endCta()}
-  <script src="/assets/home-motion.js" defer></script>`;
+  <script src="/assets/home-interactions.js" defer></script>`;
 }
