@@ -179,3 +179,38 @@
 @media (max-width:700px) {
   .agent-panel:not([hidden]) { grid-template-columns: 1fr; gap: 12px; }
 }
+
+:is(#capabilities,#ai-agents) {
+  --section-muted: #46504b;
+  --section-accent: #45591d;
+  --section-border: #d6ddd5;
+  color-scheme: light;
+  background: #fff;
+  color: var(--canvas);
+}
+:is(#capabilities,#ai-agents) .section-head>p,
+:is(#capabilities,#ai-agents) .eyebrow { color: var(--section-muted); }
+:is(#capabilities,#ai-agents) .eyebrow i { background: var(--section-accent); }
+:is(#capabilities,#ai-agents) .text-link { color: var(--canvas); }
+:is(#capabilities,#ai-agents) .text-link .icon,
+:is(#capabilities,#ai-agents) .text-link:hover { color: var(--section-accent); }
+:is(#capabilities,#ai-agents) :focus-visible { outline-color: var(--section-accent); }
+
+#capabilities .service-card { background: #f8faf6; border-color: var(--section-border); }
+#capabilities .service-card:hover { border-color: #8b9b74; box-shadow: 0 12px 28px #151b1518; }
+#capabilities .service-card>p { color: var(--section-muted); }
+#capabilities .service-card h3 a:hover { text-decoration-color: var(--section-accent); }
+#capabilities .card-icon { color: var(--section-accent); background: #edf3e3; border-color: #ced9c0; }
+
+#ai-agents { border-top: 1px solid var(--section-border); }
+#ai-agents .agent-showcase { border-color: var(--section-border); }
+#ai-agents .agent-showcase>p,
+#ai-agents .story-label { color: var(--section-muted); }
+#ai-agents .department-tabs a { border-color: #aab5a8; background: #fff; }
+#ai-agents .department-tabs a:hover { border-color: var(--section-accent); }
+#ai-agents .department-tabs a[aria-selected="true"] { background: var(--lime); border-color: #71843b; }
+#ai-agents .agent-panel { background: #f8faf6; border-color: var(--section-border); }
+#ai-agents .agent-panel h3 span,
+#ai-agents .agent-prompt strong { color: var(--section-accent); }
+#ai-agents .agent-prompt { background: #edf3e3; border-color: #71843b; }
+#ai-agents .agent-panel li { color: var(--section-muted); border-color: #ccd6c6; }
