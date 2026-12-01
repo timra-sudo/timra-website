@@ -85,6 +85,13 @@ export function home(_page, settings) {
         <li><span>03</span><div><h3>Show the receipt</h3><p>Share what changed, what it costs and who owns it.</p></div></li>
       </ol>
     </div>
+    <figure class="container automation-demo">
+      <figcaption id="automation-demo-title">AI automation in action</figcaption>
+      <video controls playsinline preload="none" poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
+        <a href="/assets/timra-ai-automation.mp4">Download the AI automation demo</a>
+      </video>
+      <p>A screen recording of connected workflow steps in an automation editor.</p>
+    </figure>
   </section>
   <section class="section"><div class="container">
     <div class="section-head"><h2>What could you automate first?</h2></div>
