@@ -109,6 +109,7 @@ function departmentShowcase() {
 
 export function home(_page, settings) {
   return `
+  <link rel="stylesheet" href="/home-animation.css">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
