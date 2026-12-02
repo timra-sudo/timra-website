@@ -363,3 +363,54 @@
 #capabilities .button.outline, #capabilities .side-panel { color: var(--canvas); }
 #capabilities .side-panel { background: #f0f4ec; border-color: #c5cec4; }
 #capabilities .side-panel p { color: #46504b; }
+
+/* Client workspace demo */
+.client-workspace { background: #171b1c; }
+.client-workspace .section-head h2 { max-width: 20ch; }
+.workspace-demo { display:grid; gap:clamp(18px,4vw,54px); align-items:start; }
+.workspace-demo.is-interactive { grid-template-columns:minmax(235px,.72fr) minmax(0,1.28fr); }
+.workspace-steps { list-style:none; margin:0; padding:0; }
+.workspace-steps li:not(:last-child)::after { content:"↓"; display:block; margin:1px 0 1px 16px; color:#89918d; }
+.workspace-steps li:has([aria-current="step"])::after { color:var(--lime); }
+.workspace-steps button { width:100%; min-height:44px; padding:8px 14px; color:var(--paper); text-align:left; background:transparent; border:1px solid var(--line); border-radius:6px; }
+.workspace-steps button:hover,.workspace-steps button[aria-current="step"] { border-color:var(--lime); color:var(--lime); background:#273323; }
+.workspace-console { min-width:0; overflow:hidden; border:1px solid #48514c; border-radius:12px; background:var(--canvas); }
+.workspace-console-bar { display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:space-between; padding:12px 18px; font-weight:600; background:var(--panel); border-bottom:1px solid var(--line); }
+.workspace-console-bar span:last-child { color:#bdc7c3; font-size:.8rem; }
+.workspace-stage { padding:clamp(18px,4vw,36px); }
+.workspace-stage h3 { font-size:clamp(1.3rem,2.8vw,1.9rem); }
+.workspace-stage p { margin:9px 0 18px; color:#c3ccc5; }
+.workspace-tags,.workspace-agents,.workspace-results { list-style:none; margin:0; padding:0; }
+.workspace-tags,.workspace-agents { display:flex; flex-wrap:wrap; gap:8px; }
+.workspace-tags li,.workspace-agents li { padding:6px 10px; border:1px solid #53634d; border-radius:6px; background:#273323; }
+.workspace-agents li { font-weight:600; }
+.workspace-agents span,.workspace-results span { display:block; color:#c3ccc5; font-weight:400; font-size:.88rem; }
+.workspace-stage blockquote { margin:0 0 14px; padding:14px 16px; border-left:3px solid var(--lime); border-radius:4px; background:var(--panel); }
+.workspace-stage button[hidden] { display:none; }
+.workspace-results li+li { margin-top:9px; padding-top:9px; border-top:1px solid var(--line); }
+.workspace-delivery { margin-top:24px; max-width:76ch; }
+.workspace-delivery summary { cursor:pointer; font-weight:600; }
+.workspace-delivery p { color:#c3ccc5; margin:10px 0 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .workspace-demo.is-interactive .workspace-stage:not([hidden]) { animation:workspace-enter .3s ease-out both; }
+  .workspace-demo[data-running] .workspace-agents li { animation:workspace-enter .45s ease-out both; }
+  .workspace-demo[data-running] .workspace-agents li:nth-child(2) { animation-delay:90ms; }
+  .workspace-demo[data-running] .workspace-agents li:nth-child(3) { animation-delay:180ms; }
+  .workspace-demo[data-running] .workspace-agents li:nth-child(4) { animation-delay:270ms; }
+  .workspace-demo[data-running] .workspace-agents li:nth-child(5) { animation-delay:360ms; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workspace-steps li:has([aria-current="step"])::after { animation:workspace-arrow .42s ease-out; }
+  @supports (animation-timeline:view()) {
+    .workspace-console { animation:workspace-scroll linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+  }
+}
+@keyframes workspace-arrow { from { transform:translateY(-4px); } }
+@keyframes workspace-scroll { from { opacity:.82; transform:translateY(10px); } }
+@keyframes workspace-enter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:780px) {
+  .workspace-demo.is-interactive { grid-template-columns:minmax(0,1fr); }
+  .workspace-demo.is-interactive .workspace-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .workspace-steps li:not(:last-child)::after { display:none; }
+  .workspace-steps button { height:100%; }
+}

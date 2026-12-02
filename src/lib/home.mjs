@@ -199,6 +199,45 @@ const creativeTools = [
   ['CapCut', 'Review and refine an editable video project where supported.', 'capcut'],
 ];
 
+function clientWorkspace() {
+  const stages = [
+    ['We build your system', 'Timra sets up the agents, instructions, brand knowledge, skills and workflows your team needs.'],
+    ['Your team opens it', 'Start in your agreed AI workspace or open a connected app using your team’s access.'],
+    ['Give it an instruction', 'Start the configured workflow with one request.'],
+    ['Your agents get to work', 'Specialist agents carry the brief through research, scripting, production and quality checks.'],
+    ['Review the output', 'Your team checks the draft assets and calendar before anything goes live.'],
+  ];
+  const views = [
+    `<ul class="workspace-tags"><li>Brand knowledge</li><li>Specialist agents</li><li>Production workflows</li></ul>`,
+    `<ul class="workspace-tags"><li>ChatGPT / Codex</li><li>Claude / Claude Code</li><li>Connected workspace</li></ul>`,
+    `<blockquote>Prepare this week’s marketing content.</blockquote><button type="button" class="button primary" data-workspace-run hidden>Run example</button>`,
+    `<ul class="workspace-agents"><li>Atlas <span>Research</span></li><li>Nova <span>Strategy &amp; scripts</span></li><li>Pixel <span>Creative production</span></li><li>Scout <span>Quality control</span></li><li>Orbit <span>Content planning</span></li></ul>`,
+    `<ul class="workspace-results"><li><strong>Researched topics</strong><span>Briefing mistakes, revision loops and creative testing</span></li><li><strong>Script draft</strong><span>“Three ways to make your next client brief clearer”</span></li><li><strong>Creative drafts</strong><span>One Reel and one carousel ready to review</span></li><li><strong>Content calendar</strong><span>Monday Reel · Wednesday carousel · Friday follow-up</span></li></ul>`,
+  ];
+  return `<section class="section client-workspace" id="client-workspace" aria-labelledby="client-workspace-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="client-workspace-title">Your AI system. Your tools. Your way of working.</h2>
+        <p>Timra configures the agents, tools and workflows. Your team opens the agreed workspace and gives the system an instruction.</p>
+      </div>
+      <div class="workspace-demo" data-workspace-demo>
+        <ol class="workspace-steps" aria-label="Workflow steps" hidden>${stages.map(([title], index) => `<li><button type="button" data-workspace-step="${index}" aria-controls="workspace-stage-${index}">${title}</button></li>`).join('')}</ol>
+        <div class="workspace-console">
+          <div class="workspace-console-bar"><span>Agency workspace</span><span>Interactive example</span></div>
+          ${stages.map(([title, description], index) => `<div class="workspace-stage" id="workspace-stage-${index}" data-workspace-panel>
+            <h3>${title}</h3><p>${description}</p>${views[index]}
+          </div>`).join('')}
+          <p class="sr-only" data-workspace-status role="status"></p>
+        </div>
+      </div>
+      <details class="workspace-delivery"><summary>How deployment and ownership work</summary>
+        <p>Where supported, your team can work inside its own AI platform, for example through a shared Project or a Claude Code configuration. Some workflows run through APIs or connected applications in a separate shared workspace or custom app that your team can access.</p>
+        <p>We agree the deployment method based on platform capabilities, subscriptions, integrations and permissions. Your agreement defines what you own and can access, subject to agreed licences, software terms and third-party dependencies.</p>
+      </details>
+    </div>
+  </section>`;
+}
+
 function creativeWorkflow() {
   return `<section class="section creative-workflow" id="how-it-works" aria-labelledby="workflow-title"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>How it works</p><h2 id="workflow-title">From the first idea to the live post.</h2></div>
@@ -238,14 +277,14 @@ function waysToWork() {
     <div class="section-head"><h2 id="ways-title">Three ways to work with Timra.</h2><p>Pick the level of support that fits your team.</p></div>
     <div class="cards">${paths.map(([name, description, href, action]) => `<article class="service-card"><h3>${name}</h3><p>${description}</p>${link(href, action)}</article>`).join('')}</div>
     <div class="editor-gate">
-      <div><h3>Prompt in your team’s AI workspace</h3><p>Submit the brief in ChatGPT, Claude Code or another supported platform. Timra configures the instructions, approved tools and access for the way your team works.</p></div>
+      <div><h3>Prompt in your team’s AI workspace</h3><p>Open your configured system in the agreed AI platform or connected workspace and give it a brief. ${link('#client-workspace', 'Try the example')}</p></div>
       <div><h3>Open the editable cut in CapCut</h3><p>Where the tested setup supports an editable project, your editor opens it in CapCut and approves the final version before publishing.</p></div>
     </div>
   </div></section>`;
 }
 
 const creativeFaq = [
-  ['Where does the system live?', 'The prompt starts in your approved AI workspace. Timra configures the production steps and handoffs separately around the platforms you use. Your editor reviews a supported editable project in CapCut.'],
+  ['Where does the system live?', 'Depending on your tools and access, your team can work inside its own AI platform or use a separate connected workspace. We agree which setup works for you before building.'],
   ['Who approves and publishes?', 'Your team approves what goes live. We agree which channels we can connect, how publishing is handled and who verifies it.'],
   ['Can my editors change the work?', 'We test a supported CapCut project with your team. Edits such as cuts and captions can be scoped as editable layers. Rendered assets, including some motion graphics, are delivered as media.'],
   ['Will it follow each client’s brand?', 'We keep each client’s source files, rules and approvals separate. We test the same production workflow against the approved brief for each client.'],
@@ -260,7 +299,7 @@ export function home() {
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">Timra builds custom AI agents, tools and automated workflows around your agency, from client brief to live creative.</p>
+        <p class="lede">Timra builds custom AI agents, tools and workflows that take your agency from client brief to live creative. Your team starts with a prompt in your AI workspace.</p>
         <div class="actions">
           ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
           ${link('#content-system', 'See It in Action', 'text-link')}
@@ -271,6 +310,7 @@ export function home() {
   </section>
   ${contentSystemProof()}
   ${creativeWorkflow()}
+  ${clientWorkspace()}
   <section class="section method-band" id="method">
     <div class="container split-section">
       <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>

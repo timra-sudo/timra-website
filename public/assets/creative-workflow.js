@@ -186,3 +186,53 @@ if ('IntersectionObserver' in window) {
   enhanceWorkflowStory();
   enhanceDemoPlayback();
 }
+
+function enhanceClientWorkspace() {
+  const demo = document.querySelector('[data-workspace-demo]');
+  if (!demo) return;
+  const steps = [...demo.querySelectorAll('[data-workspace-step]')];
+  const panels = [...demo.querySelectorAll('[data-workspace-panel]')];
+  const run = demo.querySelector('[data-workspace-run]');
+  const status = demo.querySelector('[data-workspace-status]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pending;
+
+  function show(index) {
+    steps.forEach((step, i) => {
+      if (i === index) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+      panels[i].hidden = i !== index;
+    });
+    status.textContent = steps[index].textContent;
+  }
+
+  steps.forEach((step, i) => step.addEventListener('click', () => {
+    clearTimeout(pending);
+    delete demo.dataset.running;
+    show(i);
+  }));
+
+  run.addEventListener('click', () => {
+    if (reduceMotion.matches) {
+      show(4);
+      steps[4].focus();
+      return;
+    }
+    demo.dataset.running = '';
+    show(3);
+    steps[3].focus();
+    pending = setTimeout(() => {
+      const shouldMoveFocus = document.activeElement === steps[3];
+      delete demo.dataset.running;
+      show(4);
+      if (shouldMoveFocus) steps[4].focus();
+    }, 1300);
+  });
+
+  show(2);
+  demo.querySelector('.workspace-steps').hidden = false;
+  run.hidden = false;
+  demo.classList.add('is-interactive');
+}
+
+enhanceClientWorkspace();
