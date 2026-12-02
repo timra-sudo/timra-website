@@ -53,7 +53,7 @@ function articleDetail(page, article) {
 
 const fixed = [
   {
-    path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Get more campaigns live with AI.',
+    path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
     description: 'Timra builds AI agents and creative automation for marketing agencies. Turn briefs and raw footage into branded campaigns, from ideation to verified publishing.',
     render: home,
   },

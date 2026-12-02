@@ -1,5 +1,4 @@
 import { esc, intro, link } from './html.mjs';
-import { customDemos } from './home.mjs';
 import { capabilityCards, deliverySection } from './positioning.mjs';
 
 const blueprintPath = '/learn/ai-video-editing-blueprint/';
@@ -50,14 +49,13 @@ export const offerPages = [
     description: 'Have Timra scope, configure and test a custom build with specialised AI agents, intelligent tools or connected automation.',
     intro: 'Timra handles the technical build, from one AI agent to a system of agents, tools and workflows built around how your team works.',
     service: true,
-    render: (page) => `${intro(page, 'Timra Custom AI')}
+    render: (page) => `${intro(page, 'Timra Custom')}
       <section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}</div></section>
-      ${customDemos()}
       ${deliverySection()}
       ${section(`<h2>Where this can help</h2><p>These are examples of possible builds. Scope and outcomes depend on your process and tools.</p>
         ${questions(departmentExamples)}`)}
       ${section(`<h2>Start with one workflow</h2><p>Use the free audit to identify a sensible starting point. The 7-Day Workflow Fix Sprint is available for suitable single-workflow scopes. Larger systems get a custom quote.</p>
-        <div class="actions">${link('/contact/#custom-enquiry', 'Discuss your workflow', 'button primary')}${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>`)}`,
+        <div class="actions">${link('/contact/', 'Explore the free workflow audit', 'button primary')}${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>`)}`,
   },
   {
     path: '/learn/', title: 'Practical AI Automation Guides', heading: 'Timra Learn',
@@ -108,10 +106,8 @@ export const offerPages = [
           <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>${guidePrice}</strong></p>
           <p class="small">21-page PDF for Windows. Download after checkout.</p>
           <form class="guide-payment" method="post" action="/api/guide/start">
-            <button type="submit" class="button primary" name="method" value="card">Buy now · Debit or credit card</button>
-            <button type="submit" class="button outline" name="method" value="paypal">Pay with PayPal</button>
+            <button type="submit" class="button primary">Buy now</button>
           </form>
-          <p class="small">Card payments use PayPal’s guest checkout where available.</p>
           <a class="text-link" href="/assets/timra-editing-brief.txt" download>Download the free sample brief</a>
         </div>
       </div></section>`,

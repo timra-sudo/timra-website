@@ -1,5 +1,7 @@
 const orderPage = '/learn/ai-video-editing-blueprint/';
 const downloadPage = orderPage + 'download/';
+const hostedCheckout = 'https://www.paypal.com/ncp/payment/VJFCQRDTJZFSQ';
+const hostedProduct = 'AI Video Editing Guide (ChatGPT & Claude Code)';
 const guideFile = 'Timra_AI_Video_Editing_Guide_Personalized.pdf';
 const price = '15.00';
 const currency = 'USD';
@@ -10,13 +12,14 @@ const encoder = new TextEncoder();
 const sessionName = '__Host-timra-guide';
 
 function redirect(location, headers = {}) {
-  return new Response(null, { status: 303, headers: { Location: location, 'Cache-Control': 'no-store', ...headers } });
+  return new Response(null, { status: 303, headers: { Location: location, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', ...headers } });
 }
 
 function message(body, status) {
   return new Response(body, { status, headers: {
     'Cache-Control': 'no-store',
     'Content-Type': 'text/plain; charset=utf-8',
+    'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff',
   } });
 }
@@ -59,7 +62,7 @@ async function readSession(config, request) {
   if (parts?.length !== 4) return null;
 
   const [kind, orderId, expires, signature] = parts;
-  if (!['order','paid'].includes(kind) || !orderPattern.test(orderId) ||
+  if (!['order','paid','hosted-paid'].includes(kind) || !orderPattern.test(orderId) ||
       !/^\d{10}$/.test(expires) || Number(expires) <= Date.now() / 1000 ||
       !/^[a-f0-9]{64}$/.test(signature)) return null;
 
@@ -120,6 +123,10 @@ async function start(config, request, url) {
   if (method !== null && method !== 'paypal' && method !== 'card') return message('Choose a payment option on the guide page.', 400);
   const landingPage = { paypal: 'LOGIN', card: 'GUEST_CHECKOUT' };
   if (!await storedGuide(config)) return unavailable();
+  if (method === null && config.env.PAYPAL_MODE === 'live' && config.env.PAYPAL_PDT_TOKEN) {
+    return redirect(hostedCheckout);
+  }
+
   const token = await accessToken(config);
   const {ok, order} = await orderRequest(config, token, '', {
     method: 'POST',
@@ -130,19 +137,11 @@ async function start(config, request, url) {
         reference_id: sku,
         description: 'Timra AI Video Editing Guide (digital PDF)',
         amount: { currency_code: currency, value: price, breakdown: { item_total: { currency_code: currency, value: price } } },
-        items: [{
-          name: 'Timra AI Video Editing Guide',
-          sku,
-          category: 'DIGITAL_GOODS',
-          quantity: '1',
-          unit_amount: { currency_code: currency, value: price },
-          image_url: 'https://pics.paypal.com/00/p/ZTIyMTU1MTQtZWMzNi00MTc3LWFjZmMtMzNkYzczZjMzNzFi/image_12.PNG',
-          url: url.origin + orderPage,
-        }],
+        items: [{ name: 'Timra AI Video Editing Guide', sku, category: 'DIGITAL_GOODS', quantity: '1', unit_amount: { currency_code: currency, value: price } }],
       }],
       payment_source: { paypal: { experience_context: {
         brand_name: 'Timra',
-        landing_page: landingPage[method] ?? 'NO_PREFERENCE',
+        landing_page: landingPage[method] ?? 'GUEST_CHECKOUT',
         shipping_preference: 'NO_SHIPPING',
         user_action: 'PAY_NOW',
         return_url: url.origin + '/api/guide/return',
@@ -160,9 +159,52 @@ async function start(config, request, url) {
   return redirect(destination.href, { 'Set-Cookie': await signedSession(config, order.id, 'order', 3600) });
 }
 
-async function finish(config, request, url) {
+async function verifyHostedPayment(config, transactionId) {
+  const response = await fetch('https://' + config.approvalHost + '/cgi-bin/webscr', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ cmd: '_notify-synch', tx: transactionId, at: config.env.PAYPAL_PDT_TOKEN }),
+    redirect: 'error',
+  });
+  if (!response.ok) throw new Error('PayPal payment verification is unavailable');
+
+  const [result, ...lines] = (await response.text()).trim().split(/\r?\n/);
+  if (result !== 'SUCCESS') return false;
+
+  const details = new URLSearchParams(lines.filter(Boolean).join('&'));
+  const knownValue = (name, value) => {
+    const values = details.getAll(name);
+    return values.length === 1 && values[0] === value;
+  };
+
+  const nameField = details.has('item_name1') ? 'item_name1' : 'item_name';
+  const quantityField = details.has('quantity1') ? 'quantity1' : 'quantity';
+  return knownValue('txn_id', transactionId) &&
+    knownValue('payment_status', 'Completed') &&
+    knownValue('mc_currency', currency) &&
+    knownValue('mc_gross', price) &&
+    knownValue(nameField, hostedProduct) &&
+    (!details.has(quantityField) || knownValue(quantityField, '1')) &&
+    (!details.has('num_cart_items') || knownValue('num_cart_items', '1')) &&
+    !details.has('item_name2');
+}
+
+async function finishHosted(config, request, transactionId) {
+  if (!config.env.PAYPAL_PDT_TOKEN || !orderPattern.test(transactionId)) return redirect(downloadPage);
   const session = await readSession(config, request);
-  if (!session || session.orderId !== url.searchParams.get('token')) return redirect(downloadPage);
+  if (session?.kind === 'hosted-paid' && session.orderId === transactionId) return redirect(downloadPage);
+
+  if (!await verifyHostedPayment(config, transactionId)) return redirect(downloadPage);
+  return redirect(downloadPage, { 'Set-Cookie': await signedSession(config, transactionId, 'hosted-paid', 86400) });
+}
+
+async function finish(config, request, url) {
+  const transactions = url.searchParams.getAll('tx');
+  if (transactions.length === 1) return finishHosted(config, request, transactions[0]);
+  if (transactions.length > 1) return redirect(downloadPage);
+
+  const session = await readSession(config, request);
+  if (session?.kind !== 'order' && session?.kind !== 'paid' || session.orderId !== url.searchParams.get('token')) return redirect(downloadPage);
 
   const token = await accessToken(config);
   const path = '/' + session.orderId;
@@ -190,11 +232,13 @@ async function finish(config, request, url) {
 
 async function file(config, request) {
   const session = await readSession(config, request);
-  if (session?.kind !== 'paid') return message('Download unavailable. Finish checkout and return in the same browser.', 403);
+  if (!session || session.kind === 'order') return message('Download unavailable. Finish checkout and return in the same browser.', 403);
 
-  const token = await accessToken(config);
-  const lookup = await orderRequest(config, token, '/' + session.orderId);
-  if (!lookup.ok || !isPaid(lookup.order)) return message('This payment could not be verified.', 403);
+  if (session.kind === 'paid') {
+    const token = await accessToken(config);
+    const lookup = await orderRequest(config, token, '/' + session.orderId);
+    if (!lookup.ok || !isPaid(lookup.order)) return message('This payment could not be verified.', 403);
+  }
 
   const encoded = await storedGuide(config);
   if (!encoded) return unavailable();

@@ -37,6 +37,18 @@ function enhanceWorkflowStory() {
   observer.observe(board.closest('.story-grid'));
 }
 
+function enhanceCreativeReveals() {
+  const elements = document.querySelectorAll('[data-campaign-flow], [data-production-phase]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({isIntersecting, target}) => {
+      if (!isIntersecting) return;
+      target.classList.add('has-entered');
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.2 });
+  elements.forEach(element => observer.observe(element));
+}
+
 function enhanceDepartments() {
   const showcase = document.querySelector('[data-departments]');
   if (!showcase) return;
@@ -146,7 +158,7 @@ function enhanceReportDemo() {
   button.addEventListener('click', () => {
     const total = counts.reduce((sum, count) => sum + count, 0);
     const brief = [
-      'Scout | Weekly enquiries', '',
+      'Ledger | Weekly enquiries', '',
       ...counts.map((count, index) => `Sample row ${index + 1}: ${count}`),
       '', `Total: ${total} enquiries`,
       'Suggested filing folder: Weekly Reports',
@@ -170,6 +182,7 @@ enhanceReportDemo();
 
 enhanceDepartments();
 if ('IntersectionObserver' in window) {
+  enhanceCreativeReveals();
   enhanceWorkflowStory();
   enhanceDemoPlayback();
 }
