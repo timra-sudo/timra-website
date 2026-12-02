@@ -191,14 +191,25 @@ const productionPhases = [
   ['Publish', ['orbit']],
 ];
 
-const creativeTools = [
-  ['ChatGPT / Codex', 'Briefs and brand rules', 'openai'],
-  ['Claude Code', 'Workflow steps and files'],
-  ['Higgsfield', 'B-roll and animation', 'higgsfield'],
-  ['Remotion', 'Branded motion graphics', 'remotion'],
-  ['Canva', 'Carousels and covers'],
-  ['CapCut', 'Editable cuts where supported', 'capcut'],
+const promptPlatforms = [
+  ['ChatGPT Codex', '', 'openai'],
+  ['Claude Code', '', 'claude-code'],
 ];
+
+const creativeTools = [
+  ['Higgsfield', 'B-roll and animation', 'higgsfield'],
+  ['Remotion', 'Motion graphics', 'remotion'],
+  ['Canva', 'Carousels and covers', 'canva'],
+  ['CapCut', 'Video edits and captions', 'capcut'],
+  ['Adobe Photoshop', 'Image editing', 'photoshop'],
+  ['Adobe Premiere Pro', 'Video editing', 'premiere'],
+  ['ElevenLabs', 'Voice-overs and sound effects', 'elevenlabs'],
+];
+
+function toolGrid(tools, className = '') {
+  return `<ul class="tool-grid ${className}">${tools.map(([name, detail, mark]) => `
+    <li><strong class="tool-name"><span class="tool-mark" data-tool="${mark}" aria-hidden="true"></span>${name}</strong>${detail ? `<small>${detail}</small>` : ''}</li>`).join('')}</ul>`;
+}
 
 function clientWorkspace() {
   const stages = [
@@ -250,8 +261,12 @@ function creativeWorkflow() {
           '<p><strong>Human editor</strong> makes the final edits and signs off.</p>'}
       </li>`).join('')}
     </ol>
-    <h3 class="tool-heading">The tools behind the workflow</h3>
-    <ul class="tool-grid">${creativeTools.map(([name, detail, mark]) => `<li><strong class="tool-name">${mark ? `<span class="tool-mark" data-tool="${mark}" aria-hidden="true"></span>` : ''}${name}</strong><small>${detail}</small></li>`).join('')}</ul>
+    <h3 class="tool-heading">Where your team prompts</h3>
+    <p class="tool-intro">Use one workspace to prompt and run your configured agents.</p>
+    ${toolGrid(promptPlatforms, 'prompt-platforms')}
+    <h3 class="tool-heading">Tools your agents can work with</h3>
+    <p class="tool-intro">We choose and test the connections your workflow needs.</p>
+    ${toolGrid(creativeTools)}
     <p>${link('/services/creative-automation/', 'Explore creative automation')}</p>
   </div></section>`;
 }
