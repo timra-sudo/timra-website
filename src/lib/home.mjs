@@ -178,7 +178,7 @@ function campaignPreview() {
         <strong>Paid ad</strong><small>Canva</small>
       </a></li>
     </ul>
-    <p class="campaign-credit">Illustrative workflow · Public format examples</p>
+    
   </figure>`;
 }
 
