@@ -414,3 +414,22 @@
   .workspace-steps li:not(:last-child)::after { display:none; }
   .workspace-steps button { height:100%; }
 }
+/* Light backgrounds for the workspace and work options */
+.client-workspace,#ways-to-work { background:#fff; color:var(--canvas); color-scheme:light; }
+:is(.client-workspace,#ways-to-work) .section-head>p { color:#48524d; }
+:is(.client-workspace,#ways-to-work) :focus-visible { outline-color:#465e25; }
+
+.client-workspace .workspace-console { color:var(--paper); color-scheme:dark; }
+.client-workspace .workspace-console :focus-visible { outline-color:var(--lime); }
+.client-workspace .workspace-steps li:not(:last-child)::after { color:#626f67; }
+.client-workspace .workspace-steps li:has([aria-current="step"])::after { color:#465e25; }
+.client-workspace .workspace-steps button { color:var(--canvas); background:#f6f8f5; border-color:#d2dad3; }
+.client-workspace .workspace-steps button:is(:hover,[aria-current="step"]) { color:#344c1c; background:#edf5df; border-color:#6b8247; }
+.client-workspace .workspace-delivery p { color:#48524d; }
+
+#ways-to-work .service-card { background:#f6f8f5; border-color:#d2dad3; }
+#ways-to-work .service-card:is(:hover,:focus-within) { border-color:#63744d; }
+#ways-to-work .service-card>p,#ways-to-work .editor-gate p { color:#48524d; }
+#ways-to-work .editor-gate { border-top-color:#d2dad3; }
+#ways-to-work .text-link { color:var(--canvas); }
+#ways-to-work .text-link .icon,#ways-to-work .text-link:hover { color:#465e25; }
