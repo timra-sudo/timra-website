@@ -260,7 +260,7 @@ export function home() {
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">Timra builds custom AI agents, tools and automated workflows around your agency, from client brief to live creative. We handle the technical setup so your team can focus on the campaign.</p>
+        <p class="lede">Timra builds custom AI agents, tools and automated workflows around your agency, from client brief to live creative.</p>
         <div class="actions">
           ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
           ${link('#content-system', 'See It in Action', 'text-link')}
