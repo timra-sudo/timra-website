@@ -106,10 +106,8 @@ export const offerPages = [
           <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>${guidePrice}</strong></p>
           <p class="small">21-page PDF for Windows. Download after checkout.</p>
           <form class="guide-payment" method="post" action="/api/guide/start">
-            <button type="submit" class="button primary" name="method" value="paypal" aria-label="Buy now with PayPal">Buy now <span aria-hidden="true">· PayPal</span></button>
-            <button type="submit" class="button outline" name="method" value="card">Debit or credit card</button>
+            <button type="submit" class="button primary">Buy now</button>
           </form>
-          <p class="small">PayPal processes both options. Guest card checkout depends on availability.</p>
           <a class="text-link" href="/assets/timra-editing-brief.txt" download>Download the free sample brief</a>
         </div>
       </div></section>`,
