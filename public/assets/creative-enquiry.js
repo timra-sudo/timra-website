@@ -6,6 +6,11 @@ const draft = document.querySelector('#email-brief');
 const projectType = form.elements.projectType;
 const projectLabels = Object.fromEntries([...projectType.options].map(option => [option.value, option.text]));
 function setTypeFromLink() {
+  const selected = new URLSearchParams(location.search).get('package');
+  if (selected && Object.hasOwn(projectLabels, selected)) {
+    projectType.value = selected;
+    return;
+  }
   if (location.hash === '#custom-enquiry') projectType.value = 'other';
   if (location.hash === '#enquiry') projectType.value = 'creative';
 }
@@ -13,14 +18,16 @@ setTypeFromLink();
 window.addEventListener('hashchange', setTypeFromLink);
 
 const labels = {
-  projectType: 'Project type',
+  projectType: 'Package or project type',
   name: 'Name',
   email: 'Email',
   business: 'Business',
+  businessWebsite: 'Business website',
   task: 'Task or challenge',
   software: 'Current tools',
   budget: 'Budget',
-  context: 'Context',
+  monthlyOutput: 'Monthly creative output',
+  context: 'Additional information',
 };
 
 function readBrief() {

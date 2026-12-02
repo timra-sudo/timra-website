@@ -4,6 +4,8 @@ const fieldLimits = {
   name: 100,
   email: 254,
   business: 150,
+  businessWebsite: 250,
+  monthlyOutput: 100,
   task: 1200,
   industry: 100,
   budget: 80,
@@ -51,7 +53,8 @@ export async function onRequest({ request, env }) {
     if (typeof value !== 'string' || value.length > max) return reply(422);
     brief[key] = value.trim();
   }
-  if (brief.projectType && !['creative', 'agency', 'other'].includes(brief.projectType)) return reply(422);
+  const projectTypes = ['creative', 'agency', 'other', 'workflow-sprint', 'production-system', 'creative-engine', 'ongoing-support'];
+  if (brief.projectType && !projectTypes.includes(brief.projectType)) return reply(422);
   if (required.some((key) => !brief[key]) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(brief.email)) return reply(422);
 
   let destination;

@@ -12,7 +12,7 @@ export const link = (href, label, className = 'text-link', glyph = '↗') =>
   `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
 
 const navItems = [
-  ['/#how-it-works', 'Creative Automation'], ['/#content-system', 'Our Work'], ['/#pricing', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'],
+  ['/#how-it-works', 'Creative Automation'], ['/#content-system', 'Our Work'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'],
 ];
 
 export function chromeStart(page) {
