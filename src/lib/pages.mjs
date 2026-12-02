@@ -1,6 +1,7 @@
 import { articles, services, markets, articlePath, marketPath, servicePath } from './catalog.mjs';
 import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
+import { creativePackages, pricingPage } from './conversion.mjs';
 import { offerPages } from './offers.mjs';
 import { capabilityCards, capabilityPages } from './positioning.mjs';
 
@@ -52,6 +53,7 @@ function articleDetail(page, article) {
 }
 
 const fixed = [
+  pricingPage,
   {
     path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
     description: 'Timra builds AI agents and creative automation for marketing agencies. Turn briefs and raw footage into branded campaigns, from ideation to verified publishing.',
@@ -161,20 +163,24 @@ function contact(page, settings) {
       <div class="prose"><h2>Tell us about the work</h2>
         <p>Leave out customer records, passwords and private documents. ${link('/privacy/', 'How we handle your details')}</p>
         <form class="brief" id="brief-form" method="post" action="/api/enquiry" data-email="${esc(settings.email)}">
-          <div id="custom-enquiry"><label for="project-type">What do you need help with?</label>
+          <div id="custom-enquiry"><label for="project-type">Package or project type</label>
           <select id="project-type" name="projectType" required>
-            <option value="creative">Creative production</option>
+            <option value="creative">Creative production · Help me choose</option>
+            ${creativePackages.map(({id, name}) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}
+            <option value="ongoing-support">Ongoing Support</option>
             <option value="agency">Agency operations</option>
-            <option value="other">Other business automation</option>
+            <option value="other">Custom AI Automation</option>
           </select></div>
           <div class="form-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
           <div><label for="email">Work email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
           <label for="business">Agency or business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
-          <label for="task">Task or challenge</label>
+          <label for="business-website">Business website (optional)</label><input id="business-website" name="businessWebsite" type="url" autocomplete="url" maxlength="250" placeholder="https://">
+          <label for="task">Main automation challenge</label>
           <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Turn client briefs and raw footage into approved, published campaigns." required></textarea>
           <div class="form-row"><div><label for="software">Current tools or editing software (optional)</label><input id="software" name="software" maxlength="160"></div>
           <div><label for="budget">Budget and currency (optional)</label><input id="budget" name="budget" maxlength="80"></div></div>
-          <label for="context">Monthly volume, editor count or other context (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
+          <label for="monthly-output">Approximate monthly creative output (optional)</label><input id="monthly-output" name="monthlyOutput" maxlength="100" placeholder="e.g. 40 videos and 12 carousels per month">
+          <label for="context">Additional information (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
           <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
           ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
@@ -186,9 +192,9 @@ function contact(page, settings) {
       <aside class="side-panel"><h2>What happens next?</h2>
       <p>We review the task, the tools involved and which decisions need your team’s sign-off. If there’s a fit, we’ll discuss scope and pricing with you.</p>
       ${bookingLink}${emailLink}
-      ${link(sprintPath, 'See the fixed-scope sprint')}</aside>
+      ${link('/pricing/', 'Compare packages and pricing')}</aside>
     </div></section>
-    <script src="/assets/creative-enquiry.js" defer></script>`;
+    <script src="/assets/creative-enquiry.js?v=packages" defer></script>`;
 }
 
 const servicePages = services.map((service) => ({

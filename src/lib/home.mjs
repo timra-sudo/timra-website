@@ -1,5 +1,6 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { esc, icon, link } from './html.mjs';
+import { packagesSection } from './conversion.mjs';
 import { contentSystemProof } from './proof.mjs';
 import { agentShowcase } from './positioning.mjs';
 
@@ -313,12 +314,7 @@ export function home() {
   ${clientWorkspace()}
   ${creativeDelivery()}
   ${waysToWork()}
-  <section class="section services-block" id="pricing" aria-labelledby="pricing-title"><div class="container split-section">
-    <div><h2 id="pricing-title">Start with the work you need.</h2><p class="lede">Creative Engine projects are quoted after we agree the formats, approval steps and publishing scope.</p></div>
-    <div class="side-panel"><h3>7-Day Workflow Fix Sprint</h3><p>One eligible workflow with a fixed scope.</p>
-    <p class="price mono">${markets.map(market => esc(market.price.replace(/^\$/, 'US$'))).join(' / ')}</p>
-    ${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>
-  </div></section>
+  ${packagesSection()}
   <section class="section" id="capabilities"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
       <p class="lede">Explore custom agents, tools and workflow automation for recurring work outside creative production.</p>
