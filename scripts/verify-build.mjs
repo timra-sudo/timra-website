@@ -65,7 +65,8 @@ for (const page of [...routes, notFound]) {
 }
 for (const [path, html] of htmlByPath) {
   for (const [, value] of html.matchAll(hrefs)) {
-    const [target, id] = value.split('#');
+    const [destination, id] = value.split('#');
+    const target = destination.split('?')[0];
     if (id) assert.match(htmlByPath.get(target || path) ?? '', new RegExp('id="' + id + '"'), path + ' → ' + value);
     if (!target || htmlByPath.has(target)) continue;
     assets.add(target);

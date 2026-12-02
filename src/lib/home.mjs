@@ -131,7 +131,7 @@ export function customDemos() {
     </div></section>
     ${agentShowcase()}
     ${workflowStory()}
-    <script src="/assets/creative-workflow.js" defer></script>`;
+    <script src="/assets/creative-workflow.js?v=client-workspace" defer></script>`;
 }
 
 const creativeAgents = {
@@ -345,5 +345,5 @@ export function home() {
     <div><p class="eyebrow"><i></i>Tell us about your agency</p><h2>Which campaign keeps getting stuck?</h2></div>
     ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
   </div></section>
-  <script src="/assets/creative-workflow.js" defer></script>`;
+  <script src="/assets/creative-workflow.js?v=client-workspace" defer></script>`;
 }
