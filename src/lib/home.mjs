@@ -212,7 +212,6 @@ function creativeWorkflow() {
     </ol>
     <h3 class="tool-heading">The tools behind the workflow</h3>
     <ul class="tool-grid">${creativeTools.map(([name, detail, mark]) => `<li><strong class="tool-name">${mark ? `<span class="tool-mark" data-tool="${mark}" aria-hidden="true"></span>` : ''}${name}</strong><small>${detail}</small></li>`).join('')}</ul>
-    <p class="small">Independent implementation using third-party tools.</p>
   </div></section>`;
 }
 

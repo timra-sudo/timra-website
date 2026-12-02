@@ -179,7 +179,6 @@ function contact(page, settings) {
           <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
           ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
           <button type="button" class="button ${settings.email || settings.directEnquiry ? 'outline' : 'primary'}" id="download-brief" disabled>Download your brief</button></div>
-          ${settings.email && !settings.directEnquiry ? '<p class="small">Your email app opens a draft for you to send.</p>' : ''}
           <p class="small" id="brief-feedback" role="status"></p>
           <noscript><p>${settings.email ? 'You can send your project details using the email link alongside this form.' : 'Enable JavaScript to use this form.'}</p></noscript>
         </form>
