@@ -130,7 +130,15 @@ async function start(config, request, url) {
         reference_id: sku,
         description: 'Timra AI Video Editing Guide (digital PDF)',
         amount: { currency_code: currency, value: price, breakdown: { item_total: { currency_code: currency, value: price } } },
-        items: [{ name: 'Timra AI Video Editing Guide', sku, category: 'DIGITAL_GOODS', quantity: '1', unit_amount: { currency_code: currency, value: price } }],
+        items: [{
+          name: 'Timra AI Video Editing Guide',
+          sku,
+          category: 'DIGITAL_GOODS',
+          quantity: '1',
+          unit_amount: { currency_code: currency, value: price },
+          image_url: 'https://pics.paypal.com/00/p/ZTIyMTU1MTQtZWMzNi00MTc3LWFjZmMtMzNkYzczZjMzNzFi/image_12.PNG',
+          url: url.origin + orderPage,
+        }],
       }],
       payment_source: { paypal: { experience_context: {
         brand_name: 'Timra',

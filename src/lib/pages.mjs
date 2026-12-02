@@ -53,8 +53,8 @@ function articleDetail(page, article) {
 
 const fixed = [
   {
-    path: '/', title: 'Custom AI Agents for Small Businesses', heading: 'Your business. Your own AI team.',
-    description: 'Timra builds custom AI agents and automated workflows around your business. Simplify repetitive tasks, connect your tools and explore tailored AI solutions.',
+    path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Get more campaigns live with AI.',
+    description: 'Timra builds AI agents and creative automation for marketing agencies. Turn briefs and raw footage into branded campaigns, from ideation to verified publishing.',
     render: home,
   },
   {
@@ -134,9 +134,9 @@ const fixed = [
       <p class="small">CSV template for Excel, Google Sheets or Numbers.</p>`)}`,
   },
   {
-    path: '/contact/', title: 'Discuss Your Custom AI Project', heading: 'What would you like your AI team to do?',
-    description: 'Tell Timra about a recurring task and the tools your team uses. Discuss a custom AI agent, connected team or complete implementation.',
-    intro: 'Tell us what your business does and which task you want help with. We’ll use your brief to discuss a practical first step.',
+    path: '/contact/', title: 'Discuss Your Creative Automation Project', heading: 'What would you like to build?',
+    description: 'Tell Timra what slows down your creative production, agency operations or other business workflows.',
+    intro: 'Tell us where work gets held up and what you’d like to get done faster. We’ll use your brief to discuss a practical first step.',
     render: contact,
   },
   {
@@ -161,14 +161,20 @@ function contact(page, settings) {
       <div class="prose"><h2>Tell us about the work</h2>
         <p>Leave out customer records, passwords and private documents. ${link('/privacy/', 'How we handle your details')}</p>
         <form class="brief" id="brief-form" method="post" action="/api/enquiry" data-email="${esc(settings.email)}">
+          <div id="custom-enquiry"><label for="project-type">What do you need help with?</label>
+          <select id="project-type" name="projectType" required>
+            <option value="creative">Creative production</option>
+            <option value="agency">Agency operations</option>
+            <option value="other">Other business automation</option>
+          </select></div>
           <div class="form-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
-          <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
-          <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
+          <div><label for="email">Work email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
+          <label for="business">Agency or business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
           <label for="task">Task or challenge</label>
-          <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Follow up with new enquiries and send the right booking link." required></textarea>
-          <div class="form-row"><div><label for="industry">Industry (optional)</label><input id="industry" name="industry" maxlength="100"></div>
+          <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Turn client briefs and raw footage into approved, published campaigns." required></textarea>
+          <div class="form-row"><div><label for="software">Current tools or editing software (optional)</label><input id="software" name="software" maxlength="160"></div>
           <div><label for="budget">Budget and currency (optional)</label><input id="budget" name="budget" maxlength="80"></div></div>
-          <label for="context">Tools, frequency or other context (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
+          <label for="context">Monthly volume, editor count or other context (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
           <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
           ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
@@ -183,7 +189,7 @@ function contact(page, settings) {
       ${bookingLink}${emailLink}
       ${link(sprintPath, 'See the fixed-scope sprint')}</aside>
     </div></section>
-    <script src="/assets/enquiry-brief.js" defer></script>`;
+    <script src="/assets/creative-enquiry.js" defer></script>`;
 }
 
 const servicePages = services.map((service) => ({
