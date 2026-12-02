@@ -16,8 +16,8 @@ export function contentSystemProof() {
   return `<section class="section content-proof" id="content-system" aria-labelledby="content-system-title">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow"><i></i>Built and used by Timra</p><h2 id="content-system-title">One workflow for short-form content.</h2></div>
-        <p>Timra built a production system with ChatGPT and CapCut. A shared brief guides Reels, carousels, Reel covers and Stories, with a review step before publishing.</p>
+        <div><p class="eyebrow"><i></i>Built and used by Timra</p><h2 id="content-system-title">From one brief to approved creative.</h2></div>
+        <p>Timra built a production system with ChatGPT and CapCut. A shared brief guides Reels, carousels, Reel covers and Stories, with an editor review before publishing. The illustrations show the brief and editable handoff stages.</p>
       </div>
       <div class="proof-layout">
         <div class="proof-visual">
@@ -32,11 +32,14 @@ export function contentSystemProof() {
             <li><span aria-hidden="true">&#8599;</span><div><strong>Fewer disconnected handoffs</strong><p>Keep the edit, cover and export checklist together for final approval.</p></div></li>
           </ul>
           <aside class="proof-timing">
-            <p class="proof-label mono">Illustrative time-saving example</p>
-            <p class="proof-number"><span aria-hidden="true">&#8593;</span> 1 hour back per week</p>
-            <p>If you save 15 minutes on each of four posts, you get one hour back. Actual savings depend on the footage, revisions and review.</p>
+            <p class="proof-label mono">Illustrative brand check</p>
+            <p>One launch brief, two fictional brands.</p>
+            <ul>
+              <li><strong>Outdoor kit:</strong> fast cuts, high-contrast captions, a product-in-use hook.</li>
+              <li><strong>Studio essentials:</strong> slower pacing, restrained titles, a detail-led hook.</li>
+            </ul>
           </aside>
-          ${link('/contact/', 'Discuss your content workflow', 'text-link')}
+          ${link('/contact/#enquiry', 'Discuss your creative system', 'text-link')}
         </div>
       </div>
     </div>

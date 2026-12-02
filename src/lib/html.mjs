@@ -12,7 +12,7 @@ export const link = (href, label, className = 'text-link', glyph = '↗') =>
   `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
 
 const navItems = [
-  ['/services/custom-ai-agents/', 'AI Agents'], ['/#content-system', 'Our Work'], ['/#pricing', 'Pricing'], ['/learn/', 'Guides'],
+  ['/#how-it-works', 'Creative Automation'], ['/#content-system', 'Our Work'], ['/#pricing', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'],
 ];
 
 export function chromeStart(page) {
@@ -24,7 +24,7 @@ export function chromeStart(page) {
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
         <nav aria-label="Main navigation">${links}</nav>
-        ${link('/contact/#enquiry', 'Build My AI Team', 'button outline')}
+        ${link('/contact/#enquiry', 'Build My Creative System', 'button outline')}
       </div>
     </header>
     <main id="main">`;
@@ -36,7 +36,7 @@ export function chromeEnd() {
       <div class="container">
         <div class="footer-main">
           <div><a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
-          <p>Custom AI agents, tools and workflow automation.</p></div>
+          <p>Creative production automation for marketing agencies.</p></div>
           <nav aria-label="Footer navigation">
             <a href="/about/">About</a><a href="/services/">AI services</a><a href="/method/">Our method</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
           </nav>
@@ -119,6 +119,6 @@ export function intro(page, label = '') {
 export function endCta() {
   return `<section class="wrap-cta"><div class="container"><div class="end-cta">
     <div><p class="eyebrow"><i></i>Project enquiry</p><h2>Which task keeps coming back?</h2></div>
-    ${link('/contact/#enquiry', 'Build My AI Team', 'button primary')}
+    ${link('/contact/#custom-enquiry', 'Discuss your workflow', 'button primary')}
   </div></div></section>`;
 }

@@ -21,7 +21,7 @@ button{cursor:pointer}
 .header-inner{min-height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
 .brand{width:max-content;display:inline-flex;align-items:center}
 .brand img{width:118px;height:auto}
-.header-inner>nav{display:flex;gap:34px;align-items:center}
+.header-inner>nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center;flex-wrap:wrap}
 .header-inner>nav a{text-decoration:none;color:#c6cacd;font-size:15px;font-weight:500;padding-block:10px}
 .header-inner>nav a:hover,.header-inner>nav a[aria-current]{color:var(--lime)}
 .header-inner>.button{justify-self:end}
@@ -206,7 +206,7 @@ button{cursor:pointer}
 @media(max-width:780px){
  .container{width:calc(100% - 44px)}
  .header-inner{grid-template-columns:1fr auto;gap:0 10px;padding:11px 0 4px}
- .header-inner nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:10px}
+ .header-inner nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0 9px}
  .header-inner nav a{font-size:14px}
  .brand img{width:108px}
  .header-inner>.button{padding:10px 11px;font-size:13px}
@@ -222,7 +222,7 @@ button{cursor:pointer}
  .section-head>.text-link{justify-self:start}
  .cards,.market-links{grid-template-columns:1fr;gap:12px}
  .service-card{min-height:auto}
- .method-band .split-section,.detail-grid{grid-template-columns:1fr;gap:28px}
+ .split-section,.detail-grid{grid-template-columns:minmax(0,1fr);gap:28px}
  .market-links a{min-height:55px}
  .desktop-break{display:none}
  .wrap-cta{padding-bottom:44px}

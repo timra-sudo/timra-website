@@ -1,8 +1,7 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
-import { esc, icon, link, endCta } from './html.mjs';
+import { esc, icon, link } from './html.mjs';
 import { contentSystemProof } from './proof.mjs';
-import { packagesSection, homeFaq } from './conversion.mjs';
-import { agentShowcase, capabilityCards, deliverySection } from './positioning.mjs';
+import { agentShowcase } from './positioning.mjs';
 
 export function serviceCards() {
   return `<div class="cards">${services.map((service) => `<article class="service-card">
@@ -69,7 +68,7 @@ function workflow() {
           <rect x="32" y="26" width="4" height="7" rx="2" fill="#c6f432"/>
           <path d="M24 38q4 3 8 0" stroke="#c6f432" fill="none" stroke-linecap="round"/>
         </svg>
-        <span><strong>Scout</strong><small>Weekly reporting agent</small></span>
+        <span><strong>Ledger</strong><small>Weekly reporting agent</small></span>
         <span class="demo-label mono">Sample run</span>
       </figcaption>
       <div class="screen-body">
@@ -77,7 +76,7 @@ function workflow() {
           `<li><span class="step-icon">${workflowIcons[index]}</span><div><strong${index === 0 ? ' data-enquiry-total' : ''}>${esc(result)}</strong><small>${esc(tool)}</small></div></li>`).join('')}</ul>
         <div class="demo-actions" hidden>
           <button type="button" class="button outline" data-run-report>Run sample</button>
-          <a class="text-link" data-report-download download="scout-weekly-brief.rtf" hidden>Download brief</a>
+          <a class="text-link" data-report-download download="ledger-weekly-brief.rtf" hidden>Download brief</a>
           <span class="sr-only" role="status" data-report-status></span>
         </div>
       </div>
@@ -122,39 +121,166 @@ function workflowStory() {
   </section>`;
 }
 
+export function customDemos() {
+  return `
+    <link rel="stylesheet" href="/home-animation.css">
+    <section class="section" aria-labelledby="ledger-demo-title"><div class="container split-section">
+      <div><p class="eyebrow"><i></i>Interactive sample</p><h2 id="ledger-demo-title">See Ledger build a weekly report.</h2>
+      <p class="lede">Run four sample rows and download the generated brief.</p></div>
+      ${workflow()}
+    </div></section>
+    ${agentShowcase()}
+    ${workflowStory()}
+    <script src="/assets/creative-workflow.js" defer></script>`;
+}
+
+const creativeAgents = {
+  atlas: ['Atlas', 'Research', 'Find audience insights and content opportunities.', 'M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.4-2.1L21 21'],
+  nova: ['Nova', 'Strategy & scripting', 'Turn those insights into concepts and scripts.', 'M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2Z'],
+  pixel: ['Pixel', 'Video editing', 'Build the first cut and package the creative.', 'M4 7h16v13H4zM4 7l-1-4 16-2 1 4M9 11l5 2.5L9 16z'],
+  flux: ['Flux', 'Motion graphics', 'Add titles, transitions and animated graphics.', 'M3 10h8l-2 9 12-12h-8l2-5z'],
+  chroma: ['Chroma', 'Colour grading', 'Match the grade to the client’s look.', 'M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM8.5 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm7 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z'],
+  echo: ['Echo', 'Captions & sound', 'Align captions and balance the audio.', 'M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4'],
+  scout: ['Scout', 'Quality control', 'Flag creative and brand issues for the editor.', 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5zM8.5 12l2.4 2.4 4.8-5'],
+  orbit: ['Orbit', 'Planning & scheduling', 'Schedule approved assets and verify what went live.', 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4M8 14h3m2 3h3'],
+};
+
+function agentLabel(id, compact = false) {
+  const [name, role, description, path] = creativeAgents[id];
+  return `<div class="agent-label">
+    <span class="agent-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${path}"/></svg></span>
+    <div><strong>${esc(name)}</strong><span>${esc(role)}</span>${compact ? '' : `<p>${esc(description)}</p>`}</div>
+  </div>`;
+}
+
+function campaignPreview() {
+  const reel = 'https://www.instagram.com/reel/DdugWnRRzFr/';
+  const carousel = 'https://hauteliving.com/wp-content/uploads/2026/01/2026_HauteLiving_MediaKit1.pdf#page=34';
+  const ad = 'https://trycrush.ai/ad-library/ad/1485929809597061';
+  return `<figure class="creative-preview" aria-labelledby="creative-preview-label" data-campaign-flow>
+    <figcaption id="creative-preview-label" class="campaign-source"><span class="campaign-signal" aria-hidden="true"></span> Client brief + raw footage</figcaption>
+    <div class="campaign-connector" aria-hidden="true"></div>
+    <ol class="campaign-agents" aria-label="Agents in the creative workflow">
+      ${['atlas', 'nova', 'pixel'].map(id => `<li>${agentLabel(id, true)}<span class="campaign-activity" aria-hidden="true"></span></li>`).join('')}
+    </ol>
+    <div class="campaign-connector" aria-hidden="true"></div>
+    <ul class="campaign-outputs" aria-label="Finished content format examples">
+      <li><a href="${reel}" aria-label="Watch Sarah Snow’s Reel on Instagram">
+        <span class="campaign-example-media phone-preview"><img src="/assets/timra-example-reel.webp" width="180" height="320" alt="Sarah Snow holding a hand-lettered sign in a vertical storytelling Reel" decoding="async"><i aria-hidden="true">▶</i></span>
+        <strong>Reel</strong><small>Sarah Snow</small>
+      </a></li>
+      <li><a href="${carousel}" aria-label="View Haute Living’s Instagram carousel in its media kit">
+        <span class="campaign-example-media carousel-preview"><img src="/assets/timra-example-carousel-back.webp" width="176" height="220" alt="" decoding="async"><img src="/assets/timra-example-carousel.webp" width="176" height="220" alt="Haute Living’s editorial fashion carousel" decoding="async"></span>
+        <strong>Carousel</strong><small>Haute Living</small>
+      </a></li>
+      <li><a href="${ad}" aria-label="View Canva’s paid social ad in the ad archive">
+        <span class="campaign-example-media ad-preview"><img src="/assets/timra-example-ad.webp" width="220" height="275" alt="Canva’s published social ad creative" decoding="async"></span>
+        <strong>Paid ad</strong><small>Canva</small>
+      </a></li>
+    </ul>
+    <p class="campaign-credit">Illustrative workflow · Public format examples</p>
+  </figure>`;
+}
+
+const productionPhases = [
+  ['Plan', ['atlas', 'nova']],
+  ['Produce', ['pixel', 'flux', 'chroma', 'echo']],
+  ['Check', ['scout']],
+  ['Approve', null],
+  ['Publish', ['orbit']],
+];
+
+const creativeTools = [
+  ['ChatGPT / Codex', 'Plan the brief and apply client brand rules.', 'openai'],
+  ['Claude Code', 'Run supported tasks and organise the files.'],
+  ['Higgsfield', 'Create B-roll or animation when the brief calls for it.', 'higgsfield'],
+  ['Remotion', 'Render repeatable, branded motion graphics.', 'remotion'],
+  ['Canva', 'Prepare overlays, carousel slides and covers.'],
+  ['CapCut', 'Review and refine an editable video project where supported.', 'capcut'],
+];
+
+function creativeWorkflow() {
+  return `<section class="section creative-workflow" id="how-it-works" aria-labelledby="workflow-title"><div class="container">
+    <div class="section-head"><div><p class="eyebrow"><i></i>How it works</p><h2 id="workflow-title">From the first idea to the live post.</h2></div>
+    <p>Each agent builds on the previous handoff. Your editor gives the final approval before Orbit schedules the work.</p></div>
+    <ol class="production-flow" aria-label="Review and publishing workflow">
+      ${productionPhases.map(([phase, agents]) => `<li class="production-phase" data-production-phase>
+        <h3>${phase}</h3>
+        ${agents ? `<ul class="production-agents">${agents.map(id => `<li>${agentLabel(id)}</li>`).join('')}</ul>` :
+          '<p><strong>Human editor</strong> reviews the draft, makes final changes and approves the assets.</p>'}
+      </li>`).join('')}
+    </ol>
+    <h3 class="tool-heading">The tools behind the workflow</h3>
+    <ul class="tool-grid">${creativeTools.map(([name, detail, mark]) => `<li><strong class="tool-name">${mark ? `<span class="tool-mark" data-tool="${mark}" aria-hidden="true"></span>` : ''}${name}</strong><small>${detail}</small></li>`).join('')}</ul>
+    <p class="small">Independent implementation using third-party tools.</p>
+  </div></section>`;
+}
+
+function creativeDelivery() {
+  return `<section class="section" id="delivery"><div class="container split-section">
+    <div><p class="eyebrow"><i></i>Timra Creative Engine</p><h2>Give your team more time for the campaign.</h2>
+      <p class="lede">Get out of the approval chase. Give your team room to test more hooks and offers, spend more time on strategy, and keep clients clear on what’s going live.</p>
+      ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}</div>
+    <ol class="creative-steps delivery-steps">
+      <li><span class="mono">01</span><h3>Scope the bottleneck</h3><p>Map your formats, client rules, approval owners and publishing channels.</p></li>
+      <li><span class="mono">02</span><h3>Build and test</h3><p>Run a representative brief through review and check the publishing handoff.</p></li>
+      <li><span class="mono">03</span><h3>Hand over</h3><p>Train your team on the workflow, what to check and when to step in.</p></li>
+    </ol>
+  </div></section>`;
+}
+
+function waysToWork() {
+  const paths = [
+    ['Learn the workflow', 'Use the guide to get started, or ask Timra to train your team on briefs, prompting and review.', '/learn/', 'Explore guides'],
+    ['Have Timra build the system', 'We configure your agents, brand rules and approval steps around the tools your team already uses.', '/contact/#enquiry', 'Discuss a system build'],
+    ['Automate one step', 'Start with a bottleneck such as producing variants, checking captions or handing off approved posts.', '/contact/#enquiry', 'Discuss an automation'],
+  ];
+  return `<section class="section services-block" id="ways-to-work" aria-labelledby="ways-title"><div class="container">
+    <div class="section-head"><h2 id="ways-title">Three ways to work with Timra.</h2><p>Pick the level of support that fits your team.</p></div>
+    <div class="cards">${paths.map(([name, description, href, action]) => `<article class="service-card"><h3>${name}</h3><p>${description}</p>${link(href, action)}</article>`).join('')}</div>
+    <div class="editor-gate">
+      <div><h3>Prompt in your team’s AI workspace</h3><p>Submit the brief in ChatGPT, Claude Code or another supported platform. Timra configures the instructions, approved tools and access for the way your team works.</p></div>
+      <div><h3>Open the editable cut in CapCut</h3><p>Where the tested setup supports an editable project, your editor opens it in CapCut and approves the final version before publishing.</p></div>
+    </div>
+  </div></section>`;
+}
+
+const creativeFaq = [
+  ['Where does the system live?', 'The prompt starts in your approved AI workspace. Timra configures the production steps and handoffs separately around the platforms you use. Your editor reviews a supported editable project in CapCut.'],
+  ['Who approves and publishes?', 'Your team approves what goes live. We agree which channels we can connect, how publishing is handled and who verifies it.'],
+  ['Can my editors change the work?', 'We test a supported CapCut project with your team. Edits such as cuts and captions can be scoped as editable layers. Rendered assets, including some motion graphics, are delivered as media.'],
+  ['Will it follow each client’s brand?', 'We keep each client’s source files, rules and approvals separate. We test the same production workflow against the approved brief for each client.'],
+  ['Can it help with comments?', 'Optional engagement can triage comments or draft replies for review on supported channels. We agree which replies your team wants to handle directly.'],
+];
+
 export function home() {
   return `
   <link rel="stylesheet" href="/home-animation.css">
-  <section class="hero">
+  <section class="hero creative-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>Custom AI agents for small businesses</p>
+        <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">We build AI agents that take recurring work off your plate using the tools you already have.</p>
+        <p class="lede">Timra builds custom AI agents, tools and automated workflows around your agency, from client brief to live creative. We handle the technical setup so your team can focus on the campaign.</p>
         <div class="actions">
-          ${link('/contact/#enquiry', 'Build My AI Team', 'button primary')}
-          ${link('#content-system', 'See Our Work', 'text-link')}
+          ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
+          ${link('#content-system', 'See It in Action', 'text-link')}
         </div>
       </div>
-      ${workflow()}
+      ${campaignPreview()}
     </div>
   </section>
-  <section class="section" id="capabilities" aria-labelledby="capabilities-title">
-    <div class="container"><div class="section-head"><div><p class="eyebrow"><i></i>What we build</p><h2 id="capabilities-title">Three ways to solve the work.</h2></div>
-    <p>Start with one recurring task.</p></div>
-    ${capabilityCards()}</div>
-  </section>
-  ${agentShowcase()}
-  ${workflowStory()}
+  ${contentSystemProof()}
+  ${creativeWorkflow()}
   <section class="section method-band" id="method">
     <div class="container split-section">
       <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>
-      <p class="lede">We time the manual process, test the same task with automation and see what still needs a person. You get the time, cost and limits in writing.</p>
+      <p class="lede">We measure one brief from the first draft to the live post. Your team reviews time spent, revisions and what still needs a person. Use your campaign tracking to see which ideas earn leads and sales.</p>
       ${link('/method/', 'Read the test method', 'text-link')}</div>
       <ol class="method-steps">
-        <li><span>01</span><div><h3>Measure the work</h3><p>Record the time people spend on the task today.</p></div></li>
-        <li><span>02</span><div><h3>Test the exceptions</h3><p>Run representative examples and check the handoffs.</p></div></li>
-        <li><span>03</span><div><h3>Show the receipt</h3><p>Share what changed, what it costs and who owns it.</p></div></li>
+        <li><span>01</span><div><h3>Record the baseline</h3><p>Track hands-on time and the time from brief to live.</p></div></li>
+        <li><span>02</span><div><h3>Check two sets of brand rules</h3><p>Test the same production steps against each client’s approved styles and assets.</p></div></li>
+        <li><span>03</span><div><h3>Review what shipped</h3><p>Check approved assets, revisions and cost per creative. Measure campaign results separately.</p></div></li>
       </ol>
     </div>
     <figure class="container automation-demo">
@@ -165,10 +291,27 @@ export function home() {
       <button type="button" class="button outline" data-demo-play hidden>Play demo</button>
     </figure>
   </section>
-  ${contentSystemProof()}
-  ${packagesSection()}
-  ${deliverySection()}
-  ${homeFaq()}
-  ${endCta()}
-  <script src="/assets/home-agents.js" defer></script>`;
+  ${creativeDelivery()}
+  ${waysToWork()}
+  <section class="section services-block" id="pricing" aria-labelledby="pricing-title"><div class="container split-section">
+    <div><h2 id="pricing-title">Start with the work you need.</h2><p class="lede">Creative Engine projects are quoted after we agree the formats, approval steps and publishing scope.</p></div>
+    <div class="side-panel"><h3>7-Day Workflow Fix Sprint</h3><p>One eligible workflow with a fixed scope.</p>
+    <p class="price mono">${markets.map(market => esc(market.price.replace(/^\$/, 'US$'))).join(' / ')}</p>
+    ${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>
+  </div></section>
+  <section class="section" id="capabilities"><div class="container split-section">
+    <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
+      <p class="lede">Explore custom agents, tools and workflow automation for recurring work outside creative production.</p>
+      ${link('/custom/', 'Explore Custom AI', 'button outline')}</div>
+    <div class="side-panel"><h3>Prefer to build your own?</h3><p>The AI Video Editing Guide is a US$15 digital guide for CapCut, Codex and Claude Code.</p>
+      ${link('/learn/ai-video-editing-blueprint/', 'View the guide')}</div>
+  </div></section>
+  <section class="section" id="faq"><div class="container split-section"><h2>Questions before we build?</h2>
+    <div class="faq">${creativeFaq.map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div>
+  </div></section>
+  <section class="wrap-cta"><div class="container end-cta">
+    <div><p class="eyebrow"><i></i>Tell us about your agency</p><h2>Which campaign keeps getting stuck?</h2></div>
+    ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
+  </div></section>
+  <script src="/assets/creative-workflow.js" defer></script>`;
 }
