@@ -38,12 +38,23 @@ function enhanceWorkflowStory() {
 }
 
 function enhanceCreativeReveals() {
-  const elements = document.querySelectorAll('[data-campaign-flow], [data-production-phase]');
+  const elements = document.querySelectorAll('[data-campaign-flow], [data-production-phase], [data-creative-benchmark]');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(({isIntersecting, target}) => {
       if (!isIntersecting) return;
       target.classList.add('has-entered');
       observer.unobserve(target);
+      const counter = target.querySelector('[data-creative-count]');
+      if (counter) {
+        const total = Number(counter.textContent);
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / 750, 1);
+          counter.textContent = Math.round(total * (1 - (1 - progress) ** 3));
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
     });
   }, { threshold: 0.2 });
   elements.forEach(element => observer.observe(element));
