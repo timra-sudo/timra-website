@@ -37,60 +37,60 @@ function questions(items) {
 }
 
 const departmentExamples = [
-  ['Operations', 'Gather task updates across spreadsheets and inboxes. A shared dashboard can flag overdue work and show who owns each handoff.'],
-  ['Sales and customer service', 'Sort new enquiries, prepare an approved reply and send ambiguous requests to the right person.'],
-  ['Finance', 'Collect recurring reporting inputs and flag missing numbers for review before the report goes out.'],
-  ['Marketing', 'Use a shared brief for scripts and assets, then route drafts to a reviewer before publishing.'],
+  ['Operations', 'See who owns each task and what’s overdue in one dashboard.'],
+  ['Sales and customer service', 'Sort enquiries, draft replies and route tricky requests.'],
+  ['Finance', 'Gather figures and flag gaps before sending a report.'],
+  ['Marketing', 'Use one brief to draft scripts and assets for approval.'],
 ];
 
 export const offerPages = [
   {
     path: '/custom/', title: 'Custom AI Solutions and Workflow Automation', heading: 'Custom AI systems for your team',
     description: 'Have Timra scope, configure and test a custom build with specialised AI agents, intelligent tools or connected automation.',
-    intro: 'Timra handles the technical build, from one AI agent to a system of agents, tools and workflows built around how your team works.',
+    intro: 'We build and test AI agents, tools and workflows for the work your team repeats.',
     service: true,
     render: (page) => `${intro(page, 'Timra Custom')}
       <section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}</div></section>
       ${deliverySection()}
-      ${section(`<h2>Where this can help</h2><p>These are examples of possible builds. Scope and outcomes depend on your process and tools.</p>
+      ${section(`<h2>Where this can help</h2>
         ${questions(departmentExamples)}`)}
-      ${section(`<h2>Start with one workflow</h2><p>Use the free audit to identify a sensible starting point. The 7-Day Workflow Fix Sprint is available for suitable single-workflow scopes. Larger systems get a custom quote.</p>
+      ${section(`<h2>Start with one workflow</h2><p>Use the free audit to choose a first task. Book the sprint for one eligible workflow or request a quote for a larger build.</p>
         <div class="actions">${link('/contact/', 'Explore the free workflow audit', 'button primary')}${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>`)}`,
   },
   {
     path: '/learn/', title: 'Practical AI Automation Guides', heading: 'Timra Learn',
     description: 'Explore practical AI guides for building reusable workflows, including Timra’s AI Video Editing Guide for ChatGPT Codex, Claude Code and CapCut.',
-    intro: 'Build a repeatable workflow with instructions you can put to work on your own projects.',
+    intro: 'Practical guides you can use on your own projects.',
     render: (page) => `${intro(page)}
       <section class="section"><div class="container detail-grid">
         <div class="prose">
           <h2>${guideTitle}</h2>
-          <p>Set up an AI-assisted edit with your own colours, fonts, caption style and brand rules. Follow the walkthrough from a short practice clip to a reviewed export.</p>
+          <p>Take a practice clip from first cut to export using your brand’s colours, fonts and captions.</p>
           <p><del>${guideRegularPrice}</del> <strong>${guidePrice}</strong> · 21-page digital PDF</p>
           ${link(blueprintPath, 'View the guide', 'button primary')}
         </div>
         <a href="${blueprintPath}" aria-label="View the AI Video Editing Guide">${guideCover()}</a>
       </div></section>
-      ${section(`<h2>Free workflow guides</h2><p>Start with a practical guide to follow-ups, invoice reminders or deciding what to automate first.</p>${link('/insights/', 'Browse free guides')}`)}`,
+      ${section(`<h2>Free workflow guides</h2>${link('/insights/', 'Browse free guides')}`)}`,
   },
   {
     path: '/systems/', title: 'Ready-Made AI Workflow Templates and Systems', heading: 'Timra Systems',
     description: 'Explore the Timra Systems approach to reusable business workflows and download the free Owner Hours Audit worksheet.',
-    intro: 'Start with a repeatable setup you can configure around your team’s tools and review steps.',
+    intro: 'Find a repeatable setup your team can make its own.',
     render: (page) => `${intro(page)}
-      ${section(`<h2>Start with the Owner Hours Audit</h2><p>Use the free worksheet to compare the admin time your recurring tasks take and choose one worth fixing.</p>
+      ${section(`<h2>Start with the Owner Hours Audit</h2><p>Compare repeat tasks and see where your team spends the most time.</p>
         ${link('/resources/owner-hours-audit/', 'Get the free worksheet', 'button primary')}`)}
-      ${section(`<h2>Ready-made systems are in development</h2><p>Timra is preparing reusable systems for work such as tracking tasks, coordinating handoffs and producing recurring reports. If you need a system built around your team now, explore a custom build.</p>
+      ${section(`<h2>Ready-made systems are in development</h2><p>We’re building templates for tasks, handoffs and reports. For a tailored setup, explore custom systems.</p>
         ${link('/custom/', 'Explore custom systems')}`)}`,
   },
   {
-    path: '/results/', title: 'Workflow Demonstrations and Test Results', heading: 'See how Timra workflows work',
+    path: '/results/', title: 'Workflow Demonstrations and Test Results', heading: 'See Timra’s workflows in action',
     description: 'Explore Timra’s short-form content workflow and the method behind its AI workflow tests and Scoreboard.',
-    intro: 'See a workflow Timra uses and learn how we measure the time, cost and review involved in running a system.',
+    intro: 'See the workflow Timra uses and how we test it.',
     render: (page) => `${intro(page)}
-      ${section(`<h2>One workflow for short-form content</h2><p>Timra uses a shared brief to coordinate drafts, review and export across Reels, covers, Stories and carousels. The demonstration includes an illustrative time-saving calculation.</p>
+      ${section(`<h2>One workflow for short-form content</h2><p>See how one brief becomes drafts for Reels, covers, Stories and carousels.</p>
         ${link('/#content-system', 'See the content workflow', 'button primary')}`)}
-      ${section(`<h2>How we measure results</h2><p>We record manual effort, setup, human review, exceptions and software cost. The Scoreboard will publish dated receipts once tests are measured and approved for release.</p>
+      ${section(`<h2>How we measure results</h2><p>We track time, cost, reviews and exceptions. The Scoreboard lists test results once approved for release.</p>
         <div class="actions">${link('/method/', 'Read the test method')}${link('/scoreboard/', 'Visit the Scoreboard')}</div>`)}`,
   },
   {
@@ -102,7 +102,7 @@ export const offerPages = [
         ${guideCover()}
         <div class="prose">
           <h1 id="guide-title">${esc(page.heading)}</h1>
-          <p>Build a branded short-form editing workflow with CapCut and ChatGPT Codex or Claude Code.</p>
+          <p>Set up AI-assisted short-form editing in CapCut with Codex or Claude Code.</p>
           <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>${guidePrice}</strong></p>
           <p class="small">21-page PDF for Windows. Download after checkout.</p>
           <form class="guide-payment" method="post" action="/api/guide/start">

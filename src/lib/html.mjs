@@ -122,9 +122,9 @@ export function intro(page, label = '') {
     ${page.heroLink ?? ''}</div></header>`;
 }
 
-export function endCta() {
+export function endCta(heading = 'What would you like to automate?', href = '/contact/#custom-enquiry', label = 'Discuss your workflow') {
   return `<section class="wrap-cta"><div class="container"><div class="end-cta">
-    <div><p class="eyebrow"><i></i>Project enquiry</p><h2>Which task keeps coming back?</h2></div>
-    ${link('/contact/#custom-enquiry', 'Discuss your workflow', 'button primary')}
+    <h2>${esc(heading)}</h2>
+    ${link(href, label, 'button primary')}
   </div></div></section>`;
 }

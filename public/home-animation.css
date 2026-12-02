@@ -351,10 +351,19 @@
   .production-agents { grid-template-columns: minmax(0, 1fr); }
 }
 .tool-name { display: flex; align-items: center; gap: 8px; min-height: 26px; flex-wrap: wrap; }
-.tool-mark { display: inline-block; width: 26px; height: 26px; flex: none; background: url('/assets/creative-marks.svg') 0 0 / 104px 26px no-repeat; }
+.tool-mark { display: inline-block; width: 26px; height: 26px; flex: none; background: url('/assets/creative-marks.svg?v=studio') 0 0 / 234px 26px no-repeat; }
 .tool-mark[data-tool="higgsfield"] { background-position-x: -26px; }
 .tool-mark[data-tool="remotion"] { background-position-x: -52px; }
 .tool-mark[data-tool="capcut"] { background-position-x: -78px; }
+.tool-mark[data-tool="claude-code"] { background-position-x: -104px; }
+.tool-mark[data-tool="canva"] { background-position-x: -130px; }
+.tool-mark[data-tool="photoshop"] { background-position-x: -156px; }
+.tool-mark[data-tool="premiere"] { background-position-x: -182px; }
+.tool-mark[data-tool="elevenlabs"] { background-position-x: -208px; }
+.tool-intro { margin:6px 0; color:#c4cccb; }
+.prompt-platforms { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.prompt-platforms li { border-color:#607343; }
+
 
 /* Preserve text contrast during the scroll entrance on light sections. */
 .method-band .method-steps > li > span { color: #344214; }
@@ -442,12 +451,11 @@
 .package-grid .package-recommended { background:#f1f7e7; border-color:#72884c; }
 .package-card .eyebrow { color:#3b5322; margin:0 0 14px; }
 .package-card .eyebrow i,.package-card::after { background:#667f38; }
-.package-card .package-outcome,.package-card .package-start { font-weight:700; color:var(--canvas); }
+.package-card .package-start { font-weight:700; color:var(--canvas); }
 .package-prices { width:100%; margin:8px 0 0; padding:12px 0; border-block:1px solid #cbd4c5; }
 .package-prices div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin:5px 0; font-size:.9rem; }
 .package-prices dd { margin:0; color:#18231a; font-size:.8rem; font-weight:700; }
-.package-card .package-scope,.package-details { font-size:.9rem; }
-.package-details { margin:0 0 18px; width:100%; }
+.package-details { margin:12px 0 18px; width:100%; font-size:.9rem; }
 .package-details summary { cursor:pointer; font-weight:700; }
 .package-details ul { padding-inline-start:19px; }
 .package-details p { color:#45524b; }
@@ -464,3 +472,19 @@
 .package-section :focus-visible { outline-color:#455b27; }
 .package-hero-actions { margin-top:22px; }
 .package-hero-actions .button { margin-top:0; }
+
+.proof-summary .proof-timing { margin:0 0 24px; }
+.proof-benchmark { line-height:1.1; font-size:clamp(1.05rem, 2vw, 1.45rem); }
+.proof-benchmark strong { display:inline-block; min-width:2ch; font-size:clamp(2.5rem, 6vw, 4rem); font-variant-numeric:tabular-nums; }
+
+/* The homepage package preview uses the Timra dark palette. */
+#pricing.package-section { background:var(--canvas); color:var(--paper); color-scheme:dark; }
+#pricing .package-card { background:var(--panel); border-color:#465055; }
+#pricing .package-recommended { background:#252e1e; border-color:#8ca649; }
+#pricing .package-card > p { color:#c4cccb; }
+#pricing .package-card .package-start { color:var(--paper); }
+#pricing .package-card .eyebrow,#pricing .button.outline:hover { color:var(--lime); }
+#pricing .package-card .eyebrow i,#pricing .package-card::after { background:var(--lime); }
+#pricing .button.outline { color:var(--paper); border-color:#66726d; }
+#pricing .button.outline:hover { border-color:var(--lime); background:#2c3624; }
+#pricing :focus-visible { outline-color:var(--lime); }

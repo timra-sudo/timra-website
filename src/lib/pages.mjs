@@ -35,10 +35,10 @@ function marketDetail(page, market) {
     <section class="section"><div class="container detail-grid">
       <div class="prose"><h2>Where to start</h2>${market.advice.map(([title, body]) => `<h3>${esc(title)}</h3><p>${esc(body)}</p>`).join('')}</div>
       <aside class="side-panel"><p class="eyebrow"><i></i>7-Day Workflow Fix Sprint</p>
-      <p class="price mono">${esc(market.price)}</p><p>One workflow, testing, documentation and a recorded handover. We disclose any software costs before we begin.</p>
+      <p class="price mono">${esc(market.price)}</p><p>One workflow, tested and documented, with a recorded handover. We agree on software costs upfront.</p>
       ${link(sprintPath, 'See what’s included')}</aside>
     </div></section>
-    ${prose(`<h2>Explore a custom build</h2><p>Timra serves teams remotely with specialised agents, AI tools and connected automation.</p>${link('/services/', 'Explore our AI services')}`)}
+    ${prose(`<h2>Explore a custom build</h2><p>We build custom agents, tools and workflows for remote teams.</p>${link('/services/', 'Explore our AI services')}`)}
     ${prose(`<h2>Start with a common workflow</h2><p>${esc(market.service.description)}</p>${link(servicePath(market.service.slug), market.service.short)}`)}
     ${endCta()}`;
 }
@@ -55,30 +55,53 @@ function articleDetail(page, article) {
 const fixed = [
   pricingPage,
   {
+    path: '/services/creative-automation/', title: 'AI Content Production Automation for Marketing Agencies',
+    heading: 'Creative automation for marketing agencies',
+    description: 'Build a custom AI content production system for video editing, Reels, carousels, Stories and paid social ads, from brief through human approval.',
+    intro: 'Turn client briefs and raw footage into drafts your editors can approve. Timra builds the system around your team and your clients’ brands.',
+    service: true, crumbs: serviceCrumb, crumbLabel: 'Creative Automation',
+    heroLink: link('/contact/?package=production-system#enquiry', 'Build My Creative System', 'button primary'),
+    render: (p) => `${intro(p, 'Creative production')}
+      ${prose(`<h2>From raw footage to ready-to-publish content</h2>
+        <p>Start with a brief, footage and brand rules. Your AI agents can research ideas, write scripts, prepare a first edit and flag issues for review.</p>
+        <p>Your editor signs off before the workflow hands assets over for scheduling or publishing on supported channels.</p>
+        ${link('/#content-system', 'See the workflow in action')}`)}
+      ${prose(`<h2>Video editing and paid social ad automation</h2>
+        <p>Prepare cuts, captions, motion graphics and assets. Reuse the brief to create Reels, carousels, Stories and paid ads with different hooks or offers to test.</p>
+        <p>We agree what should stay editable and test CapCut handoff where supported.</p>`)}
+      ${prose(`<h2>Questions agencies ask</h2>${questionList([
+        ['Where does the system run?', 'We agree the setup based on your tools, plan and permissions. It can run in a supported ChatGPT or Claude workspace, or through a connected app.'],
+        ['Can teams use the system for multiple clients?', 'Yes, when the build covers multiple brands. Each client keeps separate files, rules and approval steps.'],
+        ['What can social media automation handle?', 'It can prepare posts and hand off approved assets for scheduling or publishing on agreed channels. Comment sorting and reply drafts can be scoped separately.'],
+        ['How do you measure a build?', 'We agree what counts as a finished asset and track editor time, revisions and outputs on a real brief.'],
+      ])}`)}
+      ${endCta('Choose the right build for your agency.', '/pricing/', 'Compare Packages')}`,
+  },
+  {
     path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
-    description: 'Timra builds AI agents and creative automation for marketing agencies. Turn briefs and raw footage into branded campaigns, from ideation to verified publishing.',
+    description: 'Custom AI agents and content production automation for marketing agencies. Turn briefs and raw footage into Reels, carousels, Stories and paid ads.',
     render: home,
   },
   {
     path: '/services/', title: 'Custom AI Development and Automation Services', heading: 'AI development and automation services',
-    description: 'Explore custom AI agent development, AI tools and workflow automation. Choose one business task or connect several capabilities in a tailored build.',
-    intro: 'Bring Timra a recurring task. We’ll help you decide whether a specialised agent, a custom tool or a connected workflow fits it best.',
-    render: (p) => `${intro(p, 'Services')}<section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}</div></section><section class="section"><div class="container"><div class="section-head"><h2>Common workflows</h2></div>${serviceCards()}</div></section>
+    description: 'Custom AI agents, tools and workflow automation, from one recurring job to a complete content production system.',
+    intro: 'Bring us one task or a whole workflow. We’ll help you decide what to build.',
+    render: (p) => `${intro(p, 'Services')}<section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}<p>${link('/services/creative-automation/', 'Explore creative automation for agencies')}</p></div></section><section class="section"><div class="container"><div class="section-head"><h2>Common workflows</h2></div>${serviceCards()}</div></section>
       ${prose(`<h2>One workflow in seven days</h2><p>The 7-Day Workflow Fix Sprint covers one fixed-scope build, testing and handover.</p>${link(sprintPath, 'Explore the sprint', 'button primary')}`)}${endCta()}`,
   },
   {
     path: sprintPath, title: '7-Day Workflow Fix Sprint', heading: '7-Day Workflow Fix Sprint',
     description: 'Get one small-business workflow built, tested and documented in seven days. Fixed scope with local pricing for South Africa, the UK and the US.',
-    intro: 'Bring us one repetitive task. We’ll agree what success looks like, build the workflow and hand it over with a test record and a walkthrough.',
+    intro: 'Bring us one repetitive task. We’ll build and test it, then show your team how to run it.',
     service: true, crumbs: serviceCrumb, heroLink: link('/contact/', 'Discuss your workflow', 'button primary'),
     render: (p) => `${intro(p, 'Fixed-scope service')}
       <section class="section"><div class="container detail-grid">
-        <div class="prose"><h2>What’s included</h2><ul><li>One agreed workflow with a manual baseline and acceptance checks.</li><li>A build in agreed tools and representative tests, including exceptions.</li><li>Written setup and operating notes, plus a recorded handover.</li><li>14 days of fixes for issues within the agreed scope.</li></ul>
-        <h2>How the seven days work</h2><p>We agree scope, access and example inputs before scheduling the sprint. Then we build, test and review the results together before the workflow goes live.</p>
+        <div class="prose"><h2>What’s included</h2><ul><li>One workflow with a baseline and clear success checks.</li><li>Setup and tests in the agreed tools, including edge cases.</li><li>Setup notes and a recorded walkthrough.</li><li>14 days of fixes for issues within the agreed scope.</li></ul>
+        <h2>How the seven days work</h2><p>We agree scope, access and examples before scheduling. You review the tested workflow before it goes live.</p>
         <h2>Common questions</h2>${questionList([
-          ['Do we need a new AI tool?', 'We start with your current systems. If we need a new subscription or usage-based service, we explain the cost and get agreement upfront.'],
-          ['Can you automate more than one task?', 'The sprint covers one agreed workflow. If several processes need work, start with the one that has the clearest inputs and most predictable result.'],
-          ['What if a workflow needs a person to approve it?', 'We put approval or exception handling into the workflow and show your team how to pause or review it.'],
+          ['Do we need a new AI tool?', 'We start with your tools and agree on any new software costs upfront.'],
+          ['Can you automate more than one task?', 'Choose one workflow with clear inputs and a result you can check.'],
+          ['What if a workflow needs a person to approve it?', 'We add that review step and show your team how to pause the workflow.'],
         ])}</div>
         <aside class="side-panel"><p class="eyebrow"><i></i>Fixed pricing</p><h2>Your sprint</h2>
         <dl class="pricing">${markets.map((m) => `<div><dt><a href="${marketPath(m.slug)}">${esc(m.label ?? m.name)}</a></dt><dd class="mono">${esc(m.price)}</dd></div>`).join('')}</dl>
@@ -88,23 +111,22 @@ const fixed = [
   {
     path: '/method/', title: 'How Timra Tests AI Workflows', heading: 'Test it on a real Tuesday.',
     description: 'See how Timra measures manual work, tests workflow exceptions, records costs and makes pass or fail decisions for small-business automation.',
-    intro: 'Every test starts with one business task, a manual baseline and a clear definition of what counts as a pass.',
+    intro: 'We start with one job and agree what counts as a pass.',
     render: (p) => `${intro(p, 'Our method')}${prose(`
-      <h2>Set the baseline</h2><p>Define the task, inputs, volume and accepted result. Measure the time people spend doing it by hand separately from the total elapsed time.</p>
-      <h2>Test the same task with automation</h2><p>Use comparable examples. Track setup, software cost, approvals, corrections and failed cases. Check who sees an exception and what happens when a tool is unavailable.</p>
-      <h2>Publish what happened</h2><p>A Timra test receipt reports the task, date, plan, sample size, timing, costs and the break point. A critical failure overrides a passing score.</p>
+      <h2>Set the baseline</h2><p>Record the task, inputs, volume and expected result. Track hands-on time and total time separately.</p>
+      <h2>Test the same task with automation</h2><p>Use comparable examples. Track setup, cost, reviews, fixes and failures. Check what happens if a tool goes down.</p>
+      <h2>Publish what happened</h2><p>A test receipt records the date, task, plan, sample size, time, cost and failures. Critical failures override the score.</p>
       <h2>How the Timra Score works</h2><p>Divide estimated monthly owner hands-on hours saved by verified monthly cost in US dollars. A score of 1.0 or greater is a pass when acceptance checks pass. From 0.5 to under 1.0 is borderline. Below 0.5 or a broken workflow fails.</p>
       <p>We publish the original currency and any conversion basis. We omit the score for zero-cost tests or when the inputs can’t be verified.</p>
       ${link('/scoreboard/', 'View the Timra Scoreboard')}`)}${endCta()}`,
   },
   {
-    path: '/about/', title: 'About Timra', heading: 'Small-business automation with receipts.',
-    description: 'Timra builds and tests custom AI agents, tools and workflows for small service businesses in South Africa, the UK and the US.',
-    intro: 'Timra helps owners and operations leads choose where AI can help, then builds and tests the agents, tools and workflows their teams can use.',
+    path: '/about/', title: 'About Timra', heading: 'AI systems built for real work.',
+    description: 'Timra builds AI agents and content automation for marketing agencies, plus custom workflows for other teams in South Africa, the UK and the US.',
+    intro: 'We build and test AI systems that give agencies more time for creative work.',
     render: (p) => `${intro(p, 'About Timra')}<section class="section"><div class="container detail-grid">
-      <div class="prose"><h2>Why Timra exists</h2><p>A polished demo can make a tool look ready. We want to know what happens when it gets a duplicate enquiry, an invoice marked paid or a handover with missing information.</p>
-      <p>We focus on service businesses with one to twenty people. That’s where a single inbox or spreadsheet can quietly become someone’s second job.</p>
-      <h2>How we work</h2><p>We measure the manual work, test a representative set of cases and keep a named person in charge of the exceptions. Each build comes with clear ownership and handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}</div>
+      <div class="prose"><h2>Why Timra exists</h2><p>We help agencies take a brief through creative production with fewer manual handoffs. We also build custom systems for recurring work in other businesses.</p>
+      <h2>How we work</h2><p>We measure the job, test real examples and agree who reviews the work. Your team gets clear handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}</div>
       <figure class="about-visual"><picture><source srcset="/assets/owner-desk-480.webp 480w, /assets/owner-desk-920.webp 920w" sizes="(max-width: 780px) 90vw, 410px" type="image/webp"><img src="/assets/owner-desk-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="A small-business operator taking notes at a workbench"></picture></figure>
     </div></section>${endCta()}`,
   },
@@ -116,29 +138,29 @@ const fixed = [
   {
     path: '/insights/', title: 'AI Automation Guides for Small Businesses', heading: 'Timra Insights',
     description: 'Practical small-business guides on automating lead follow-up, invoice reminders and choosing what to automate first.',
-    intro: 'Practical guides for small teams that want to spend fewer hours on repeat admin.',
+    intro: 'Simple ways to spend less time on repeat admin.',
     render: (p) => `${intro(p, 'Guides')}<section class="section"><div class="container"><h2 class="sr-only">Latest guides</h2>${articleCards()}</div></section>`,
   },
   {
     path: '/scoreboard/', title: 'Timra Scoreboard: AI Workflow Tests', heading: 'Timra Scoreboard',
     description: 'Where Timra publishes dated AI workflow test results, including time saved, cost, sample size and what failed.',
-    intro: 'Find out how AI tools perform on real small-business jobs. Each published receipt includes scope, cost, exceptions and a verdict.',
+    intro: 'Each published test shows the task, time, cost and verdict.',
     noindex: true,
-    render: (p) => `${intro(p, 'Tool Trial Tuesday')}${prose(`<h2>First receipts to come</h2><p>We’ll publish the first workflow results here once testing and review are complete.</p>${link('/method/', 'See how a test gets scored')}`)}`,
+    render: (p) => `${intro(p, 'Tool Trial Tuesday')}${prose(`<h2>First receipts to come</h2><p>Test results will appear here after review.</p>${link('/method/', 'See how a test gets scored')}`)}`,
   },
   {
     path: '/resources/owner-hours-audit/', title: 'Free Owner Hours Audit', heading: 'The Owner Hours Audit',
     description: 'Download a free spreadsheet template to measure recurring admin hours and decide which small-business workflow to automate first.',
-    intro: 'Find the admin task worth fixing first. List up to five routines and compare how often they happen, how long they take and how much review they need.',
+    intro: 'Compare up to five recurring tasks and decide which one to automate first.',
     render: (p) => `${intro(p, 'Free worksheet')}${prose(`
-      <h2>Run a quick audit</h2><ol><li>List up to five repetitive tasks the team completed this week.</li><li>Record a realistic number of runs per week and hands-on minutes per run.</li><li>Multiply runs by minutes and divide by 60. Record exceptions and who handles them.</li><li>Start with a high-time task that has stable rules and a clear outcome.</li></ol>
+      <h2>Run a quick audit</h2><ol><li>List your repeat tasks.</li><li>Record weekly runs and minutes per run.</li><li>Multiply runs by minutes, then divide by 60 for weekly hours. Note who handles exceptions.</li><li>Start with a time-consuming task that has clear rules.</li></ol>
       <a class="button primary" href="/assets/owner-hours-audit.csv" download>Download the worksheet <span aria-hidden="true">↓</span></a>
       <p class="small">CSV template for Excel, Google Sheets or Numbers.</p>`)}`,
   },
   {
     path: '/contact/', title: 'Discuss Your Creative Automation Project', heading: 'What would you like to build?',
     description: 'Tell Timra what slows down your creative production, agency operations or other business workflows.',
-    intro: 'Tell us where work gets held up and what you’d like to get done faster. We’ll use your brief to discuss a practical first step.',
+    intro: 'Tell us what slows your team down. We’ll discuss where to start.',
     render: contact,
   },
   {
@@ -151,13 +173,13 @@ const fixed = [
   {
     path: '/disclosure/', title: 'Editorial and Affiliate Disclosure', heading: 'Editorial disclosure',
     description: 'Read how Timra reports test results and discloses sponsorships, affiliate links and limitations.',
-    render: (p) => `${intro(p)}${prose(`<h2>Test results and examples</h2><p>Timra labels illustrative workflows and distinguishes them from measured results. Published results name the task, date, tools and limits that apply.</p><h2>Commercial relationships</h2><p>We disclose relevant sponsorships and affiliate links next to the content involved. A commercial relationship does not buy a passing verdict.</p>${link('/method/', 'Timra’s testing method')}`)}`,
+    render: (p) => `${intro(p)}${prose(`<h2>Test results and examples</h2><p>We label examples and measured results. Test results list the task, date, tools and limits.</p><h2>Commercial relationships</h2><p>We disclose relevant sponsorships and affiliate links next to the content involved. We score tests independently of commercial relationships.</p>${link('/method/', 'Timra’s testing method')}`)}`,
   },
 ];
 
 function contact(page, settings) {
   const emailLink = settings.email ? link('mailto:' + settings.email, 'Email Timra') : '';
-  const bookingLink = settings.booking ? link(settings.booking, 'Book your free 20-minute audit', 'button primary') : '';
+  const bookingLink = settings.booking ? link(settings.booking, 'Book a free 20-minute audit', 'button primary') : '';
   return `${intro(page, 'Project enquiry')}
     <section class="section" id="enquiry"><div class="container detail-grid">
       <div class="prose"><h2>Tell us about the work</h2>
@@ -190,7 +212,7 @@ function contact(page, settings) {
         </form>
       </div>
       <aside class="side-panel"><h2>What happens next?</h2>
-      <p>We review the task, the tools involved and which decisions need your team’s sign-off. If there’s a fit, we’ll discuss scope and pricing with you.</p>
+      <p>We review the brief and discuss scope, approvals and pricing.</p>
       ${bookingLink}${emailLink}
       ${link('/pricing/', 'Compare packages and pricing')}</aside>
     </div></section>

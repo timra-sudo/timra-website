@@ -9,13 +9,13 @@ const capabilities = [
     title: 'Custom AI Agent Development for Businesses',
     heading: 'Custom AI agent development',
     description: 'Get specialised AI agents built around your company’s processes, knowledge and approvals. Start with one role or a team of agents.',
-    intro: 'Give your team AI that already knows the job. Timra configures agents for specific roles using approved company knowledge, instructions, tools and review rules.',
-    summary: 'Specialised assistants for reporting, research, content, sales follow-up and other recurring work.',
+    intro: 'Give your team AI that knows the job, the rules and when to ask for help.',
+    summary: 'Specialists for reporting, research, content and follow-up.',
     sections: [
-      ['What an agent can help with', 'A reporting agent can prepare a weekly summary. A support assistant can draft replies from your knowledge base. An onboarding assistant can prepare a checklist from a signed-off brief.'],
-      ['How we configure it', 'We agree the task, source material, reusable skills, tool access, output format and approval rules. We test expected cases and exceptions before handover.'],
-      ['How many agents make sense', 'Start with one role or build a scoped collection of 10–20 specialised agents for several teams. Each role has a clear purpose and owner. Agents can help people directly or work together in a configured workflow.'],
-      ['Where people stay in control', 'Your team approves access and decides which outputs need review. Finance, HR and other sensitive tasks require appropriate permissions, privacy controls and qualified human review.'],
+      ['What an agent can help with', 'An agent can summarise reports, draft support replies or turn a brief into an onboarding checklist.'],
+      ['How we configure it', 'We agree the job, tool access and review rules, then test it before handover.'],
+      ['How many agents make sense', 'Start with one role or connect agents that pass work between teams.'],
+      ['Where people stay in control', 'You approve access and review rules. Sensitive work requires the right permissions, privacy controls and qualified review.'],
     ],
   },
   {
@@ -25,13 +25,13 @@ const capabilities = [
     title: 'Custom AI Tools and Business Systems',
     heading: 'Custom AI tools and business systems',
     description: 'Have Timra build dashboards, intelligent spreadsheets, reporting tools and internal assistants around your existing business software.',
-    intro: 'Give your team a practical tool for a job it repeats. Timra builds around the software you already use where it fits the task and permissions.',
-    summary: 'Dashboards, intelligent spreadsheets and internal tools that fit how your team already works.',
+    intro: 'Get a tool for a repeat job, built around the software you use where supported.',
+    summary: 'Dashboards, spreadsheets and tools built around your team.',
     sections: [
       ['What we can build', 'Examples include Google Sheets and Excel systems, reporting dashboards, custom calculators, document generators, research workspaces and internal assistants.'],
-      ['What it can look like', 'A reporting tool can bring together approved inputs, highlight missing figures and prepare a summary for review. The team can work from a shared sheet or dashboard.'],
-      ['How we fit it to your existing software', 'We check what your current tools support, which records the tool can access and what it costs to run. Any new subscriptions or usage costs are agreed before the build.'],
-      ['How it is handed over', 'We test with representative inputs and document how to use, update and review the tool. We agree training and optional support where needed.'],
+      ['What it can look like', 'A shared sheet or dashboard can flag missing figures and draft a report.'],
+      ['How we fit it to your existing software', 'We check compatibility, access and running costs before we build.'],
+      ['How it is handed over', 'We test with real examples and show your team how to use the tool.'],
     ],
   },
   {
@@ -41,13 +41,13 @@ const capabilities = [
     title: 'AI Workflow Automation Services for Businesses',
     heading: 'AI workflow automation services',
     description: 'Connect business tools, agents and approval steps to automate recurring work. Timra designs, integrates, tests and hands over the workflow.',
-    intro: 'Connect the steps your team repeats across tools. A workflow can run from a short instruction, a selected action or an agreed trigger.',
+    intro: 'Connect repeat tasks across your tools. Start with a prompt, a click or an agreed trigger.',
     summary: 'Connect triggers, tools, agents and approvals so recurring processes run with fewer handoffs.',
     sections: [
-      ['Connect the steps', 'We map the inputs, decisions, outputs and exceptions. The workflow can combine rules, reusable AI skills, specialised agents and the tools your team already uses.'],
-      ['Example: content production', 'A research and script brief can feed draft editing, captions, motion graphics and creative review. Approved assets can then move to an organised content calendar.'],
-      ['Example: an SEO operating system', 'Keyword research, content planning, technical checks and outreach tracking could feed a shared reporting dashboard. People review recommendations and approve published changes.'],
-      ['Test and hand over', 'We measure the manual process, test typical and exception cases, agree review points and document how to run or pause the workflow.'],
+      ['Connect the steps', 'We map what comes in, what goes out and who handles anything unusual.'],
+      ['Example: content production', 'Turn a brief into edits, captions and graphics, then add approved assets to a content calendar.'],
+      ['Example: an SEO operating system', 'Bring keyword research, content plans and technical checks into one dashboard for review.'],
+      ['Test and hand over', 'We test normal and unusual cases, then show your team how to review, run or pause the workflow.'],
     ],
   },
 ];
@@ -64,12 +64,12 @@ export function capabilityCards() {
 export function deliverySection() {
   return `<section class="section method-band"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Done-for-you implementation</p><h2>We handle the build.</h2>
-      <p class="lede">We analyse the work, configure the agents and skills, build the tools and connect them to your approved systems. Then we test the handoffs, document the setup and train your team within the agreed scope.</p>
+      <p class="lede">We build and test the system, then show you how to use it.</p>
       ${link('/contact/', 'Talk through a recurring task', 'button primary')}</div>
     <ol class="method-steps">
-      <li><span>01</span><div><h3>Agree the job</h3><p>You confirm the scope, approved data, access, costs and who signs off.</p></div></li>
-      <li><span>02</span><div><h3>Build and test</h3><p>Timra handles configuration, development, integration and exception testing.</p></div></li>
-      <li><span>03</span><div><h3>Hand over</h3><p>Your team gets operating notes and agreed training, with optional ongoing support.</p></div></li>
+      <li><span>01</span><div><h3>Agree the job</h3><p>Agree scope, access, costs and approvals.</p></div></li>
+      <li><span>02</span><div><h3>Build and test</h3><p>We build and test with real examples.</p></div></li>
+      <li><span>03</span><div><h3>Hand over</h3><p>Get setup notes, agreed training and optional support.</p></div></li>
     </ol>
   </div></section>`;
 }
@@ -116,9 +116,8 @@ const exampleOutputs = [
 export function agentShowcase() {
   return `<section class="section" id="ai-agents" aria-labelledby="agent-demo-title"><div class="container">
     <div class="section-head"><div><p class="eyebrow"><i></i>Illustrative agent library</p><h2 id="agent-demo-title">Meet your new AI team.</h2></div>
-    <p>Start with one specialist or connect agents to handle an entire workflow. Your team decides what each agent can access and which decisions need a person.</p></div>
+    <p>Start with one specialist or connect a team. You set the access and review rules.</p></div>
     <div class="department-showcase agent-showcase" data-departments>
-      <p>Choose a department to see an example agent at work.</p>
       <div class="department-tabs" data-department-tabs>${agents.map(([name], index) =>
         `<a id="department-tab-${index}" href="#department-panel-${index}">${esc(name)}</a>`).join('')}</div>
       <div class="department-panels">${agents.map(([name, symbol, title, detail, prompt, steps], index) => `
