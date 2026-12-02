@@ -96,26 +96,22 @@ export const offerPages = [
   {
     path: blueprintPath, title: 'AI Video Editing Guide for CapCut, Codex and Claude Code', heading: guideTitle,
     description: 'A US$15 Windows-first PDF guide for building a branded AI-assisted editing workflow with ChatGPT Codex or Claude Code and CapCut.',
-    intro: 'Connect your tools and follow a step-by-step practice edit using your own colours, typography, captions and brand rules.',
     crumbs: [['Timra Learn', '/learn/']],
-    render: (page) => `${intro(page, 'Digital guide')}
-      <section class="section"><div class="container detail-grid">
-        <div class="prose"><h2>Build your first branded edit</h2>
-          <p>A 21-page Windows-first guide for creators who edit short-form video.</p>
-          <ul>
-            <li>Set your colours, fonts and caption rules in a reusable brief.</li>
-            <li>Follow a practice edit with Codex and CapCut, or try the experimental Claude Code route.</li>
-            <li>Review the cut, captions and sound before export.</li>
-          </ul>
-          <p class="small">Working edition. Some tools may require a subscription.</p>
-          <a class="button outline" href="/assets/timra-editing-brief.txt" download>Get the free sample brief</a>
+    render: (page) => `<section class="section guide-store" aria-labelledby="guide-title">
+      <div class="container guide-product">
+        ${guideCover()}
+        <div class="prose">
+          <h1 id="guide-title">${esc(page.heading)}</h1>
+          <p>Build a branded short-form editing workflow with CapCut and ChatGPT Codex or Claude Code.</p>
+          <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>${guidePrice}</strong></p>
+          <p class="small">21-page PDF for Windows. Download after checkout.</p>
+          <form class="guide-payment" method="post" action="/api/guide/start">
+            <button type="submit" class="button primary" name="method" value="paypal" aria-label="Buy now with PayPal">Buy now <span aria-hidden="true">· PayPal</span></button>
+            <button type="submit" class="button outline" name="method" value="card">Debit or credit card</button>
+          </form>
+          <p class="small">PayPal processes both options. Guest card checkout depends on availability.</p>
+          <a class="text-link" href="/assets/timra-editing-brief.txt" download>Download the free sample brief</a>
         </div>
-        <aside class="side-panel" aria-label="Buy the AI Video Editing Guide">
-          ${guideCover()}
-          <p class="small">Regular price <del>${guideRegularPrice}</del></p>
-          <p class="price mono">${guidePrice}</p>
-          <form method="post" action="/api/guide/start"><button type="submit" class="button primary">Buy now</button></form>
-        </aside>
       </div></section>`,
   },
   {
