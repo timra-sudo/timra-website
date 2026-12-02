@@ -321,6 +321,19 @@
 .creative-steps li > span { color: var(--lime); font-size: 12px; }
 .creative-steps h3 { font-size: 19px; margin-top: 4px; }
 .creative-steps p { margin: 5px 0 0; color: #c4cccb; font-size: 15px; }
+#ways-to-work .editor-gate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 4vw, 56px);
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: 24px;
+  border-top: 1px solid #383d3e;
+}
+#ways-to-work .editor-gate h3 { margin: 0 0 8px; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+#ways-to-work .editor-gate p { margin: 0; color: #c4cccb; }
+@media (max-width: 680px) {
+  #ways-to-work .editor-gate { grid-template-columns: 1fr; }
+}
 .tool-heading { margin-top: 24px; }
 .tool-grid { margin-block: 12px; }
 .tool-grid li { display: grid; gap: 4px; }

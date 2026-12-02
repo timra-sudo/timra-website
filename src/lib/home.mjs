@@ -283,13 +283,6 @@ export function home() {
         <li><span>03</span><div><h3>Review what shipped</h3><p>Check approved assets, revisions and cost per creative. Measure campaign results separately.</p></div></li>
       </ol>
     </div>
-    <figure class="container automation-demo">
-      <figcaption id="automation-demo-title">AI automation in action</figcaption>
-      <video controls muted loop playsinline preload="none" poster="/assets/timra-workflow-dashboard-640.webp" width="1200" height="900" aria-labelledby="automation-demo-title" src="/assets/timra-ai-automation.mp4">
-        <a href="/assets/timra-ai-automation.mp4">Download the AI automation demo</a>
-      </video>
-      <button type="button" class="button outline" data-demo-play hidden>Play demo</button>
-    </figure>
   </section>
   ${creativeDelivery()}
   ${waysToWork()}
