@@ -113,6 +113,12 @@ async function storedGuide(config) {
 
 async function start(config, request, url) {
   if (request.headers.get('Origin') !== url.origin) return message('Open checkout from the Timra guide page.', 403);
+  let method = null;
+  if (request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')) {
+    method = (await request.formData()).get('method');
+  }
+  if (method !== null && method !== 'paypal' && method !== 'card') return message('Choose a payment option on the guide page.', 400);
+  const landingPage = { paypal: 'LOGIN', card: 'GUEST_CHECKOUT' };
   if (!await storedGuide(config)) return unavailable();
   const token = await accessToken(config);
   const {ok, order} = await orderRequest(config, token, '', {
@@ -128,6 +134,7 @@ async function start(config, request, url) {
       }],
       payment_source: { paypal: { experience_context: {
         brand_name: 'Timra',
+        landing_page: landingPage[method] ?? 'NO_PREFERENCE',
         shipping_preference: 'NO_SHIPPING',
         user_action: 'PAY_NOW',
         return_url: url.origin + '/api/guide/return',
