@@ -311,18 +311,6 @@ export function home() {
   ${contentSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
-  <section class="section method-band" id="method">
-    <div class="container split-section">
-      <div><p class="eyebrow"><i></i>Our method</p><h2>Test it on a real Tuesday.</h2>
-      <p class="lede">We measure one brief from the first draft to the live post. Your team reviews time spent, revisions and what still needs a person. Use your campaign tracking to see which ideas earn leads and sales.</p>
-      ${link('/method/', 'Read the test method', 'text-link')}</div>
-      <ol class="method-steps">
-        <li><span>01</span><div><h3>Record the baseline</h3><p>Track hands-on time and the time from brief to live.</p></div></li>
-        <li><span>02</span><div><h3>Check two sets of brand rules</h3><p>Test the same production steps against each client’s approved styles and assets.</p></div></li>
-        <li><span>03</span><div><h3>Review what shipped</h3><p>Check approved assets, revisions and cost per creative. Measure campaign results separately.</p></div></li>
-      </ol>
-    </div>
-  </section>
   ${creativeDelivery()}
   ${waysToWork()}
   <section class="section services-block" id="pricing" aria-labelledby="pricing-title"><div class="container split-section">
