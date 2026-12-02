@@ -18,15 +18,21 @@ const navItems = [
 export function chromeStart(page) {
   const links = navItems.map(([url, label]) =>
     `<a href="${url}"${page.path.startsWith(url) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
+  const enquiry = link('/contact/#enquiry', 'Build My Creative System', 'button outline');
   return `
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
         <nav aria-label="Main navigation">${links}</nav>
-        ${link('/contact/#enquiry', 'Build My Creative System', 'button outline')}
+        ${enquiry}
+        <details class="mobile-menu">
+          <summary class="button outline"><span aria-hidden="true">&#9776;</span>Menu</summary>
+          <nav aria-label="Main navigation">${links}${enquiry}</nav>
+        </details>
       </div>
     </header>
+    <script src="/assets/site-menu.js" defer></script>
     <main id="main">`;
 }
 
