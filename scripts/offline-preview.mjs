@@ -6,12 +6,19 @@ import { routes, notFound } from '../src/lib/pages.mjs';
 import { getSettings } from '../src/lib/config.mjs';
 import { robots, sitemap } from '../src/lib/seo.mjs';
 import { chromeStart, chromeEnd, htmlHead } from '../src/lib/html.mjs';
+import { GET as guideCover } from '../src/pages/assets/timra-ai-video-editing-guide.webp.js';
+import { getStaticPaths, GET as exampleImage } from '../src/pages/assets/[example].webp.js';
 
 if (existsSync('.env')) loadEnvFile('.env');
 const settings = getSettings(process.env);
 const output = '.preview';
 await mkdir(output, { recursive: true });
 await cp('public', output, { recursive: true });
+await writeFile(join(output, 'assets', 'timra-ai-video-editing-guide.webp'), Buffer.from(await guideCover().arrayBuffer()));
+for (const { params, props } of getStaticPaths()) {
+  const image = exampleImage({ props });
+  await writeFile(join(output, 'assets', params.example + '.webp'), Buffer.from(await image.arrayBuffer()));
+}
 for (const page of [...routes, notFound]) {
   const filename = join(output, page === notFound ? '404.html' : join(page.path, 'index.html'));
   const html = '<!doctype html><html lang="en"><head>' + htmlHead(page, settings) + '</head><body>'

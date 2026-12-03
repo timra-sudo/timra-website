@@ -36,6 +36,7 @@ export function contentSystemProof() {
             <li><span aria-hidden="true">&#8599;</span><div><strong>A first cut to review</strong><p>Start with cuts and captions in place.</p></div></li>
             <li><span aria-hidden="true">&#8599;</span><div><strong>A clean handoff</strong><p>Review the cut, cover and export checklist together.</p></div></li>
           </ul>
+          ${link('/results/', 'See our workflow tests', 'text-link')}
           ${link('/contact/#enquiry', 'Discuss your creative system', 'text-link')}
         </div>
       </div>

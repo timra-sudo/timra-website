@@ -1,3 +1,4 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 861px)');
 
 function enhanceWorkflowStory() {
@@ -45,7 +46,7 @@ function enhanceCreativeReveals() {
       target.classList.add('has-entered');
       observer.unobserve(target);
       const counter = target.querySelector('[data-creative-count]');
-      if (counter) {
+      if (counter && !reducedMotion.matches) {
         const total = Number(counter.textContent);
         const start = performance.now();
         function tick(now) {
@@ -134,7 +135,7 @@ function enhanceDemoPlayback() {
   let autoStarted = false;
 
   function updatePlayback() {
-    if (!visible || !playOnReturn || !video.paused) return;
+    if (reducedMotion.matches || !visible || !playOnReturn || !video.paused) return;
     autoStarted = true;
     video.play().catch(() => {
       autoStarted = false;

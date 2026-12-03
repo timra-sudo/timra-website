@@ -166,15 +166,15 @@ function campaignPreview() {
     </ol>
     <div class="campaign-connector" aria-hidden="true"></div>
     <ul class="campaign-outputs" aria-label="Public examples of finished content formats">
-      <li><a href="${reel}" aria-label="Watch Sarah Snow’s Reel on Instagram">
+      <li><a href="${reel}">
         <span class="campaign-example-media phone-preview"><img src="/assets/timra-example-reel.webp" width="180" height="320" alt="Sarah Snow holding a hand-lettered sign in a vertical storytelling Reel" decoding="async"><i aria-hidden="true">▶</i></span>
         <strong>Reel</strong><small>Sarah Snow</small>
       </a></li>
-      <li><a href="${carousel}" aria-label="View Haute Living’s Instagram carousel in its media kit">
-        <span class="campaign-example-media carousel-preview"><img src="/assets/timra-example-carousel-back.webp" width="176" height="220" alt="" decoding="async"><img src="/assets/timra-example-carousel.webp" width="176" height="220" alt="Haute Living’s editorial fashion carousel" decoding="async"></span>
+      <li><a href="${carousel}">
+        <span class="campaign-example-media carousel-preview"><img decoding="async" loading="lazy" src="/assets/timra-example-carousel-back.webp" width="176" height="220" alt=""><img src="/assets/timra-example-carousel.webp" width="176" height="220" alt="Haute Living’s editorial fashion carousel" decoding="async"></span>
         <strong>Carousel</strong><small>Haute Living</small>
       </a></li>
-      <li><a href="${ad}" aria-label="View Canva’s paid social ad in the ad archive">
+      <li><a href="${ad}">
         <span class="campaign-example-media ad-preview"><img src="/assets/timra-example-ad.webp" width="220" height="275" alt="Canva’s published social ad creative" decoding="async"></span>
         <strong>Paid ad</strong><small>Canva</small>
       </a></li>
@@ -306,7 +306,6 @@ const creativeFaq = [
 
 export function home() {
   return `
-  <link rel="stylesheet" href="/home-animation.css">
   <section class="hero creative-hero">
     <div class="container hero-grid">
       <div class="hero-copy">

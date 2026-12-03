@@ -3,7 +3,11 @@ import { esc } from './html.mjs';
 
 export function robots(settings) {
   const sitemap = settings.indexable ? `\nSitemap: ${settings.origin}/sitemap.xml\n` : '';
-  return `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n${sitemap}`;
+  const search = ['*', 'OAI-SearchBot', 'PerplexityBot'];
+  const training = ['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot'];
+  const publicRules = search.map((agent) => `User-agent: ${agent}\nAllow: /\nDisallow: /api/\n`);
+  const trainingRules = training.map((agent) => `User-agent: ${agent}\nDisallow: /\n`);
+  return [...publicRules, ...trainingRules].join('\n') + sitemap;
 }
 
 export function sitemap(settings) {
