@@ -351,7 +351,7 @@
   .production-agents { grid-template-columns: minmax(0, 1fr); }
 }
 .tool-name { display: flex; align-items: center; gap: 8px; min-height: 26px; flex-wrap: wrap; }
-.tool-mark { display: inline-block; width: 26px; height: 26px; flex: none; background: url('/assets/creative-marks.svg?v=studio') 0 0 / 234px 26px no-repeat; }
+.tool-mark { display: inline-block; width: 26px; height: 26px; flex: none; background: url('/assets/creative-marks.svg?v=social') 0 0 / 390px 26px no-repeat; }
 .tool-mark[data-tool="higgsfield"] { background-position-x: -26px; }
 .tool-mark[data-tool="remotion"] { background-position-x: -52px; }
 .tool-mark[data-tool="capcut"] { background-position-x: -78px; }
@@ -360,6 +360,14 @@
 .tool-mark[data-tool="photoshop"] { background-position-x: -156px; }
 .tool-mark[data-tool="premiere"] { background-position-x: -182px; }
 .tool-mark[data-tool="elevenlabs"] { background-position-x: -208px; }
+.tool-mark[data-tool="meta"] { background-position-x: -234px; }
+.tool-mark[data-tool="instagram"] { background-position-x: -260px; }
+.tool-mark[data-tool="facebook"] { background-position-x: -286px; }
+.tool-mark[data-tool="x"] { background-position-x: -312px; }
+.tool-mark[data-tool="linkedin"] { background-position-x: -338px; }
+.tool-mark[data-tool="more"] { background-position-x: -364px; }
+.tool-marks { display: inline-flex; flex: none; }
+.tool-marks .tool-mark + .tool-mark { margin-inline-start: -5px; }
 .tool-intro { margin:6px 0; color:#c4cccb; }
 .prompt-platforms { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .prompt-platforms li { border-color:#607343; }
