@@ -11,6 +11,13 @@ export const icon = (value = '↗') => value === '↗'
 export const link = (href, label, className = 'text-link', glyph = '↗') =>
   `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
 
+const countries = ['South Africa', 'United Kingdom', 'United States'];
+const country = (name) => ({ '@type': 'Country', name });
+const socialCards = {
+  '/': ['home', 'Timra AI automation for marketing agencies'],
+  '/services/creative-automation/': ['creative', 'Timra content production automation with an editing workflow preview'],
+};
+
 const navItems = [
   ['/#how-it-works', 'Creative Automation'], ['/#content-system', 'Our Work'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'],
 ];
@@ -57,34 +64,66 @@ export function htmlHead(page, settings) {
   const absolute = (path) => new URL(path, settings.origin).href;
   const canonical = absolute(page.path);
   const is404 = page.path === '/404/';
-  const image = '/assets/timra-social.jpg';
+  const [card, alt] = page.social ?? socialCards[page.path] ?? socialCards['/'];
+  const image = { path: '/assets/timra-social-' + card + '.webp', alt, width: 1200, height: 630 };
+  const imageId = absolute(image.path) + '#image';
+  const title = esc(page.title) + ' | Timra';
+  const pageRef = { '@id': canonical + '#page' };
   const org = absolute('/#timra');
   const site = absolute('/#website');
   const graph = [
     {
       '@type': 'Organization', '@id': org, name: 'Timra', url: absolute('/'),
-      logo: absolute('/assets/timra-logo.png'), description: 'Custom AI agent development, intelligent business tools and workflow automation for service teams.',
+      logo: { '@type': 'ImageObject', url: absolute('/assets/timra-logo.png') },
+      description: 'Timra builds custom AI agents and content production workflows for marketing agencies.',
+      areaServed: countries.map(country),
+      ...(settings.email ? { email: settings.email } : {}),
     },
     { '@type': 'WebSite', '@id': site, url: absolute('/'), name: 'Timra', publisher: { '@id': org }, inLanguage: 'en' },
-    { '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: page.heading, description: page.description, isPartOf: { '@id': site }, inLanguage: 'en' },
+    {
+      '@type': 'WebPage', ...pageRef, url: canonical, name: page.heading, description: page.description,
+      isPartOf: { '@id': site }, about: { '@id': org }, inLanguage: 'en',
+      primaryImageOfPage: { '@id': imageId },
+    },
+    {
+      '@type': 'ImageObject', '@id': imageId, contentUrl: absolute(image.path),
+      width: image.width, height: image.height, caption: image.alt,
+    },
   ];
-  if (page.crumbs?.length) {
+  const webPage = graph[2];
+  if (page.crumbs) {
+    webPage.breadcrumb = { '@id': canonical + '#breadcrumbs' };
     graph.push({
-      '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...page.crumbs, [page.crumbLabel ?? page.heading, page.path]]
+      '@type': 'BreadcrumbList', ...webPage.breadcrumb, itemListElement: [['Home', '/'], ...page.crumbs, [page.crumbLabel ?? page.heading, page.path]]
         .map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: absolute(path) })),
     });
   }
   if (page.service) {
+    webPage.mainEntity = { '@id': canonical + '#service' };
     graph.push({
-      '@type': 'Service', name: page.heading, description: page.description, url: canonical, provider: { '@id': org },
-      areaServed: (page.country ? [page.country] : ['South Africa', 'United Kingdom', 'United States'])
-        .map((name) => ({ '@type': 'Country', name })),
+      '@type': 'Service', ...webPage.mainEntity, name: page.heading, serviceType: page.heading,
+      description: page.description, url: canonical, provider: { '@id': org },
+      areaServed: (page.country ? [page.country] : countries).map(country),
+    });
+  }
+  if (page.product) {
+    const { price, currency, availability, sku, image: cover } = page.product;
+    webPage.mainEntity = { '@id': canonical + '#product' };
+    graph.push({
+      '@type': 'Product', ...webPage.mainEntity, name: page.heading, description: page.description,
+      image: absolute(cover), sku, brand: { '@id': org }, mainEntityOfPage: pageRef,
+      offers: {
+        '@type': 'Offer', '@id': canonical + '#offer', url: canonical,
+        price, priceCurrency: currency, availability, seller: { '@id': org },
+      },
     });
   }
   if (page.article) {
+    webPage.mainEntity = { '@id': canonical + '#article' };
     graph.push({
-      '@type': 'BlogPosting', headline: page.heading, description: page.description, url: canonical,
-      mainEntityOfPage: { '@id': canonical + '#page' }, author: { '@id': org }, publisher: { '@id': org },
+      '@type': 'BlogPosting', ...webPage.mainEntity, headline: page.heading, description: page.description,
+      url: canonical, mainEntityOfPage: pageRef, author: { '@id': org }, publisher: { '@id': org },
+      inLanguage: 'en',
       datePublished: page.article.date, ...(page.article.updated ? { dateModified: page.article.updated } : {}),
     });
   }
@@ -92,25 +131,40 @@ export function htmlHead(page, settings) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111315">
-    <title>${esc(page.title)} | Timra</title>
+    <title>${title}</title>
     <meta name="description" content="${esc(page.description)}">
     <meta name="robots" content="${is404 || !settings.indexable || page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
     ${is404 || !settings.hasOfficialOrigin ? '' : `<link rel="canonical" href="${esc(canonical)}">`}
     ${page.path === '/' && settings.verification ? `<meta name="google-site-verification" content="${esc(settings.verification)}">` : ''}
     <meta property="og:site_name" content="Timra">
-    <meta property="og:title" content="${esc(page.title)} | Timra">
+    <meta property="og:title" content="${title}">
     <meta property="og:description" content="${esc(page.description)}">
     <meta property="og:type" content="${page.article ? 'article' : 'website'}">
-    ${settings.hasOfficialOrigin && !is404 ? `<meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(absolute(image))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Timra, AI workflow testing and automation"><meta name="twitter:card" content="summary_large_image">` : ''}
+    ${page.article ? `<meta name="author" content="Timra">
+      <meta property="article:published_time" content="${esc(page.article.date)}">
+      ${page.article.updated ? `<meta property="article:modified_time" content="${esc(page.article.updated)}">` : ''}` : ''}
+    ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `
+      <meta property="og:url" content="${esc(canonical)}">
+      <meta property="og:image" content="${esc(absolute(image.path))}">
+      <meta property="og:image:type" content="image/webp">
+      <meta property="og:image:width" content="${image.width}">
+      <meta property="og:image:height" content="${image.height}">
+      <meta property="og:image:alt" content="${esc(image.alt)}">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="${title}">
+      <meta name="twitter:description" content="${esc(page.description)}">
+      <meta name="twitter:image" content="${esc(absolute(image.path))}">
+      <meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
     <link rel="icon" href="/assets/timra-favicon.png" type="image/png">
     <link rel="stylesheet" href="/site.css">
+    ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}
     <link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
-    ${settings.hasOfficialOrigin && !is404 ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
+    ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
   `;
 }
 
 export function breadcrumbs(page) {
-  if (!page.crumbs?.length) return '';
+  if (!page.crumbs) return '';
   return `<nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${page.crumbs
     .map(([label, url]) => `<li><a href="${url}">${esc(label)}</a></li>`).join('')}<li aria-current="page">${esc(page.crumbLabel ?? page.heading)}</li></ol></nav>`;
 }

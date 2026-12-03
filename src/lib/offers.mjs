@@ -4,11 +4,13 @@ import { capabilityCards, deliverySection } from './positioning.mjs';
 const blueprintPath = '/learn/ai-video-editing-blueprint/';
 const guideTitle = 'AI Video Editing Guide';
 const guideDeliveryPath = blueprintPath + 'download/';
-const guidePrice = 'US$15';
+const guidePrice = 15;
+const guideCurrency = 'USD';
+const guideCoverPath = '/assets/timra-ai-video-editing-guide.webp';
 const guideRegularPrice = 'US$50';
-function guideCover() {
-  return `<div class="blueprint-cover"><img src="/assets/timra-ai-video-editing-guide.webp"
-    width="560" height="700" decoding="async" alt="Timra AI Video Editing Guide book cover"></div>`;
+function guideCover(priority = false) {
+  return `<div class="blueprint-cover"><img src="${guideCoverPath}"
+    width="560" height="700" decoding="async" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="Timra AI Video Editing Guide book cover"></div>`;
 }
 
 const pathways = [
@@ -66,12 +68,12 @@ export const offerPages = [
         <div class="prose">
           <h2>${guideTitle}</h2>
           <p>Take a practice clip from first cut to export using your brand’s colours, fonts and captions.</p>
-          <p><del>${guideRegularPrice}</del> <strong>${guidePrice}</strong> · 21-page digital PDF</p>
+          <p><del>${guideRegularPrice}</del> <strong>US$${guidePrice}</strong> · 21-page digital PDF</p>
           ${link(blueprintPath, 'View the guide', 'button primary')}
         </div>
         <a href="${blueprintPath}" aria-label="View the AI Video Editing Guide">${guideCover()}</a>
       </div></section>
-      ${section(`<h2>Free workflow guides</h2>${link('/insights/', 'Browse free guides')}`)}`,
+      ${section(`<h2>Free resources</h2><div class="actions">${link('/insights/', 'Browse free guides')}${link('/systems/', 'Explore workflow templates')}</div>`)}`,
   },
   {
     path: '/systems/', title: 'Ready-Made AI Workflow Templates and Systems', heading: 'Timra Systems',
@@ -97,13 +99,15 @@ export const offerPages = [
     path: blueprintPath, title: 'AI Video Editing Guide for CapCut, Codex and Claude Code', heading: guideTitle,
     description: 'A US$15 Windows-first PDF guide for building a branded AI-assisted editing workflow with ChatGPT Codex or Claude Code and CapCut.',
     crumbs: [['Timra Learn', '/learn/']],
+    social: ['guide', 'Timra AI Video Editing Guide book cover'],
+    product: { price: guidePrice, currency: guideCurrency, image: guideCoverPath, sku: 'timra-editing-guide', availability: 'https://schema.org/OnlineOnly' },
     render: (page) => `<section class="section guide-store" aria-labelledby="guide-title">
       <div class="container guide-product">
-        ${guideCover()}
+        ${guideCover(true)}
         <div class="prose">
           <h1 id="guide-title">${esc(page.heading)}</h1>
           <p>Set up AI-assisted short-form editing in CapCut with Codex or Claude Code.</p>
-          <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>${guidePrice}</strong></p>
+          <p class="guide-price"><del aria-label="Regular price ${guideRegularPrice}">${guideRegularPrice}</del> <strong>US$${guidePrice}</strong></p>
           <p class="small">21-page PDF for Windows. Download after checkout.</p>
           <form class="guide-payment" method="post" action="/api/guide/start">
             <button type="submit" class="button primary">Buy now</button>

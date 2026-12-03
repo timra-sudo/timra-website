@@ -76,9 +76,9 @@ export const pricingPage = {
   heading: 'Choose your creative automation package.',
   description: 'Explore Timra’s AI automation packages for marketing agencies, from individual creative workflows to complete AI-powered content production systems.',
   intro: 'Start with one task or get a complete system for your agency.',
-  crumbs: [], crumbLabel: 'Pricing',
+  crumbs: [], crumbLabel: 'Pricing', motionStyles: true,
   heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${link('/contact/#enquiry', 'Discuss Your Project', 'text-link')}</div>`,
-  render: (page) => `<link rel="stylesheet" href="/home-animation.css">${intro(page, 'Simple, clear pricing')}
+  render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
       <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>Prices vary by market and scope. Software and running costs are separate.</p></div>
       ${packageCards(false)}

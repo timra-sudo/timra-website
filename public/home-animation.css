@@ -125,8 +125,8 @@
   100% { box-shadow: 0 0 0 10px #c6f43200; }
 }
 @keyframes lab-reveal {
-  from { opacity: .78; translate: 0 var(--home-motion-distance); }
-  to { opacity: 1; translate: 0 0; }
+  from { translate: 0 var(--home-motion-distance); }
+  to { translate: 0 0; }
 }
 @keyframes lab-heading-in {
   from { translate: 0 var(--home-motion-distance); clip-path: inset(0 0 35% 0); }
@@ -488,3 +488,12 @@
 #pricing .button.outline { color:var(--paper); border-color:#66726d; }
 #pricing .button.outline:hover { border-color:var(--lime); background:#2c3624; }
 #pricing :focus-visible { outline-color:var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero *, .hero *::before, .hero *::after,
+  .section *, .section *::before, .section *::after {
+    animation: none;
+    transition: none;
+  }
+}

@@ -55,9 +55,9 @@ function articleDetail(page, article) {
 const fixed = [
   pricingPage,
   {
-    path: '/services/creative-automation/', title: 'AI Content Production Automation for Marketing Agencies',
+    path: '/services/creative-automation/', title: 'Content Production Automation for Agencies',
     heading: 'Creative automation for marketing agencies',
-    description: 'Build a custom AI content production system for video editing, Reels, carousels, Stories and paid social ads, from brief through human approval.',
+    description: 'Automate video edits, Reels, carousels, Stories and paid social ads from one brief. Your editors stay in charge of approval.',
     intro: 'Turn client briefs and raw footage into drafts your editors can approve. Timra builds the system around your team and your clients’ brands.',
     service: true, crumbs: serviceCrumb, crumbLabel: 'Creative Automation',
     heroLink: link('/contact/?package=production-system#enquiry', 'Build My Creative System', 'button primary'),
@@ -78,9 +78,9 @@ const fixed = [
       ${endCta('Choose the right build for your agency.', '/pricing/', 'Compare Packages')}`,
   },
   {
-    path: '/', title: 'AI Creative Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
-    description: 'Custom AI agents and content production automation for marketing agencies. Turn briefs and raw footage into Reels, carousels, Stories and paid ads.',
-    render: home,
+    path: '/', title: 'AI Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
+    description: 'Timra builds custom AI agents and workflows for marketing agencies. Turn briefs and raw footage into ready-to-publish content.',
+    motionStyles: true, render: home,
   },
   {
     path: '/services/', title: 'Custom AI Development and Automation Services', heading: 'AI development and automation services',
