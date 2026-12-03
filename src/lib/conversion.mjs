@@ -7,7 +7,7 @@ export const creativePackages = [
     id: 'assistant-starter', label: 'Assist',
     description: 'Give your team one AI assistant for a recurring task.',
     audience: 'Businesses that want a tailored assistant.',
-    price: 'Request a quote',
+    price: 'US$100 once-off',
     includes: [
       'One assistant on one supported platform',
       'Custom instructions, brand basics, reference material and reusable prompts or skills',
