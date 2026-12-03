@@ -14,24 +14,40 @@ function setTypeFromLink() {
   if (location.hash === '#custom-enquiry') projectType.value = 'other';
   if (location.hash === '#enquiry') projectType.value = 'creative';
 }
-setTypeFromLink();
-window.addEventListener('hashchange', setTypeFromLink);
+const assistantFields = form.querySelector('[data-brief-assistant]');
+const productionFields = form.querySelector('[data-brief-production]');
+function updateFields() {
+  const isAssistant = projectType.value === 'assistant-starter';
+  assistantFields.hidden = assistantFields.disabled = !isAssistant;
+  productionFields.hidden = productionFields.disabled = isAssistant;
+}
+function updateFromLink() {
+  setTypeFromLink();
+  updateFields();
+}
+updateFromLink();
+projectType.addEventListener('change', updateFields);
+window.addEventListener('hashchange', updateFromLink);
 
 const labels = {
   projectType: 'Package or project type',
   name: 'Name',
   email: 'Email',
   business: 'Business',
-  businessWebsite: 'Business website',
+  platform: 'Preferred AI platform',
+  assistantType: 'Type of assistant',
   task: 'Task or challenge',
   software: 'Current tools',
   budget: 'Budget',
   monthlyOutput: 'Monthly creative output',
-  context: 'Additional information',
+  editors: 'Editors',
+  brands: 'Client brands',
+  context: 'Desired outcome',
 };
 
 function readBrief() {
   for (const field of form.querySelectorAll('[required]')) {
+    if (field.matches(':disabled')) continue;
     field.setCustomValidity(field.value.trim() ? '' : 'Please complete this field.');
   }
   if (!form.reportValidity()) return null;
@@ -67,6 +83,7 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (response.ok && result.accepted === true) {
       form.reset();
+      updateFields();
       feedback.textContent = 'Your enquiry was received.';
     } else if (response.status === 422) {
       feedback.textContent = 'Check the required fields and email address, then try again.';

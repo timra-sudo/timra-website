@@ -23,7 +23,7 @@ export function articleCards() {
 
 export function marketLinks() {
   return `<div class="market-links">${markets.map((market) => `<a href="${marketPath(market.slug)}">
-    <span class="mono">${market.currency}</span><strong>${esc(market.label ?? market.name)}</strong>${icon()}
+    <strong>${esc(market.label ?? market.name)}</strong>${icon()}
   </a>`).join('')}</div>`;
 }
 
@@ -214,15 +214,15 @@ function toolGrid(tools, className = '') {
 function clientWorkspace() {
   const stages = [
     ['We build your system', 'We set up your agents and teach them your brand rules.'],
-    ['Your team opens it', 'Open the agreed AI workspace or connected app.'],
+    ['Your team opens it', 'Use your own account in the agreed AI workspace or connected app.'],
     ['Give it an instruction', 'Start with a simple prompt.'],
     ['Your agents get to work', 'Agents plan, produce and check the work.'],
     ['Review the output', 'Your team approves the drafts and calendar.'],
   ];
   const views = [
-    `<ul class="workspace-tags"><li>Brand knowledge</li><li>Specialist agents</li><li>Production workflows</li></ul>`,
+    `<ul class="workspace-tags"><li>Brand rules and approved assets</li><li>Specialist agents</li><li>Production workflows</li></ul>`,
     `<ul class="workspace-tags"><li>ChatGPT / Codex</li><li>Claude / Claude Code</li><li>Connected workspace</li></ul>`,
-    `<blockquote>Prepare this week’s marketing content.</blockquote><button type="button" class="button primary" data-workspace-run hidden>Run example</button>`,
+    `<p class="mono">Brand: Studio North (example)</p><blockquote>Prepare this week’s marketing content.</blockquote><button type="button" class="button primary" data-workspace-run hidden>Run example</button>`,
     `<ul class="workspace-agents"><li>Atlas <span>Research</span></li><li>Nova <span>Strategy &amp; scripts</span></li><li>Pixel <span>Creative production</span></li><li>Scout <span>Quality control</span></li><li>Orbit <span>Content planning</span></li></ul>`,
     `<ul class="workspace-results"><li><strong>Researched topics</strong><span>Briefing mistakes, revision loops and creative testing</span></li><li><strong>Script draft</strong><span>“Three ways to make your next client brief clearer”</span></li><li><strong>Creative drafts</strong><span>One Reel and one carousel ready to review</span></li><li><strong>Content calendar</strong><span>Monday Reel · Wednesday carousel · Friday follow-up</span></li></ul>`,
   ];
@@ -235,7 +235,7 @@ function clientWorkspace() {
       <div class="workspace-demo" data-workspace-demo>
         <ol class="workspace-steps" aria-label="Workflow steps" hidden>${stages.map(([title], index) => `<li><button type="button" data-workspace-step="${index}" aria-controls="workspace-stage-${index}">${title}</button></li>`).join('')}</ol>
         <div class="workspace-console">
-          <div class="workspace-console-bar"><span>Agency workspace</span><span>Interactive example</span></div>
+          <div class="workspace-console-bar"><span>Agency workspace</span><span>Illustrative workflow</span></div>
           ${stages.map(([title, description], index) => `<div class="workspace-stage" id="workspace-stage-${index}" data-workspace-panel>
             <h3>${title}</h3><p>${description}</p>${views[index]}
           </div>`).join('')}
@@ -244,7 +244,7 @@ function clientWorkspace() {
       </div>
       <details class="workspace-delivery"><summary>Where it runs and what you own</summary>
         <p>Use your AI workspace where supported. Other builds run in a connected app or shared workspace.</p>
-        <p>We agree where it runs based on your tools, plans and access. Your agreement covers ownership, access and any third-party licences or terms.</p>
+        <p>Your team controls its data and assets. We use approved permissions and configure local software on authorised workstations. Your agreement covers handover, licensing and access.</p>
       </details>
     </div>
   </section>`;
@@ -262,10 +262,10 @@ function creativeWorkflow() {
       </li>`).join('')}
     </ol>
     <h3 class="tool-heading">Where your team prompts</h3>
-    <p class="tool-intro">Use one workspace to prompt and run your configured agents.</p>
+    <p class="tool-intro">Prompt your agents in ChatGPT with Codex or Claude Code. We pick the setup that fits your team.</p>
     ${toolGrid(promptPlatforms, 'prompt-platforms')}
     <h3 class="tool-heading">Tools your agents can work with</h3>
-    <p class="tool-intro">We choose and test the connections your workflow needs.</p>
+    <p class="tool-intro">We test the tools you need. Where supported, your editor gets an editable CapCut project to review.</p>
     ${toolGrid(creativeTools)}
     <p>${link('/services/creative-automation/', 'Explore creative automation')}</p>
   </div></section>`;
@@ -273,30 +273,26 @@ function creativeWorkflow() {
 
 function creativeDelivery() {
   return `<section class="section" id="delivery"><div class="container split-section">
-    <div><p class="eyebrow"><i></i>Timra Creative Engine</p><h2>Give your team more time for the campaign.</h2>
-      <p class="lede">Spend less time chasing approvals. Test more hooks and offers for every campaign.</p>
-      ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}</div>
+
+    <div><h2>We build it. Your team runs it.</h2>
+      <p class="lede">Give your editors more time to test ideas and less editing to do by hand.</p>
+            ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}</div>
     <ol class="creative-steps delivery-steps">
-      <li><span class="mono">01</span><h3>Scope the bottleneck</h3><p>Choose what to automate first.</p></li>
-      <li><span class="mono">02</span><h3>Build and test</h3><p>Test it with a real brief.</p></li>
-      <li><span class="mono">03</span><h3>Hand over</h3><p>Learn how to run and review it.</p></li>
+      <li><span class="mono">01</span><h3>Find the bottleneck</h3><p>Agree on the repeat work to automate.</p></li>
+      <li><span class="mono">02</span><h3>Build your system</h3><p>Set up agents, tools and rules for your client brands.</p></li>
+      <li><span class="mono">03</span><h3>Install and test</h3><p>Use your approved accounts and test real tasks.</p></li>
+      <li><span class="mono">04</span><h3>Hand it over</h3><p>Get training and instructions. Your team runs the work and signs off.</p></li>
     </ol>
   </div></section>`;
 }
 
-function waysToWork() {
-  const paths = [
-    ['Learn the workflow', 'Get the guide or book team training.', '/learn/', 'Explore guides'],
-    ['Have Timra build the system', 'Get a system built around your team.', '/contact/#enquiry', 'Discuss a system build'],
-    ['Automate one step', 'Fix a bottleneck like captions or ad variants.', '/contact/#enquiry', 'Discuss an automation'],
-  ];
-  return `<section class="section services-block" id="ways-to-work" aria-labelledby="ways-title"><div class="container">
-    <div class="section-head"><h2 id="ways-title">Three ways to work with Timra.</h2></div>
-    <div class="cards">${paths.map(([name, description, href, action]) => `<article class="service-card"><h3>${name}</h3><p>${description}</p>${link(href, action)}</article>`).join('')}</div>
-  </div></section>`;
-}
-
 const creativeFaq = [
+  ['Should I start with an assistant or a workflow?', 'Choose Starter for one tailored assistant, Sprint for one repeat task, Production System for one brand, or Creative Engine for several workflows.'],
+  ['Does my team need to code?', 'No. Timra sets up the system and shows your team how to run it.'],
+  ['Can I use ChatGPT or Claude Code?', 'Yes. We agree on a supported setup based on your tools, access and workflow.'],
+  ['Do we use our own accounts and computers?', 'Yes. We install on approved workstations where needed and use your authorised accounts. Software subscriptions are separate.'],
+  ['What if a tool connection stops working?', 'You can ask Timra to troubleshoot or arrange ongoing support. Major changes are quoted separately.'],
+  ['Can you automate work outside marketing?', 'Yes. We also build systems for reports, spreadsheets, documents and repeat admin tasks.'],
   ['Where does the system live?', 'We agree on your AI platform or a connected workspace before we build.'],
   ['Who approves and publishes?', 'Your team approves the work. We agree which channels can publish from the workflow.'],
   ['Can my editors change the work?', 'Where supported, your editor can change cuts and captions in CapCut. Some graphics are delivered as finished clips.'],
@@ -311,7 +307,7 @@ export function home() {
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">We build custom AI agents, tools and workflows that turn agency briefs and raw footage into ready-to-publish content.</p>
+        <p class="lede">Turn agency briefs and raw footage into content your team can approve. Timra builds the custom AI agents, tools and workflows.</p>
         <div class="actions">
           ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
           ${link('#content-system', 'See It in Action', 'text-link')}
@@ -324,11 +320,10 @@ export function home() {
   ${creativeWorkflow()}
   ${clientWorkspace()}
   ${creativeDelivery()}
-  ${waysToWork()}
   ${packagesSection()}
   <section class="section" id="capabilities"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
-      <p class="lede">Put recurring work like reporting, intake and follow-up on a workflow your team controls.</p>
+      <p class="lede">Get a custom AI assistant or automate reports, spreadsheets and follow-ups.</p>
       ${link('/custom/', 'Explore Custom AI', 'button outline')}</div>
     <div class="side-panel"><h3>Prefer to build your own?</h3><p>Get the US$15 AI Video Editing Guide for CapCut, Codex and Claude Code.</p>
       ${link('/learn/ai-video-editing-blueprint/', 'View the guide')}</div>

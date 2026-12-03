@@ -1,7 +1,8 @@
-import { articles, services, markets, articlePath, marketPath, servicePath } from './catalog.mjs';
+import { articles, services, markets, articlePath, marketPath, servicePath, workflowSprintPrice } from './catalog.mjs';
 import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
-import { creativePackages, pricingPage } from './conversion.mjs';
+import { pricingPage } from './conversion.mjs';
+import { enquiryOptions } from './enquiry-options.mjs';
 import { offerPages } from './offers.mjs';
 import { capabilityCards, capabilityPages } from './positioning.mjs';
 
@@ -31,11 +32,11 @@ function serviceDetail(page) {
 }
 
 function marketDetail(page, market) {
-  return `${intro(page, 'Markets / ' + market.currency)}
+  return `${intro(page, 'Markets')}
     <section class="section"><div class="container detail-grid">
       <div class="prose"><h2>Where to start</h2>${market.advice.map(([title, body]) => `<h3>${esc(title)}</h3><p>${esc(body)}</p>`).join('')}</div>
       <aside class="side-panel"><p class="eyebrow"><i></i>7-Day Workflow Fix Sprint</p>
-      <p class="price mono">${esc(market.price)}</p><p>One workflow, tested and documented, with a recorded handover. We agree on software costs upfront.</p>
+      <p class="price mono">${esc(workflowSprintPrice)}</p><p>One workflow, tested and documented, with a recorded handover. We agree on software costs upfront.</p>
       ${link(sprintPath, 'See what’s included')}</aside>
     </div></section>
     ${prose(`<h2>Explore a custom build</h2><p>We build custom agents, tools and workflows for remote teams.</p>${link('/services/', 'Explore our AI services')}`)}
@@ -104,7 +105,7 @@ const fixed = [
           ['What if a workflow needs a person to approve it?', 'We add that review step and show your team how to pause the workflow.'],
         ])}</div>
         <aside class="side-panel"><p class="eyebrow"><i></i>Fixed pricing</p><h2>Your sprint</h2>
-        <dl class="pricing">${markets.map((m) => `<div><dt><a href="${marketPath(m.slug)}">${esc(m.label ?? m.name)}</a></dt><dd class="mono">${esc(m.price)}</dd></div>`).join('')}</dl>
+        <p class="price mono">${esc(workflowSprintPrice)}</p>
         <p>Any additional software or usage costs are agreed before the build.</p></aside>
       </div></section>${endCta()}`,
   },
@@ -161,7 +162,7 @@ const fixed = [
     path: '/contact/', title: 'Discuss Your Creative Automation Project', heading: 'What would you like to build?',
     description: 'Tell Timra what slows down your creative production, agency operations or other business workflows.',
     intro: 'Tell us what slows your team down. We’ll discuss where to start.',
-    render: contact,
+    render: contact, motionStyles: true,
   },
   {
     path: '/privacy/', title: 'Website Privacy', heading: 'Website privacy',
@@ -187,22 +188,23 @@ function contact(page, settings) {
         <form class="brief" id="brief-form" method="post" action="/api/enquiry" data-email="${esc(settings.email)}">
           <div id="custom-enquiry"><label for="project-type">Package or project type</label>
           <select id="project-type" name="projectType" required>
-            <option value="creative">Creative production · Help me choose</option>
-            ${creativePackages.map(({id, name}) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}
-            <option value="ongoing-support">Ongoing Support</option>
-            <option value="agency">Agency operations</option>
-            <option value="other">Custom AI Automation</option>
+            ${Object.entries(enquiryOptions).map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}
           </select></div>
           <div class="form-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
           <div><label for="email">Work email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
           <label for="business">Agency or business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
-          <label for="business-website">Business website (optional)</label><input id="business-website" name="businessWebsite" type="url" autocomplete="url" maxlength="250" placeholder="https://">
+          <fieldset class="form-row" data-brief-assistant hidden disabled>
+            <div><label for="platform">Preferred AI platform</label><input id="platform" name="platform" maxlength="100" placeholder="e.g. ChatGPT, Claude or unsure" required></div>
+            <div><label for="assistant-type">Type of assistant</label><input id="assistant-type" name="assistantType" maxlength="100" placeholder="e.g. Briefs or client emails" required></div>
+          </fieldset>
           <label for="task">Main automation challenge</label>
           <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Turn client briefs and raw footage into approved, published campaigns." required></textarea>
-          <div class="form-row"><div><label for="software">Current tools or editing software (optional)</label><input id="software" name="software" maxlength="160"></div>
+          <fieldset data-brief-production><legend>Production details (optional)</legend><div class="form-row"><div><label for="software">Current tools or editing software (optional)</label><input id="software" name="software" maxlength="160"></div>
           <div><label for="budget">Budget and currency (optional)</label><input id="budget" name="budget" maxlength="80"></div></div>
           <label for="monthly-output">Approximate monthly creative output (optional)</label><input id="monthly-output" name="monthlyOutput" maxlength="100" placeholder="e.g. 40 videos and 12 carousels per month">
-          <label for="context">Additional information (optional)</label><textarea id="context" name="context" rows="3" maxlength="800"></textarea>
+          <div class="form-row"><div><label for="editors">Number of editors</label><input id="editors" name="editors" inputmode="numeric" maxlength="10"></div>
+          <div><label for="brands">Number of client brands</label><input id="brands" name="brands" inputmode="numeric" maxlength="10"></div></div>
+          <label for="context">Desired outcome</label><textarea id="context" name="context" rows="2" maxlength="800"></textarea></fieldset>
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
           <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
           ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
@@ -216,7 +218,7 @@ function contact(page, settings) {
       ${bookingLink}${emailLink}
       ${link('/pricing/', 'Compare packages and pricing')}</aside>
     </div></section>
-    <script src="/assets/creative-enquiry.js?v=packages" defer></script>`;
+    <script src="/assets/creative-enquiry.js?v=implementation" defer></script>`;
 }
 
 const servicePages = services.map((service) => ({
@@ -229,7 +231,7 @@ const marketPages = markets.map((market) => ({
   path: marketPath(market.slug), title: 'Small Business Workflow Automation in ' + market.name,
   heading: 'Workflow automation in ' + market.name, description: market.description, intro: market.intro,
   crumbs: marketCrumb, crumbLabel: market.label ?? market.name, service: true, country: market.label ?? market.name,
-  heroLink: link(sprintPath, 'Explore the ' + market.price + ' sprint', 'button primary'),
+  heroLink: link(sprintPath, 'Explore the ' + workflowSprintPrice + ' sprint', 'button primary'),
   render: (page) => marketDetail(page, market),
 }));
 
