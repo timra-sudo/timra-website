@@ -1,86 +1,102 @@
-import { markets } from './catalog.mjs';
+import { packageNames } from './enquiry-options.mjs';
+import { workflowSprintPrice } from './catalog.mjs';
 import { esc, formatList, intro, link } from './html.mjs';
 
 export const creativePackages = [
   {
-    id: 'workflow-sprint', label: 'Start small', name: 'Creative Workflow Sprint',
-    description: 'Automate one task that slows down production.',
-    audience: 'Teams starting with automation.',
-    prices: markets.map(({ price }) => price.replace(/^\$/, 'US$')),
-    includes: ['AI instructions and tool configuration', 'Tests using representative examples', 'Documented handover and recorded walkthrough', '14 days of in-scope fixes'],
-    examples: 'Examples include ad variations, captions, briefs, Reel covers and file prep.',
-    cta: 'Choose Workflow Sprint',
+    id: 'assistant-starter', label: 'Assist',
+    description: 'Give your team one AI assistant for a recurring task.',
+    audience: 'Businesses that want a tailored assistant.',
+    price: 'US$100 once-off',
+    includes: [
+      'One assistant on one supported platform',
+      'Custom instructions, brand basics, reference material and reusable prompts or skills',
+      'Three agreed test tasks, a recorded walkthrough and one minor revision',
+    ],
+    examples: 'For briefs, client emails or draft reports. Connected workflows and ongoing support are separate.',
+    cta: 'Build My AI Assistant',
   },
   {
-    id: 'production-system', label: 'Recommended', name: 'Creative Production System',
+    id: 'workflow-sprint', label: 'Automate',
+    description: 'Automate one repeat task in a scoped 7-day sprint.',
+    audience: 'Teams starting with automation.',
+    price: workflowSprintPrice,
+    includes: ['One workflow and one workstation where needed', 'Setup, practical tests and a before-and-after benchmark', 'Documented handover and recorded walkthrough', '14 days of in-scope fixes'],
+    examples: 'Examples include ad variations, captions, briefs, Reel covers and file prep.',
+    cta: 'Automate My Workflow',
+  },
+  {
+    id: 'production-system', label: 'Connect', recommended: true,
     description: 'Connect your client brief to approved creative.',
     audience: 'Agencies producing content regularly.',
-    prices: ['R15,000–R25,000', '£1,000–£1,750', 'US$1,500–US$2,500'],
-    includes: ['Configured AI workflow, custom instructions, agents and reusable skills', 'Client brand rules, research and scripting where needed', 'Editing preparation, B-roll, visuals, motion graphics and overlays as scoped', 'Editable CapCut handoff where supported', 'Quality checks and human approval', 'Team training, documentation and handover'],
+    price: 'US$1,500–US$2,500',
+    indicative: true,
+    includes: ['One end-to-end workflow, one brand and one workstation where needed', 'Client brand rules, research and scripting where needed', 'Editing preparation, B-roll, visuals, motion graphics and overlays as scoped', 'Editable CapCut handoff where supported', 'Quality checks and human approval', 'Installation, testing, benchmarks, team training and documented handover'],
     examples: 'Client brief + raw footage → research and scripting → visual preparation → editing → creative variations → quality checks → human approval → ready-to-publish content.',
     cta: 'Build My Production System',
   },
   {
-    id: 'creative-engine', label: 'Complete implementation', name: 'Timra Creative Engine',
+    id: 'creative-engine', label: 'Scale',
     description: 'Connect multiple workflows and client brands.',
     audience: 'Agencies producing creative for several clients.',
-    prices: ['R35,000–R65,000', '£2,500–£4,500', 'US$3,500–US$6,000'],
-    includes: ['Connected agents, central briefs, brand systems, research and scripts', 'Video editing, batch creative and variations of hooks and calls to action', 'Higgsfield visuals, Remotion graphics, Canva assets and CapCut preparation where supported', 'Quality checks, approvals and supported publishing handoffs', 'Configured ChatGPT, Codex or Claude Code workspace as scoped', 'Reusable skills, team training, documentation and agreed support'],
+    price: 'US$3,500–US$6,000',
+    indicative: true,
+    includes: ['Agreed workflows, brands and workstations with connected agents and brand rules', 'Video editing, batch creative and variations of hooks and calls to action', 'Higgsfield visuals, Remotion graphics, Canva assets and CapCut preparation where supported', 'Quality checks, approvals and supported publishing handoffs', 'Configured ChatGPT, Codex or Claude Code workspace as scoped', 'Installation, benchmarks, training and handover, with health checks where scoped'],
     examples: 'Example scope: connect briefing, production, quality checks and handoff across several clients.',
     cta: 'Build My Creative Engine',
   },
-];
+].map(offer => ({ ...offer, name: packageNames[offer.id] }));
 
 const enquiry = (id) => '/contact/?package=' + id + '#enquiry';
 const comparisonRows = [
-  ['Workflows', 'One defined task', 'One end-to-end workflow', 'Multiple connected workflows'],
-  ['Custom AI agents and instructions', 'Instructions for the agreed task', 'Custom agents and reusable instructions', 'Connected agents and reusable skills'],
-  ['Brand personalisation', 'Rules for the task as needed', 'One client brand', 'Multiple brands as scoped'],
-  ['Video editing automation', 'One editing task if selected', 'Editing preparation as scoped', 'Connected edit workflows as scoped'],
-  ['Batch creative production', 'One variation task if selected', 'Variations as agreed', 'Custom batch workflows'],
-  ['Supporting visual assets', 'For the selected task if needed', 'B-roll, graphics or overlays as scoped', 'Connected asset tools as scoped'],
-  ['Editable CapCut handoff', 'If in scope and supported', 'Where technically supported', 'Where technically supported'],
-  ['Quality control', 'Representative tests', 'Workflow checks and human approval', 'Custom checks and approval handoffs'],
-  ['Team training', 'Recorded walkthrough', 'Team training', 'Team training as scoped'],
-  ['Documentation', 'Setup and operating notes', 'System documentation and handover', 'System documentation and handover'],
-  ['Post-launch support', '14 days of in-scope fixes', 'Optional support by agreement', 'Agreed support scope'],
+  ['Workflows', 'One recurring task', 'One defined task', 'One end-to-end workflow', 'Multiple connected workflows'],
+  ['Custom AI agents and instructions', 'Custom instructions and prompts', 'Instructions for the agreed task', 'Custom agents and reusable instructions', 'Connected agents and reusable skills'],
+  ['Brand personalisation', 'Basic brand settings', 'Rules for the task as needed', 'One client brand', 'Multiple brands as scoped'],
+  ['Video editing automation', 'Editing guidance', 'One editing task if selected', 'Editing preparation as scoped', 'Connected edit workflows as scoped'],
+  ['Batch creative production', 'Agreed prompts', 'One variation task if selected', 'Variations as agreed', 'Custom batch workflows'],
+  ['Supporting visual assets', 'Reference material', 'For the selected task if needed', 'B-roll, graphics or overlays as scoped', 'Connected asset tools as scoped'],
+  ['Editable CapCut handoff', 'Separate scope', 'If in scope and supported', 'Where technically supported', 'Where technically supported'],
+  ['Quality control', 'Three agreed tests', 'Representative tests', 'Workflow checks and human approval', 'Custom checks and approval handoffs'],
+  ['Team training', 'Recorded walkthrough', 'Recorded walkthrough', 'Team training', 'Team training as scoped'],
+  ['Documentation', 'Setup and usage notes', 'Setup and operating notes', 'System documentation and handover', 'System documentation and handover'],
+  ['Post-launch support', 'One minor revision', '14 days of in-scope fixes', 'Optional support by agreement', 'Agreed support scope'],
 ];
 
 function packageCards(compact) {
-  return `<div class="cards package-grid">${creativePackages.map((offer, index) => `<article class="service-card package-card${index === 1 ? ' package-recommended' : ''}">
-    <p class="eyebrow"><i></i>${esc(offer.label)}</p>
+  return `<div class="cards package-grid">${creativePackages.map((offer) => `<article class="service-card package-card${offer.recommended ? ' package-recommended' : ''}">
+    <p class="eyebrow"><i></i>${esc(offer.label)}${offer.recommended ? ' · Recommended' : ''}</p>
     <h3>${esc(offer.name)}</h3>
     <p>${esc(offer.description)}</p>
-    ${compact ? `<p class="package-start mono">From ${esc(offer.prices[0].split('–')[0])}</p>` : `
+    <p class="package-start mono">${esc(compact && offer.indicative ? "From " + offer.price.split("–")[0] : offer.price)}</p>
+    ${compact ? "" : `
       <p><strong>Ideal for</strong><br>${esc(offer.audience)}</p>
-      <dl class="package-prices">${markets.map((market, position) => `<div><dt>${esc(market.label ?? market.name)}</dt><dd class="mono">${esc(offer.prices[position])}</dd></div>`).join('')}</dl>
-      <details class="package-details"><summary>${index === 2 ? 'Potential inclusions' : 'What’s included'}</summary>
+      <details class="package-details"><summary>${offer.id === 'creative-engine' ? 'Potential inclusions' : 'What’s included'}</summary>
         ${formatList(offer.includes)}<p>${esc(offer.examples)}</p>
       </details>`}
-    ${link(enquiry(offer.id), offer.cta, index === 1 ? 'button primary' : 'button outline')}
+    ${link(enquiry(offer.id), offer.cta, offer.recommended ? 'button primary' : 'button outline')}
   </article>`).join('')}</div>`;
 }
 
 export function packagesSection() {
   return `<section class="section package-section" id="pricing" aria-labelledby="pricing-title"><div class="container">
-    <div class="section-head"><h2 id="pricing-title">Creative automation packages.</h2>
+    <div class="section-head"><h2 id="pricing-title">The right AI system for your business.</h2>
       </div>
     ${packageCards(true)}
-    <div class="package-actions">${link('/pricing/', 'View All Packages & Pricing', 'button primary')}</div>
+    <div class="package-actions">${link('/pricing/', 'Explore Packages & Pricing', 'button primary')}</div>
   </div></section>`;
 }
 
 export const pricingPage = {
   path: '/pricing/',
-  title: 'AI Automation Pricing for Marketing Agencies',
-  heading: 'Choose your creative automation package.',
-  description: 'Explore Timra’s AI automation packages for marketing agencies, from individual creative workflows to complete AI-powered content production systems.',
+  title: 'AI Assistant & Creative Automation Pricing',
+  heading: 'Start with one assistant. Scale to a complete AI system.',
+  description: 'Compare Timra’s custom AI assistants, workflow sprints and creative production systems for marketing agencies.',
   intro: 'Start with one task or get a complete system for your agency.',
   crumbs: [], crumbLabel: 'Pricing', motionStyles: true,
   heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${link('/contact/#enquiry', 'Discuss Your Project', 'text-link')}</div>`,
   render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
-      <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>Prices vary by market and scope. Software and running costs are separate.</p></div>
+      <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>All prices are in US dollars. Ranges are estimates. We confirm your scope and quote before work starts. Software and running costs are separate.</p></div>
       ${packageCards(false)}
     </div></section>
     <section class="section package-comparison" aria-labelledby="comparison-title"><div class="container">
@@ -91,8 +107,8 @@ export const pricingPage = {
       </div>
     </div></section>
     <section class="section" aria-labelledby="support-title"><div class="container split-section">
-      <div><h2 id="support-title">Keep your system running.</h2>
-      <p class="lede">Optional support is quoted separately after the build.</p>
+      <div><h2 id="support-title">Keep your system working as you grow.</h2>
+      <p class="lede">Get help with fixes and updates after handover. We quote new integrations and major features separately.</p>
       ${link(enquiry('ongoing-support'), 'Discuss Ongoing Support', 'button outline')}</div>
       <div class="side-panel">${formatList(['Troubleshooting and technical assistance', 'Integration maintenance', 'Minor workflow improvements and AI instruction updates', 'Additional development by agreement'])}</div>
     </div></section>

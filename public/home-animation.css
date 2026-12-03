@@ -446,7 +446,13 @@
 /* Creative implementation packages */
 .package-section { background:#fff; color:var(--canvas); color-scheme:light; }
 .package-section .section-head>p,.package-section .service-card>p { color:#45524b; }
-.package-grid { align-items:stretch; }
+.package-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+@media (min-width:1200px) {
+  #pricing .package-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .package-grid { grid-template-columns:minmax(0,1fr); }
+}
 .package-grid .package-card { min-width:0; background:#f7f8f6; border-color:#d4dbd3; }
 .package-grid .package-recommended { background:#f1f7e7; border-color:#72884c; }
 .package-card .eyebrow { color:#3b5322; margin:0 0 14px; }
@@ -462,6 +468,12 @@
 .package-card .button { margin-top:auto; text-align:center; }
 .package-card .button.outline { color:#213021; border-color:#657c4b; }
 .package-card .button.outline:hover { background:#e6eedb; }
+.brief fieldset { min-width:0; margin:0; padding:0; border:0; }
+.brief fieldset[hidden] { display:none; }
+.brief legend { padding:0 0 .75rem; font-weight:700; }
+@media (max-width:520px) {
+  .brief .form-row { grid-template-columns:minmax(0,1fr); }
+}
 .package-actions { margin-top:24px; }
 .package-comparison { background:var(--panel); }
 .package-scroll { overflow-x:auto; padding:3px; }

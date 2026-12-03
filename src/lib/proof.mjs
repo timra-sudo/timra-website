@@ -24,11 +24,10 @@ export function contentSystemProof() {
           ${workflowStill('timra-first-cut-review', 'Presenter preview above a three-clip timeline marked ready for review')}
         </div>
         <div class="proof-summary">
-          <div class="proof-timing" data-creative-benchmark>
-            <p class="proof-label mono">Timra in-house test</p>
-            <p class="proof-benchmark" aria-hidden="true"><strong data-creative-count>30</strong> creatives in 8 hours</p>
-            <p class="sr-only">30 creatives in 8 hours.</p>
-            <p>One editor, one AI workflow.</p>
+          <div class="proof-timing">
+            <p class="proof-label mono">How we measure the work</p>
+            <h3>We test it before handover.</h3>
+            <p>Compare hands-on time, total time, cost per approved creative, revisions and reliability on the agreed tasks.</p>
           </div>
           <p class="eyebrow"><i></i>What your team gets</p>
           <ul class="proof-benefits">

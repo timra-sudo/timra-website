@@ -1,6 +1,12 @@
+import { enquiryOptions } from '../../src/lib/enquiry-options.mjs';
+
 const fieldLimits = {
   projectType: 20,
   software: 160,
+  platform: 100,
+  assistantType: 100,
+  editors: 10,
+  brands: 10,
   name: 100,
   email: 254,
   business: 150,
@@ -53,8 +59,8 @@ export async function onRequest({ request, env }) {
     if (typeof value !== 'string' || value.length > max) return reply(422);
     brief[key] = value.trim();
   }
-  const projectTypes = ['creative', 'agency', 'other', 'workflow-sprint', 'production-system', 'creative-engine', 'ongoing-support'];
-  if (brief.projectType && !projectTypes.includes(brief.projectType)) return reply(422);
+  if (brief.projectType && brief.projectType !== 'agency' && !Object.hasOwn(enquiryOptions, brief.projectType)) return reply(422);
+  if (brief.projectType === 'assistant-starter' && (!brief.platform || !brief.assistantType)) return reply(422);
   if (required.some((key) => !brief[key]) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(brief.email)) return reply(422);
 
   let destination;
