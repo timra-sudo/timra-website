@@ -204,11 +204,16 @@ const creativeTools = [
   ['Adobe Photoshop', 'Image editing', 'photoshop'],
   ['Adobe Premiere Pro', 'Video editing', 'premiere'],
   ['ElevenLabs', 'Voice-overs and sound effects', 'elevenlabs'],
+  ['Meta Ads Manager', 'Prepare ad variants for campaign setup and review.', 'meta'],
+  ['Social scheduling', 'Schedule approved posts on connected Instagram, Facebook, X and LinkedIn accounts.', ['instagram', 'facebook', 'x', 'linkedin']],
+  ['And many more', 'We check which of your other tools can connect to your workflow.', 'more'],
 ];
 
 function toolGrid(tools, className = '') {
-  return `<ul class="tool-grid ${className}">${tools.map(([name, detail, mark]) => `
-    <li><strong class="tool-name"><span class="tool-mark" data-tool="${mark}" aria-hidden="true"></span>${name}</strong>${detail ? `<small>${detail}</small>` : ''}</li>`).join('')}</ul>`;
+  return `<ul class="tool-grid ${className}">${tools.map(([name, detail, marks]) => {
+    const badges = [].concat(marks).map(mark => `<span class="tool-mark" data-tool="${mark}"></span>`).join('');
+    return `<li><strong class="tool-name"><span class="tool-marks" aria-hidden="true">${badges}</span>${name}</strong>${detail ? `<small>${detail}</small>` : ''}</li>`;
+  }).join('')}</ul>`;
 }
 
 function clientWorkspace() {
