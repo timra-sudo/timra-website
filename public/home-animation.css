@@ -471,6 +471,9 @@
 .brief fieldset { min-width:0; margin:0; padding:0; border:0; }
 .brief fieldset[hidden] { display:none; }
 .brief legend { padding:0 0 .75rem; font-weight:700; }
+@media (max-width:520px) {
+  .brief .form-row { grid-template-columns:minmax(0,1fr); }
+}
 .package-actions { margin-top:24px; }
 .package-comparison { background:var(--panel); }
 .package-scroll { overflow-x:auto; padding:3px; }
