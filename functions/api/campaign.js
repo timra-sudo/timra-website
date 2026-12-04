@@ -15,6 +15,16 @@ function valid(value,schema){
   if(schema.type==='array') return Array.isArray(value)&&value.length===schema.minItems&&value.every(x=>valid(x,schema.items));
   return value&&typeof value==='object'&&Object.keys(value).length===schema.required.length&&schema.required.every(k=>valid(value[k],schema.properties[k]));
 }
+function readOutput(result,schema){
+  const raw=result?.response ?? result?.result?.response ?? result?.choices?.[0]?.message?.content ?? result;
+  const data=typeof raw==='string'?JSON.parse(raw):raw;
+  for(const candidate of [data,data?.response,data?.result,data?.campaign]){
+    if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))continue;
+    const fields=Object.fromEntries(schema.required.map(key=>[key,candidate[key]]));
+    if(valid(fields,schema))return fields;
+  }
+  return null;
+}
 export async function onRequest({request,env}){
   if(request.method!=='POST') return fail(405,'Use the campaign form.');
   if(request.headers.get('Origin')!==new URL(request.url).origin) return fail(403,'Open the Playground to run a campaign.');
@@ -66,11 +76,11 @@ export async function onRequest({request,env}){
         });
         let data;
         try {
-          data=typeof result?.response==='string'?JSON.parse(result.response):result?.response;
+          data=readOutput(result,schema);
         } catch {
           throw new Error('invalid_json');
         }
-        if(!valid(data,schema))throw new Error('invalid_schema');
+        if(!data)throw new Error('invalid_schema');
         if(agent==='Orbit'&&data.calendar.map(x=>x.asset).sort().join()!=='A1,A2,C1,C2,R1,R2,R3')throw new Error('invalid_calendar');
         Object.assign(campaign,data);emit({agent,status:'complete'});
       }
