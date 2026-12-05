@@ -17,8 +17,9 @@ npm run dev
 ## Content and enquiries
 
 - Service, sprint, market and static copy live in `src/lib/catalog.mjs` and `src/lib/pages.mjs`. Publish a clustered guide by adding a JSON entry in `src/content/insights/`; use an existing article as the template. The article index, routes and sitemap update at build time.
-- Set `PUBLIC_CONTACT_EMAIL` and/or `PUBLIC_BOOKING_URL` once verified. These settings are public. The default form can download a local brief or open an email draft for the visitor to send.
-- To enable direct delivery, first configure a private HTTPS transport that accepts the enquiry JSON and returns a successful status with `{"accepted":true}` only after taking responsibility for delivery. Set `ENQUIRY_WEBHOOK_URL` and `ENQUIRY_WEBHOOK_TOKEN` as encrypted Pages Functions settings. Confirm delivery with a controlled preview enquiry before building with `PUBLIC_ENQUIRY_FORM=true`. Add a rate limit for `POST /api/enquiry` before enabling the direct form for public traffic.
+- Set `PUBLIC_CONTACT_EMAIL` to the public inbox. Without direct delivery, the contact page shows an email link. An optional `PUBLIC_BOOKING_URL` links to a 20-minute booking page. When no calendar link is set, the direct form offers a call request.
+- For direct delivery with Cloudflare Email Sending, verify the destination address and set up a sending domain. Set `CF_EMAIL_ACCOUNT_ID`, `ENQUIRY_EMAIL_FROM` (an address on that domain), and `ENQUIRY_EMAIL_TO` (the verified inbox) in production. Store the scoped Email Sending Write token as the encrypted `CF_EMAIL_SEND_TOKEN` secret. Alternatively, set the existing HTTPS `ENQUIRY_WEBHOOK_URL` and encrypted `ENQUIRY_WEBHOOK_TOKEN`. The relay must return `{"accepted":true}` only after taking responsibility for delivery.
+- Set `PUBLIC_ENQUIRY_FORM=true` and redeploy when delivery is configured. Confirm receipt in the inbox using a controlled enquiry. Rate-limit `POST /api/enquiry` at the edge for the public form.
 - Approved custom package prices belong in `src/lib/conversion.mjs`. Entries without an approved starting price show scope and an enquiry link.
 - Publish measured proof only after the evidence and release review. Remove the Scoreboard’s `noindex` and build again once there are approved public receipts.
 

@@ -167,7 +167,7 @@ const fixed = [
     path: '/privacy/', title: 'Website Privacy', heading: 'Website privacy',
     description: 'See how Timra handles data on this website and what to include in a first project enquiry.',
     render: (p, settings) => `${intro(p)}${prose(`<h2>Using the site</h2><p>Timra uses Cloudflare Web Analytics to count page visits and measure website performance. This site uses no advertising trackers. The hosting provider may process request information such as an IP address and browser details to deliver and protect the site.</p>
-      <h2>Project briefs</h2><p>${settings.directEnquiry ? 'When you submit a brief, Timra uses the details to review and respond to your enquiry. You can also download a local copy.' : 'The brief builder runs in your browser. You can download a local copy or open the brief in your own email app.'} A booking link, when available, opens the provider’s site.</p>
+      <h2>Project enquiries</h2><p>Timra uses the details you send to reply to your enquiry and arrange a call if requested. When you submit the form, the details go through Timra’s email delivery service. A booking link, when available, opens the provider’s site.</p>
       <p>Use a short summary and the names of the tools involved. Keep customer details, credentials, invoices and other private records out of a first enquiry.</p>${link('/contact/', 'Project contact')}`)}`,
   },
   {
@@ -178,46 +178,40 @@ const fixed = [
 ];
 
 function contact(page, settings) {
-  const emailLink = settings.email ? link('mailto:' + settings.email, 'Email Timra') : '';
-  const bookingLink = settings.booking ? link(settings.booking, 'Book a free 20-minute audit', 'button primary') : '';
+  const emailHref = settings.email ? 'mailto:' + settings.email : '';
+  const bookingHref = settings.booking || (!settings.directEnquiry && emailHref
+    ? emailHref + '?subject=' + encodeURIComponent('20-minute Timra discovery call') : '');
+  const bookingLabel = settings.booking ? 'Book a 20-minute call' : 'Request a 20-minute call';
   return `${intro(page, 'Project enquiry')}
     <section class="section" id="enquiry"><div class="container detail-grid">
-      <div class="prose"><h2>Tell us about the work</h2>
-        <p>Leave out customer records, passwords and private documents. ${link('/privacy/', 'How we handle your details')}</p>
-        <form class="brief" id="brief-form" method="post" action="/api/enquiry" data-email="${esc(settings.email)}">
-          <div id="custom-enquiry"><label for="project-type">Package or project type</label>
-          <select id="project-type" name="projectType" required>
-            ${Object.entries(enquiryOptions).map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}
-          </select></div>
+      <div class="prose" id="custom-enquiry"><h2>Tell us what you want to automate</h2>
+        ${settings.directEnquiry ? `
+        <form class="brief" id="brief-form" method="post" action="/api/enquiry">
+          <input type="hidden" name="projectType">
+          <p id="enquiry-package" hidden></p>
           <div class="form-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
-          <div><label for="email">Work email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
-          <label for="business">Agency or business name</label><input id="business" name="business" autocomplete="organization" maxlength="150" required>
-          <fieldset class="form-row" data-brief-assistant hidden disabled>
-            <div><label for="platform">Preferred AI platform</label><input id="platform" name="platform" maxlength="100" placeholder="e.g. ChatGPT, Claude or unsure" required></div>
-            <div><label for="assistant-type">Type of assistant</label><input id="assistant-type" name="assistantType" maxlength="100" placeholder="e.g. Briefs or client emails" required></div>
-          </fieldset>
-          <label for="task">Main automation challenge</label>
-          <textarea id="task" name="task" rows="4" maxlength="1200" placeholder="Example: Turn client briefs and raw footage into approved, published campaigns." required></textarea>
-          <fieldset data-brief-production><legend>Production details (optional)</legend><div class="form-row"><div><label for="software">Current tools or editing software (optional)</label><input id="software" name="software" maxlength="160"></div>
-          <div><label for="budget">Budget and currency (optional)</label><input id="budget" name="budget" maxlength="80"></div></div>
-          <label for="monthly-output">Approximate monthly creative output (optional)</label><input id="monthly-output" name="monthlyOutput" maxlength="100" placeholder="e.g. 40 videos and 12 carousels per month">
-          <div class="form-row"><div><label for="editors">Number of editors</label><input id="editors" name="editors" inputmode="numeric" maxlength="10"></div>
-          <div><label for="brands">Number of client brands</label><input id="brands" name="brands" inputmode="numeric" maxlength="10"></div></div>
-          <label for="context">Desired outcome</label><textarea id="context" name="context" rows="2" maxlength="800"></textarea></fieldset>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
+          <label for="business">Agency or business name (optional)</label><input id="business" name="business" autocomplete="organization" maxlength="150">
+          <label for="task">What would you like help with?</label>
+          <textarea id="task" name="task" rows="3" maxlength="1200" placeholder="A sentence or two is enough." required></textarea>
+          ${settings.booking ? '' : `<div class="enquiry-call-choice">
+            <input id="enquiry-call" type="checkbox" name="discoveryCall" value="yes">
+            <label for="enquiry-call">I’d like a 20-minute discovery call (optional)</label>
+          </div>`}
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
-          <div class="actions">${settings.directEnquiry ? '<button type="submit" class="button primary" id="send-brief" disabled>Send enquiry</button>' : ''}
-          ${settings.email ? '<button type="button" class="button ' + (settings.directEnquiry ? 'outline' : 'primary') + '" id="email-brief" disabled>Open email draft</button>' : ''}
-          <button type="button" class="button ${settings.email || settings.directEnquiry ? 'outline' : 'primary'}" id="download-brief" disabled>Download your brief</button></div>
+          <div class="actions"><button type="submit" class="button primary" id="send-brief">Send enquiry</button></div>
           <p class="small" id="brief-feedback" role="status"></p>
-          <noscript><p>${settings.email ? 'You can send your project details using the email link alongside this form.' : 'Enable JavaScript to use this form.'}</p></noscript>
-        </form>
+          <p class="small">${link('/privacy/', 'How we handle your details')}</p>
+        </form>` : `
+        <p>Email us a sentence or two about your project.</p>
+        ${emailHref ? link(emailHref, 'Email Timra', 'button primary') : ''}`}
       </div>
-      <aside class="side-panel"><h2>What happens next?</h2>
-      <p>We review the brief and discuss scope, approvals and pricing.</p>
-      ${bookingLink}${emailLink}
-      ${link('/pricing/', 'Compare packages and pricing')}</aside>
+      <aside class="side-panel"><h2>Prefer to talk?</h2>
+      <p>In 20 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
+      ${bookingHref ? link(bookingHref, bookingLabel, 'button outline') : '<p>Ask for a discovery call in your enquiry.</p>'}
+      </aside>
     </div></section>
-    <script src="/assets/creative-enquiry.js?v=implementation" defer></script>`;
+    ${settings.directEnquiry ? `<script src="/assets/creative-enquiry.js?v=short-form" data-enquiry-options="${esc(JSON.stringify(enquiryOptions))}" defer></script>` : ''}`;
 }
 
 const servicePages = services.map((service) => ({

@@ -566,3 +566,19 @@
 @media (min-width: 2200px) {
   .benefit-marquee-track { animation-duration: 55s; }
 }
+
+.brief .enquiry-call-choice {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+
+.brief .enquiry-call-choice input {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  accent-color: var(--lime);
+}
+
+.brief .enquiry-call-choice label { margin: 0; }

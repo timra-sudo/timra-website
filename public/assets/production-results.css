@@ -11,7 +11,9 @@
 
 .production-benchmark-light .eyebrow { color: #424849; }
 .production-benchmark-light .eyebrow i { background: #486417; }
+.production-benchmark-light .text-link { color: var(--canvas); }
 .production-benchmark-light .production-result-title em,
+.production-benchmark-light .text-link:hover,
 .production-benchmark-light .text-link .icon { color: #3f5a16; }
 .production-benchmark-light :focus-visible { outline-color: #3f5a16; }
 
