@@ -128,3 +128,73 @@
 @media (prefers-reduced-motion:reduce) {
   #campaign-agents [data-state=running] {animation:none}
 }
+
+
+/* Worked example */
+.pg-example {
+  color:#f2f2f0;background:#141719;border-top:1px solid #343b3e;
+  padding-block:clamp(2.5rem,6vw,5.5rem);
+}
+.pg-example-heading {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;align-items:end;margin-bottom:1.6rem}
+.pg-example-heading h2 {font-size:clamp(2rem,4.5vw,4.2rem)}
+.pg-example-heading p:not(.eyebrow) {color:#bcc5c8;margin:.6rem 0 0}
+.pg-example-heading blockquote {
+  margin:0;padding:.85rem 1rem;border-left:2px solid #c6f432;background:#1e2323;color:#d0d8d7;font-size:.93rem;
+}
+.pg-example-heading blockquote strong {display:block;color:#c6f432;margin-bottom:.2rem}
+.pg-example-creatives {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pg-example-card {min-width:0;border:1px solid #3c4545;border-radius:12px;overflow:hidden;background:#1c2123}
+.pg-art {
+  min-height:12rem;aspect-ratio:1.65;position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(.85rem,2.3vw,1.5rem);display:flex;flex-direction:column;justify-content:center;
+  container-type:inline-size;
+}
+.pg-art small {display:block;font-size:clamp(.51rem,3.1cqw,.73rem);letter-spacing:.12em;font-weight:750}
+.pg-art b {display:block;font-family:var(--display,inherit);font-size:clamp(1.38rem,11.5cqw,3rem);letter-spacing:-.06em;line-height:.95}
+.pg-art--reel {
+  background:radial-gradient(circle at 79% 48%,#b78049 0%,#69432c 28%,#2e211b 70%);
+  color:#fff2df;
+}
+.pg-art-copy {position:relative;z-index:2}
+.pg-art-copy small,.pg-art--ad>small {margin-bottom:.5rem}
+.pg-can {
+  position:absolute;right:11%;bottom:10%;width:25%;height:73%;z-index:1;transform:rotate(13deg);
+  border-radius:19% 19% 15% 15% / 10% 10% 9% 9%;
+  background:linear-gradient(90deg,#684018,#b47847 12%,#e7bb88 37%,#b67a4d 65%,#754522);
+  border-bottom:3px solid #e2bda0;box-shadow:8px 15px 20px #24140b91;
+  color:#211610;display:grid;align-content:center;justify-items:center;text-align:center;
+}
+.pg-can i {position:absolute;top:0;width:100%;height:9%;border-radius:50%;background:linear-gradient(#d5c2aa,#755f52);border:1px solid #f3dcc1}
+.pg-can b {font-size:clamp(1.5rem,12cqw,3rem)}
+.pg-can small {letter-spacing:.08em;line-height:1}
+.pg-art-play {position:absolute;bottom:.62rem;left:.85rem;font-size:1.25rem}
+.pg-art--carousel {background:#aa9b84}
+.pg-slide {
+  width:56%;height:77%;position:absolute;top:11%;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(.55rem,4cqw,1rem);border-radius:5px;box-shadow:0 8px 20px #2a221a4d;
+}
+.pg-slide b {font-size:clamp(1rem,8cqw,2rem)}
+.pg-slide--back {right:12%;transform:rotate(10deg);background:#324139;color:#fff2dd}
+.pg-slide--front {left:13%;transform:rotate(-6deg);background:#fff1dc;color:#302117}
+.pg-slide--front span,.pg-art--ad>span {font-size:.64rem;letter-spacing:.08em;font-weight:750}
+.pg-art--ad {background:repeating-radial-gradient(circle at 100% 100%,#d2ab45 0 1px,transparent 2px 19px),#f4cf69;color:#2d2411}
+.pg-art--ad>span {align-self:flex-start;margin-top:.8rem;padding:.27rem .48rem;color:#fff4dc;background:#302610;border-radius:3px}
+.pg-example-card-body {padding:1rem}
+.pg-example-card-body p {margin:.55rem 0 0;color:#c5cdce;font-size:.9rem;line-height:1.5}
+.pg-example-card-body .pg-format {margin:0 0 .4rem;color:#c6f432;font-size:.75rem}
+.pg-example-card-body h3 {font-size:1.18rem;letter-spacing:-.025em}
+.pg-example-schedule {margin-top:1rem;border:1px solid #3c4545;border-radius:12px;padding:1rem;background:#1c2123}
+.pg-example-schedule h3 {font-size:1.25rem}
+.pg-example-schedule ol {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.46rem;list-style:none;margin:.85rem 0 0;padding:0}
+.pg-example-schedule li {background:#15191a;border:1px solid #39413c;border-radius:6px;padding:.55rem;overflow-wrap:anywhere}
+.pg-example-schedule small,.pg-example-schedule b {display:block}
+.pg-example-schedule small {font-size:.68rem;color:#c6f432}
+.pg-example-schedule b {font-size:.83rem;line-height:1.25;margin-top:.22rem}
+@media(max-width:850px) {
+  .pg-example-schedule ol {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:720px) {
+  .pg-example-heading,.pg-example-creatives {grid-template-columns:minmax(0,1fr)}
+  .pg-art {max-height:15rem}
+  .pg-example-schedule ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

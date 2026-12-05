@@ -83,5 +83,70 @@ export const playgroundPage = {
         </section>
       </div>
     </section>
+
+    <section class="pg-example" aria-labelledby="pg-example-title">
+      <div class="container">
+        <div class="pg-example-heading">
+          <div>
+            <p class="eyebrow">Worked example · Fictional brand</p>
+            <h2 id="pg-example-title">Harbourline Coffee</h2>
+            <p>A Cape Town coffee shop launches a canned cold brew for morning commuters.</p>
+          </div>
+          <blockquote>
+            <strong>The brief</strong>
+            Build a seven-day Instagram launch. Reach morning commuters and invite them into the shop for a sample.
+          </blockquote>
+        </div>
+        <div class="pg-example-creatives">
+          <article class="pg-example-card">
+            <div class="pg-art pg-art--reel" aria-hidden="true">
+              <div class="pg-art-copy"><small>HARBOURLINE COFFEE</small><b>Beat the<br>morning rush.</b></div>
+              <span class="pg-can"><i></i><b>H</b><small>COLD<br>BREW</small></span>
+              <span class="pg-art-play">▷</span>
+            </div>
+            <div class="pg-example-card-body">
+              <p class="pg-format">Reel · 15 seconds</p>
+              <h3>Beat the morning rush</h3>
+              <p>Open on a watch reading 07:42. Cut to a can cracking over ice, then show the café door. End on “Try a sample at Harbourline.”</p>
+            </div>
+          </article>
+          <article class="pg-example-card">
+            <div class="pg-art pg-art--carousel" aria-hidden="true">
+              <div class="pg-slide pg-slide--back"><small>HARBOURLINE</small><b>READY<br>TO GO.</b></div>
+              <div class="pg-slide pg-slide--front"><small>THE COMMUTER EDIT</small><b>Your morning,<br>on ice.</b><span>SWIPE →</span></div>
+            </div>
+            <div class="pg-example-card-body">
+              <p class="pg-format">Carousel · 4 slides</p>
+              <h3>Your morning, on ice</h3>
+              <p>Lead with the cover above. Follow with the can reveal, a grab-and-go commute shot, and a final card inviting people to sample it in-store.</p>
+            </div>
+          </article>
+          <article class="pg-example-card">
+            <div class="pg-art pg-art--ad" aria-hidden="true">
+              <small>HARBOURLINE COFFEE</small>
+              <b>First stop.<br>Cold brew.</b>
+              <span>TRY A SAMPLE ↗</span>
+            </div>
+            <div class="pg-example-card-body">
+              <p class="pg-format">Paid ad · Store visits</p>
+              <h3>First stop. Cold brew.</h3>
+              <p>“On your way to work? Stop by Harbourline and try our new canned cold brew.” Pair with the visual above and a Get Directions button.</p>
+            </div>
+          </article>
+        </div>
+        <div class="pg-example-schedule">
+          <h3>Seven-day launch plan</h3>
+          <ol>
+            <li><small>Day 1 · Reel</small><b>Tease the can</b></li>
+            <li><small>Day 2 · Carousel</small><b>Introduce the brew</b></li>
+            <li><small>Day 3 · Reel</small><b>Show the morning rush</b></li>
+            <li><small>Day 4 · Paid ad</small><b>Invite commuters in</b></li>
+            <li><small>Day 5 · Carousel</small><b>Show where to find it</b></li>
+            <li><small>Day 6 · Reel</small><b>Pour it over ice</b></li>
+            <li><small>Day 7 · Paid ad</small><b>Remind locals to sample</b></li>
+          </ol>
+        </div>
+      </div>
+    </section>
     <script src="/assets/campaign.js" defer></script>`,
 };
