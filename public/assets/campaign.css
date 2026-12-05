@@ -1,0 +1,9 @@
+#campaign-form{max-width:50rem;padding:clamp(1rem,3vw,2rem);background:#1e2226;border:1px solid #454c50;border-radius:1rem}
+#campaign-form textarea{width:100%;box-sizing:border-box}
+#campaign-agents{list-style:none;padding:0;max-width:50rem;position:relative;background:linear-gradient(#c6f432,#c6f432) center/90% 2px no-repeat}
+#campaign-agents li{padding:1.2rem;background:#1e2226}
+#campaign-agents small{display:block}
+#campaign-agents [data-state=running]{border-color:#c6f432;animation:campaign-pulse 1.4s ease-in-out infinite alternate}
+@keyframes campaign-pulse{to{box-shadow:inset 0 0 0 2px #789d23}}
+@media(prefers-reduced-motion:reduce){#campaign-agents [data-state=running]{animation:none}}
+#campaign-results{max-width:50rem}#campaign-results details{padding:1rem;border-bottom:1px solid #46504c}#campaign-results summary{cursor:pointer;font-weight:700}#campaign-results details p{white-space:pre-line;overflow-wrap:anywhere}#campaign-results button{margin-block:.75rem}

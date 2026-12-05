@@ -19,6 +19,7 @@ const socialCards = {
 };
 
 const navItems = [
+  ['/playground/', 'Playground'],
   ['/#how-it-works', 'Creative Automation'], ['/#content-system', 'Our Work'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'],
 ];
 

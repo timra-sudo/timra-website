@@ -1,0 +1,8 @@
+export const playgroundPage={
+ path:'/playground/',title:'Timra Playground | AI Content Campaign Builder',heading:'One prompt. An entire campaign.',
+ description:'Turn a marketing brief into Reel scripts, carousel outlines, paid ads and a seven-day content calendar with the Timra AI content campaign builder.',
+ render:()=>`<link rel="stylesheet" href="/assets/campaign.css"><section class="section"><div class="container"><p class="eyebrow">Timra Playground</p><h1>One prompt. An entire campaign.</h1><p class="lede">Build a seven-day content plan from your client brief.</p>
+ <form class="brief" id="campaign-form"><label for="campaign-brief">Your brief</label><textarea id="campaign-brief" required minlength="20" maxlength="1500" rows="4" placeholder="Create a seven-day Instagram campaign for a premium coffee brand launching a cold brew."></textarea><small>Use a public brief. Cloudflare Workers AI processes the text.</small><button class="button primary">Run workflow</button></form>
+ <p>One AI model works through three stages.</p><ol id="campaign-agents" class="cards"><li class="service-card"><strong>Atlas · Strategy</strong><small>Waiting</small></li><li class="service-card"><strong>Nova · Creative</strong><small>Waiting</small></li><li class="service-card"><strong>Orbit · Planning</strong><small>Waiting</small></li></ol>
+ <p id="campaign-status" role="status"></p><section id="campaign-results" hidden><h2>Your campaign</h2><div id="campaign-assets"></div><button id="campaign-download" class="button outline">Download campaign CSV</button><h2>Imagine this built around your entire agency.</h2><a class="button primary" href="/contact/#enquiry">Get your own AI system</a></section></div></section><script src="/assets/campaign.js" defer></script>`
+};
