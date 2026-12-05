@@ -157,3 +157,9 @@
 @media (max-width: 590px) {
   .editable-campaign-tools { grid-template-columns: minmax(0, 1fr); }
 }
+
+.editable-campaign-visual { margin: 0 0 1rem; }
+.editable-campaign-visual > a { display: block; border: 1px solid #dfe4dd; border-radius: 10px; overflow: hidden; }
+.editable-campaign-visual img { display: block; width: 100%; height: auto; }
+.editable-campaign-visual figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; color: #424849; font-size: .85rem; }
+.editable-campaign-visual figcaption .text-link { color: #263a16; }
