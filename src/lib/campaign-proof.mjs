@@ -35,7 +35,7 @@ export function campaignSystemProof() {
         <div class="campaign-system-copy">
           <p class="eyebrow"><i></i>AI campaign systems</p>
           <h2 id="campaign-system-title">Give it the brand. <em>Get the campaign.</em></h2>
-          <p class="campaign-system-lede">Generic AI can turn out off-brand slop. Timra builds AI agents, skills and workflows around your brand, your offer and what you want customers to do.</p>
+          <p class="campaign-system-lede">Generic AI can make you sound like everyone else. We set up your AI team to follow your brand style, explain what you sell, and give customers a clear next step.</p>
           <ul class="campaign-system-agents" aria-label="Example agent handoff">
             ${agents.map(([mark, name, role, action]) => `<li>
               <span class="campaign-system-icon" aria-hidden="true">${mark}</span>
