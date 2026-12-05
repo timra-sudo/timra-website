@@ -10,7 +10,7 @@ export function productionBenchmark(compact = false) {
         <p class="eyebrow"><i></i>Founder-tested production</p>
         <${heading} id="production-benchmark-title" class="production-result-title" data-creative-benchmark>
           <span class="sr-only">${productionHeadline}</span>
-          <span aria-hidden="true"><em><span data-creative-count>50</span>+ creatives.</em> 8 hours.<br>One AI-powered workflow.</span>
+          <span aria-hidden="true"><em><span data-creative-count>50</span>+ creatives.</em> <span class="production-result-time">8 hours.</span> One AI-powered workflow.</span>
         </${heading}>
       </div>
       <div class="production-result-copy">

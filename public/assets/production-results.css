@@ -3,11 +3,15 @@
   border-block: 1px solid var(--line);
 }
 
-.production-result-title {
-  max-width: 19ch;
-  font-size: clamp(2.2rem, 4.6vw, 4.6rem);
+.production-benchmark .production-result-title {
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem);
+  text-wrap: balance;
   line-height: 1.05;
   letter-spacing: -.055em;
+}
+
+.production-result-time {
+  white-space: nowrap;
 }
 
 .production-result-title em {
@@ -22,6 +26,10 @@
 .production-result-note {
   color: #bdc4c6;
   font-size: .94rem;
+}
+
+.production-benchmark + .section:has(.production-sample) {
+  padding-top: clamp(3rem, 6vw, 5rem);
 }
 
 .production-sample {
