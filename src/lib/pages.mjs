@@ -122,12 +122,20 @@ const fixed = [
   },
   {
     path: '/about/', title: 'About Timra', heading: 'AI systems built for real work.',
-    description: 'Timra builds AI agents and content automation for marketing agencies, plus custom workflows for other teams in South Africa, the UK and the US.',
+    description: 'Meet Henk Oelofse, a paid social video editor and the founder of Timra, which builds AI agents and creative production workflows for marketing agencies.',
     intro: 'We build and test AI systems that give agencies more time for creative work.',
     render: (p) => `${intro(p, 'About Timra')}<section class="section"><div class="container detail-grid">
-      <div class="prose"><h2>Why Timra exists</h2><p>We help agencies take a brief through creative production with fewer manual handoffs. We also build custom systems for recurring work in other businesses.</p>
+      <div class="prose">
+      <h2>Meet Henk Oelofse</h2>
+      <p><strong>Timra founder and paid social video editor</strong></p>
+      <p>Henk works inside a marketing agency and knows the pressure of turning raw footage into high-quality ads at scale. He built Timra to solve the production problems he faces in his own work, from getting to a first cut faster to preparing creative variations for review.</p>
+      ${link('https://www.linkedin.com/in/henk-oelofse-734858163/', 'Connect with Henk on LinkedIn')}
+      <h2>Why Timra exists</h2><p>We help agencies take a brief through creative production with fewer manual handoffs. We also build custom systems for recurring work in other businesses.</p>
       <h2>How we work</h2><p>We measure the job, test real examples and agree who reviews the work. Your team gets clear handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}</div>
-      <figure class="about-visual"><picture><source srcset="/assets/owner-desk-480.webp 480w, /assets/owner-desk-920.webp 920w" sizes="(max-width: 780px) 90vw, 410px" type="image/webp"><img src="/assets/owner-desk-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="A small-business operator taking notes at a workbench"></picture></figure>
+      <figure class="about-visual"><img src="/assets/henk-oelofse-480.webp"
+        srcset="/assets/henk-oelofse-480.webp 480w, /assets/henk-oelofse-880.webp 880w"
+        sizes="(max-width: 780px) calc(100vw - 44px), (max-width: 1040px) calc((100vw - 100px) * .378), (max-width: 1336px) calc((100vw - 161px) * .378), 444px"
+        width="480" height="480" decoding="async" alt="Henk Oelofse, founder of Timra"></figure>
     </div></section>${endCta()}`,
   },
   {
