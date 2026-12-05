@@ -305,8 +305,8 @@ export function home() {
       ${campaignPreview()}
     </div>
   </section>
-  ${contentSystemProof()}
   ${campaignSystemProof()}
+  ${contentSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
   ${packagesSection()}
