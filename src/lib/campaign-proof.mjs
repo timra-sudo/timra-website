@@ -4,7 +4,6 @@ const steps = [
   {
     id: 'brief', label: 'Brief & build', image: 'forma-ai-campaign-brief', height: 576,
     alt: 'Illustrative ChatGPT workflow with the FORMA brand kit, an asset link, and a ten-piece Meta campaign brief',
-    caption: 'A short instruction starts the workflow. The system checks the brand kit, assets and ad angles.',
   },
   {
     id: 'creative', label: 'Creative review', image: 'forma-ai-campaign-creative-review', height: 1056,
@@ -37,7 +36,6 @@ export function campaignSystemProof() {
           <p class="eyebrow"><i></i>AI campaign systems</p>
           <h2 id="campaign-system-title">Give it the brand. <em>Get the campaign.</em></h2>
           <p class="campaign-system-lede">Generic AI can turn out off-brand slop. Timra builds AI agents, skills and workflows around your brand, your offer and what you want customers to do.</p>
-          <p class="campaign-system-input">Start with a brand kit, an asset folder and one short brief. Your AI system carries the rules from one campaign to the next.</p>
           <ul class="campaign-system-agents" aria-label="Example agent handoff">
             ${agents.map(([mark, name, role, action]) => `<li>
               <span class="campaign-system-icon" aria-hidden="true">${mark}</span>
@@ -45,7 +43,6 @@ export function campaignSystemProof() {
               <small>${action}</small>
             </li>`).join('')}
           </ul>
-          <p class="campaign-system-edit"><strong>Built to convert. Easy to edit.</strong> We build around editable Canva and CapCut projects so your team can review and make changes before launch.</p>
           ${link('/contact/#enquiry', 'Get your own AI campaign system', 'button primary')}
         </div>
         <fieldset class="campaign-system-display">
@@ -62,7 +59,7 @@ export function campaignSystemProof() {
                   <img src="/assets/${image}.webp" width="1000" height="${height}" alt="${alt}" loading="lazy" decoding="async">
                 </a>
               </div>
-              <figcaption>${id === 'measure' ? '<strong>Illustrative figures only. No measured client results.</strong>' : ''}<span>${caption}</span></figcaption>
+              ${caption ? `<figcaption>${id === 'measure' ? '<strong>Illustrative figures only. No measured client results.</strong>' : ''}<span>${caption}</span></figcaption>` : ''}
             </figure>`).join('')}
           </div>
         </fieldset>

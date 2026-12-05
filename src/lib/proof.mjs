@@ -1,43 +1,25 @@
 import { link } from './html.mjs';
 
-function workflowStill(name, alt) {
-  return `<figure>
-    <a href="/assets/${name}-1280.webp">
-      <img src="/assets/${name}-640.webp"
-        srcset="/assets/${name}-640.webp 640w, /assets/${name}-1280.webp 1280w"
-        sizes="(max-width: 780px) 92vw, (max-width: 1200px) 46vw, 540px"
-        width="1280" height="720" loading="lazy" decoding="async" alt="${alt}">
-    </a>
-  </figure>`;
-}
-
 export function contentSystemProof() {
-  return `<section class="section content-proof" id="content-system" aria-labelledby="content-system-title">
+  return `<section class="section editable-campaign" id="content-system" aria-labelledby="content-system-title">
     <div class="container">
-      <div class="section-head">
-        <div><p class="eyebrow"><i></i>Built and used by Timra</p><h2 id="content-system-title">One brief. Multiple formats.</h2></div>
-        <p>See Timra’s ChatGPT and CapCut workflow for Reels, carousels, covers and Stories. An editor reviews each draft.</p>
+      <div class="section-head editable-campaign-head">
+        <div><h2 id="content-system-title">Built to convert. Easy to edit.</h2></div>
+        <p>Review the FORMA campaign and make changes in the tools your team already uses.</p>
       </div>
-      <div class="proof-layout">
-        <div class="proof-visual">
-          ${workflowStill('timra-prompt-to-edit', 'Editing brief beside a CapCut timeline and a captioned presenter preview')}
-          ${workflowStill('timra-first-cut-review', 'Presenter preview above a three-clip timeline marked ready for review')}
-        </div>
-        <div class="proof-summary">
-          <div class="proof-timing">
-            <p class="proof-label mono">How we measure the work</p>
-            <h3>We test it before handover.</h3>
-            <p>Compare hands-on time, total time, cost per approved creative, revisions and reliability on the agreed tasks.</p>
-          </div>
-          <p class="eyebrow"><i></i>What your team gets</p>
-          <ul class="proof-benefits">
-            <li><span aria-hidden="true">&#8599;</span><div><strong>One shared brief</strong><p>Reuse the same hook and brand rules.</p></div></li>
-            <li><span aria-hidden="true">&#8599;</span><div><strong>A first cut to review</strong><p>Start with cuts and captions in place.</p></div></li>
-            <li><span aria-hidden="true">&#8599;</span><div><strong>A clean handoff</strong><p>Review the cut, cover and export checklist together.</p></div></li>
-          </ul>
-          ${link('/results/', 'See our workflow tests', 'text-link')}
-          ${link('/contact/#enquiry', 'Discuss your creative system', 'text-link')}
-        </div>
+      <figure class="editable-campaign-visual">
+        <a href="/assets/forma-editable-campaign-capcut-canva-1280.webp" target="_blank" rel="noopener" aria-label="Open the FORMA editing illustration in a new tab">
+          <img src="/assets/forma-editable-campaign-capcut-canva-640.webp"
+            srcset="/assets/forma-editable-campaign-capcut-canva-640.webp 640w, /assets/forma-editable-campaign-capcut-canva-1280.webp 1280w"
+            sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1320px) calc(100vw - 80px), 1240px"
+            width="1280" height="724" loading="lazy" decoding="async"
+            alt="Illustrative FORMA campaign handoff with an editable CapCut Reel timeline beside a Canva carousel with selected text layers">
+        </a>
+        <figcaption><span>Illustrative FORMA editing view</span>${link('/results/', 'See our workflow tests', 'text-link')}</figcaption>
+      </figure>
+      <div class="editable-campaign-tools">
+        <article><h3>CapCut</h3><p>Adjust the cuts, captions and timing on your Reels.</p></article>
+        <article><h3>Canva</h3><p>Update the text, images and layouts on your carousels and ads.</p></article>
       </div>
     </div>
   </section>`;

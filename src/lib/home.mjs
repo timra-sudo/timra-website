@@ -322,9 +322,9 @@ export function home() {
       ${campaignPreview()}
     </div>
   </section>
-  ${campaignSystemProof()}
   ${contentSystemProof()}
   ${creativeWorkflow()}
+  ${campaignSystemProof()}
   ${clientWorkspace()}
   ${creativeDelivery()}
   ${packagesSection()}
