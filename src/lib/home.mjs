@@ -290,6 +290,26 @@ const creativeFaq = [
   ['Can it help with comments?', 'On supported channels, we can sort comments and draft replies for your team to review.'],
 ];
 
+function benefitMarquee() {
+  const phrases = [
+    'Produce more content.',
+    'Test more campaigns.',
+    'Create faster.',
+    'Stay on brand.',
+    'Reduce production costs.',
+    'Improve campaign performance.',
+    'Increase profitability.',
+    'Scale without growing your team.',
+  ];
+  const copy = `<div class="benefit-marquee-copy">${phrases.map(phrase =>
+    `<span class="benefit-marquee-item">${esc(phrase)}</span>`).join('')}</div>`;
+
+  return `<div class="benefit-marquee">
+    <p class="sr-only">${esc(phrases.join(' '))}</p>
+    <div class="benefit-marquee-track" aria-hidden="true">${copy}${copy}</div>
+  </div>`;
+}
+
 export function home() {
   return `
   <section class="hero creative-hero">
@@ -306,6 +326,7 @@ export function home() {
       ${campaignPreview()}
     </div>
   </section>
+  ${benefitMarquee()}
   ${productionBenchmark(true)}
   ${campaignSystemProof()}
   ${contentSystemProof()}
