@@ -2,6 +2,7 @@ import { services, markets, articles, servicePath, marketPath, articlePath } fro
 import { esc, icon, link } from './html.mjs';
 import { packagesSection } from './conversion.mjs';
 import { contentSystemProof } from './proof.mjs';
+import { campaignSystemProof } from './campaign-proof.mjs';
 import { agentShowcase } from './positioning.mjs';
 
 export function serviceCards() {
@@ -315,12 +316,13 @@ export function home() {
         <p class="lede">Turn agency briefs and raw footage into content your team can approve. Timra builds the custom AI agents, tools and workflows.</p>
         <div class="actions">
           ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
-          ${link('#content-system', 'See It in Action', 'text-link')}
+          ${link('#campaign-system', 'See It in Action', 'text-link')}
         </div>
       </div>
       ${campaignPreview()}
     </div>
   </section>
+  ${campaignSystemProof()}
   ${contentSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
