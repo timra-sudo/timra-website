@@ -236,7 +236,6 @@ function clientWorkspace() {
     <div class="container">
       <div class="section-head">
         <h2 id="client-workspace-title">Your AI system. Your tools. Your way of working.</h2>
-        <p>We build the system. Your team starts it with a prompt.</p>
       </div>
       <div class="workspace-demo" data-workspace-demo>
         <ol class="workspace-steps" aria-label="Workflow steps" hidden>${stages.map(([title], index) => `<li><button type="button" data-workspace-step="${index}" aria-controls="workspace-stage-${index}">${title}</button></li>`).join('')}</ol>
@@ -268,10 +267,8 @@ function creativeWorkflow() {
       </li>`).join('')}
     </ol>
     <h3 class="tool-heading">Where your team prompts</h3>
-    <p class="tool-intro">Prompt your agents in ChatGPT with Codex or Claude Code. We pick the setup that fits your team.</p>
     ${toolGrid(promptPlatforms, 'prompt-platforms')}
     <h3 class="tool-heading">Tools your agents can work with</h3>
-    <p class="tool-intro">We test the tools you need. Where supported, your editor gets an editable CapCut project to review.</p>
     ${toolGrid(creativeTools)}
     <p>${link('/services/creative-automation/', 'Explore creative automation')}</p>
   </div></section>`;
@@ -323,8 +320,8 @@ export function home() {
     </div>
   </section>
   ${contentSystemProof()}
-  ${creativeWorkflow()}
   ${campaignSystemProof()}
+  ${creativeWorkflow()}
   ${clientWorkspace()}
   ${creativeDelivery()}
   ${packagesSection()}
