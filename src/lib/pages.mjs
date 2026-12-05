@@ -1,7 +1,6 @@
 import { articles, services, markets, articlePath, marketPath, servicePath, workflowSprintPrice } from './catalog.mjs';
 import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
-import { playgroundPage } from './playground.mjs';
 import { pricingPage } from './conversion.mjs';
 import { enquiryOptions } from './enquiry-options.mjs';
 import { offerPages } from './offers.mjs';
@@ -56,7 +55,6 @@ function articleDetail(page, article) {
 
 const fixed = [
   pricingPage,
-  playgroundPage,
   {
     path: '/services/creative-automation/', title: 'Content Production Automation for Agencies',
     heading: 'Creative automation for marketing agencies',
