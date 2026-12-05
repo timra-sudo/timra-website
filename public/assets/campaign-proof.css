@@ -1,9 +1,9 @@
 .campaign-system-proof {
-  --campaign-line: #35403b;
-  --campaign-muted: #b8c2c0;
+  --campaign-line: #dfe4dd;
+  --campaign-muted: #424849;
   --campaign-lime: #c6f432;
-  background: radial-gradient(ellipse at 85% 5%, #202b1d, transparent 48%), #111315;
-  color: #f2f2f0;
+  background: #fff;
+  color: #111315;
   border-block: 1px solid var(--campaign-line);
   scroll-margin-top: 6rem;
 }
@@ -13,12 +13,13 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
 }
+.campaign-system-copy .eyebrow { color: #394433; }
 .campaign-system-copy h2 {
   font-size: clamp(2.6rem, 5vw, 5.2rem);
   line-height: .98;
   text-wrap: balance;
 }
-.campaign-system-copy h2 em { display: block; color: var(--campaign-lime); font-style: normal; }
+.campaign-system-copy h2 em { display: block; color: #3f5a16; font-style: normal; }
 .campaign-system-lede { margin: 1.15rem 0 .65rem; font-size: clamp(1rem, 1.5vw, 1.18rem); }
 .campaign-system-agents {
   display: grid;
@@ -33,7 +34,7 @@
   gap: .6rem;
   align-items: center;
   padding: .55rem .65rem;
-  background: #1a2020;
+  background: #f6f7f5;
   border: 1px solid var(--campaign-line);
   border-radius: 6px;
 }
@@ -43,14 +44,17 @@
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 5px;
-  background: #303d22;
-  color: var(--campaign-lime);
+  background: #e7f0d7;
+  color: #39501b;
 }
 .campaign-system-agents strong { display: block; font-size: .95rem; }
 .campaign-system-agents div span, .campaign-system-agents small { display: block; font-size: .77rem; line-height: 1.3; }
 .campaign-system-agents div span { color: var(--campaign-muted); }
-.campaign-system-agents small { color: #d4e7a6; }
+.campaign-system-agents small { color: #3b5422; }
 .campaign-system-display {
+  --campaign-line: #35403b;
+  --campaign-muted: #b8c2c0;
+  color: #f2f2f0;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -58,7 +62,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: #191e1e;
-  box-shadow: 0 18px 52px #0005;
+  box-shadow: 0 18px 44px #17231a24;
 }
 .campaign-system-bar {
   display: flex;
