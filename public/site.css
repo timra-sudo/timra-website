@@ -107,7 +107,7 @@ button{cursor:pointer}
 .service-card .text-link{margin-top:auto}
 .method-band{background:var(--paper);color:var(--canvas)}
 .content-proof{color-scheme:light;background:#fff;color:var(--canvas)}
-.content-proof .eyebrow,.content-proof .section-head>p{color:#46504b}
+.content-proof .eyebrow,.content-proof .section-head>p,.content-proof .prose p{color:#46504b}
 .content-proof .eyebrow i{background:#5b701e}
 .content-proof .text-link{color:var(--canvas)}
 .content-proof .text-link .icon,.content-proof .text-link:hover{color:#45591d}
@@ -177,7 +177,7 @@ button{cursor:pointer}
 .prose li+li,.side-panel li+li{margin-top:7px}
 .prose ul,.prose ol,.side-panel ul{padding-left:24px}
 .prose ul>li::marker,.prose ol>li::marker,.side-panel ul>li::marker{color:var(--lime);font-family:var(--mono)}
-.section+.section:has(.prose){padding-top:0}
+.section:not(.content-proof)+.section:has(.prose){padding-top:0}
 .side-panel{background:var(--panel);border:1px solid #3b4247;border-radius:6px;padding:26px}
 .side-panel .eyebrow{margin-bottom:12px}
 .side-panel .text-link{display:flex}
