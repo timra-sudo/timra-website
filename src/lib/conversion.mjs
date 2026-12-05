@@ -8,6 +8,9 @@ export const creativePackages = [
     description: 'Give your team one AI assistant for a recurring task.',
     audience: 'Businesses that want a tailored assistant.',
     price: 'US$100 once-off',
+    timeline: '5 business days',
+    inputs: 'Share one repeat task, sample inputs and a good example of the result. Your team prompts the assistant and checks its replies.',
+    tools: 'One supported AI account with the needed plan and permissions.',
     includes: [
       'One assistant on one supported platform',
       'Custom instructions, brand basics, reference material and reusable prompts or skills',
@@ -21,6 +24,9 @@ export const creativePackages = [
     description: 'Automate one repeat task in a scoped 7-day sprint.',
     audience: 'Teams starting with automation.',
     price: workflowSprintPrice,
+    timeline: '7 days',
+    inputs: 'Bring real examples and access to the tools for one task. Your team tests the result and signs off.',
+    tools: 'Access to the apps used for the task. We confirm any paid plan or usage fees before kickoff.',
     includes: ['One workflow and one workstation where needed', 'Setup, practical tests and a before-and-after benchmark', 'Documented handover and recorded walkthrough', '14 days of in-scope fixes'],
     examples: 'Examples include ad variations, captions, briefs, Reel covers and file prep.',
     cta: 'Automate My Workflow',
@@ -31,7 +37,10 @@ export const creativePackages = [
     audience: 'Agencies producing content regularly.',
     price: 'US$1,500–US$2,500',
     indicative: true,
-    includes: ['One end-to-end workflow, one brand and one workstation where needed', 'Client brand rules, research and scripting where needed', 'Editing preparation, B-roll, visuals, motion graphics and overlays as scoped', 'Editable CapCut handoff where supported', 'Quality checks and human approval', 'Installation, testing, benchmarks, team training and documented handover'],
+    timeline: '2–4 weeks',
+    inputs: 'Share one brand kit, briefs, footage and examples. Your editor reviews and approves the work.',
+    tools: 'An agreed ChatGPT Codex or Claude Code setup and the creative tools in scope, such as CapCut or Canva.',
+    includes: ['One end-to-end workflow, one brand and one workstation where needed', 'Custom agents and reusable skills for your brand rules, research and scripting', 'Configured ChatGPT Codex or Claude Code setup and agreed creative tools', 'Editing preparation, B-roll, visuals, motion graphics and overlays as scoped', 'Editable CapCut or Canva handoff where supported', 'Quality checks and human approval', 'Installation, testing, benchmarks, team training and documented handover'],
     examples: 'Client brief + raw footage → research and scripting → visual preparation → editing → creative variations → quality checks → human approval → ready-to-publish content.',
     cta: 'Build My Production System',
   },
@@ -41,7 +50,10 @@ export const creativePackages = [
     audience: 'Agencies producing creative for several clients.',
     price: 'US$3,500–US$6,000',
     indicative: true,
-    includes: ['Agreed workflows, brands and workstations with connected agents and brand rules', 'Video editing, batch creative and variations of hooks and calls to action', 'Higgsfield visuals, Remotion graphics, Canva assets and CapCut preparation where supported', 'Quality checks, approvals and supported publishing handoffs', 'Configured ChatGPT, Codex or Claude Code workspace as scoped', 'Installation, benchmarks, training and handover, with health checks where scoped'],
+    timeline: '6–8 weeks',
+    inputs: 'Share each brand’s assets and rules. Assign reviewers and a publishing owner. Your agency approves work and controls what goes live.',
+    tools: 'An agreed AI workspace and access to each creative, planning and publishing tool in scope.',
+    includes: ['Agreed workflows, brands and workstations with connected agents and brand rules', 'Video editing, batch creative and variations of hooks and calls to action', 'Higgsfield visuals, Remotion graphics, Canva assets and CapCut preparation where supported', 'Quality checks, approvals, and planning or scheduling on supported channels as scoped', 'Configured ChatGPT, Codex or Claude Code workspace as scoped', 'Installation, benchmarks, training and handover, with health checks where scoped'],
     examples: 'Example scope: connect briefing, production, quality checks and handoff across several clients.',
     cta: 'Build My Creative Engine',
   },
@@ -55,7 +67,7 @@ const comparisonRows = [
   ['Video editing automation', 'Editing guidance', 'One editing task if selected', 'Editing preparation as scoped', 'Connected edit workflows as scoped'],
   ['Batch creative production', 'Agreed prompts', 'One variation task if selected', 'Variations as agreed', 'Custom batch workflows'],
   ['Supporting visual assets', 'Reference material', 'For the selected task if needed', 'B-roll, graphics or overlays as scoped', 'Connected asset tools as scoped'],
-  ['Editable CapCut handoff', 'Separate scope', 'If in scope and supported', 'Where technically supported', 'Where technically supported'],
+  ['Editable CapCut or Canva projects', 'Separate scope', 'If in scope and supported', 'Where technically supported', 'Where technically supported'],
   ['Quality control', 'Three agreed tests', 'Representative tests', 'Workflow checks and human approval', 'Custom checks and approval handoffs'],
   ['Team training', 'Recorded walkthrough', 'Recorded walkthrough', 'Team training', 'Team training as scoped'],
   ['Documentation', 'Setup and usage notes', 'Setup and operating notes', 'System documentation and handover', 'System documentation and handover'],
@@ -69,9 +81,12 @@ function packageCards(compact) {
     <p>${esc(offer.description)}</p>
     <p class="package-start mono">${esc(compact && offer.indicative ? "From " + offer.price.split("–")[0] : offer.price)}</p>
     ${compact ? "" : `
-      <p><strong>Ideal for</strong><br>${esc(offer.audience)}</p>
+      <p><strong>Setup:</strong> ${esc(offer.timeline)}<br>${esc(offer.audience)}</p>
       <details class="package-details"><summary>${offer.id === 'creative-engine' ? 'Potential inclusions' : 'What’s included'}</summary>
         ${formatList(offer.includes)}<p>${esc(offer.examples)}</p>
+      </details>
+      <details class="package-details"><summary>What your team provides</summary>
+        <p>${esc(offer.inputs)}</p><p><strong>Accounts and software:</strong> ${esc(offer.tools)}</p>
       </details>`}
     ${link(enquiry(offer.id), offer.cta, offer.recommended ? 'button primary' : 'button outline')}
   </article>`).join('')}</div>`;
@@ -96,7 +111,7 @@ export const pricingPage = {
   heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${link('/contact/#enquiry', 'Discuss Your Project', 'text-link')}</div>`,
   render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
-      <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>All prices are in US dollars. Ranges are estimates. We confirm your scope and quote before work starts. Software and running costs are separate.</p></div>
+      <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>Prices are in US dollars. Setup estimates start once we have your brief, assets and access. We confirm dates, required plans and separate software costs in your quote.</p></div>
       ${packageCards(false)}
     </div></section>
     <section class="section package-comparison" aria-labelledby="comparison-title"><div class="container">

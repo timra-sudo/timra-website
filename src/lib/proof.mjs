@@ -14,7 +14,7 @@ export function contentSystemProof() {
             width="1280" height="724" loading="lazy" decoding="async"
             alt="Illustrative FORMA campaign handoff with an editable CapCut Reel timeline beside a Canva carousel with selected text layers">
         </a>
-        <figcaption><span>Illustrative FORMA editing view</span>${link('/results/', 'See our workflow tests', 'text-link')}</figcaption>
+        <figcaption><span>Illustrative FORMA editing view</span>${link('/results/', 'See Timra’s production results', 'text-link')}</figcaption>
       </figure>
       <div class="editable-campaign-tools">
         <article><h3>CapCut</h3><p>Adjust the cuts, captions and timing on your Reels.</p></article>

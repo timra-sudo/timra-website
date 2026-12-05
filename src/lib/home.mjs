@@ -1,6 +1,7 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { esc, icon, link } from './html.mjs';
 import { packagesSection } from './conversion.mjs';
+import { productionBenchmark } from './production-results.mjs';
 import { contentSystemProof } from './proof.mjs';
 import { campaignSystemProof } from './campaign-proof.mjs';
 import { agentShowcase } from './positioning.mjs';
@@ -305,6 +306,7 @@ export function home() {
       ${campaignPreview()}
     </div>
   </section>
+  ${productionBenchmark(true)}
   ${campaignSystemProof()}
   ${contentSystemProof()}
   ${creativeWorkflow()}

@@ -3,6 +3,7 @@ import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
 import { pricingPage } from './conversion.mjs';
 import { enquiryOptions } from './enquiry-options.mjs';
+import { productionResponsibilities } from './production-results.mjs';
 import { offerPages } from './offers.mjs';
 import { capabilityCards, capabilityPages } from './positioning.mjs';
 
@@ -63,13 +64,11 @@ const fixed = [
     service: true, crumbs: serviceCrumb, crumbLabel: 'Creative Automation',
     heroLink: link('/contact/?package=production-system#enquiry', 'Build My Creative System', 'button primary'),
     render: (p) => `${intro(p, 'Creative production')}
-      ${prose(`<h2>From raw footage to ready-to-publish content</h2>
-        <p>Start with a brief, footage and brand rules. Your AI agents can research ideas, write scripts, prepare a first edit and flag issues for review.</p>
-        <p>Your editor signs off before the workflow hands assets over for scheduling or publishing on supported channels.</p>
-        ${link('/#content-system', 'See the workflow in action')}`)}
-      ${prose(`<h2>Video editing and paid social ad automation</h2>
-        <p>Prepare cuts, captions, motion graphics and assets. Reuse the brief to create Reels, carousels, Stories and paid ads with different hooks or offers to test.</p>
-        <p>We agree what should stay editable and test CapCut handoff where supported.</p>`)}
+      ${prose(`<h2>Get a system your editors can run</h2>
+        <p>We set up custom AI agents and reusable skills in the agreed ChatGPT Codex or Claude Code workspace. They use your brand rules and ad research to prepare Reels, carousels, Stories and paid ads.</p>
+        <p>We test the workflow on a real brief, train your team and hand over instructions. Your team can get editable CapCut or Canva projects and a scheduling handoff where the agreed tools support them.</p>
+        <div class="actions">${link('/results/', 'See Timra’s production results')}${link('/pricing/#packages', 'Compare setup times and scope')}</div>`)}
+      ${productionResponsibilities()}
       ${prose(`<h2>Questions agencies ask</h2>${questionList([
         ['Where does the system run?', 'We agree the setup based on your tools, plan and permissions. It can run in a supported ChatGPT or Claude workspace, or through a connected app.'],
         ['Can teams use the system for multiple clients?', 'Yes, when the build covers multiple brands. Each client keeps separate files, rules and approval steps.'],

@@ -1,4 +1,5 @@
-import { esc, intro, link } from './html.mjs';
+import { endCta, esc, intro, link } from './html.mjs';
+import { productionBenchmark, productionHeadline, productionResponsibilities } from './production-results.mjs';
 import { capabilityCards, deliverySection } from './positioning.mjs';
 
 const blueprintPath = '/learn/ai-video-editing-blueprint/';
@@ -86,14 +87,30 @@ export const offerPages = [
         ${link('/custom/', 'Explore custom systems')}`)}`,
   },
   {
-    path: '/results/', title: 'Workflow Demonstrations and Test Results', heading: 'See Timra’s workflows in action',
-    description: 'Explore Timra’s short-form content workflow and the method behind its AI workflow tests and Scoreboard.',
-    intro: 'See the workflow Timra uses and how we test it.',
-    render: (page) => `${intro(page)}
-      ${section(`<h2>One workflow for short-form content</h2><p>See how one brief becomes drafts for Reels, covers, Stories and carousels.</p>
-        ${link('/#content-system', 'See the content workflow', 'button primary')}`)}
-      ${section(`<h2>How we measure results</h2><p>We track time, cost, reviews and exceptions. The Scoreboard lists test results once approved for release.</p>
-        <div class="actions">${link('/method/', 'Read the test method')}${link('/scoreboard/', 'Visit the Scoreboard')}</div>`)}`,
+    path: '/results/', title: 'AI Content Production Results for Marketing Agencies', heading: productionHeadline,
+    description: 'See Timra’s founder-tested 50+ creatives in eight hours, a finished editing example and how we build AI workflows for agencies.',
+    crumbs: [],
+    render: () => `${productionBenchmark()}
+      <section class="section" aria-labelledby="production-sample-title"><div class="container production-sample">
+        <div class="prose">
+          <p class="eyebrow"><i></i>Finished Timra work</p>
+          <h2 id="production-sample-title">From a short brief to a finished Reel.</h2>
+          <p>This Timra Reel shows a real ChatGPT brief and the CapCut edit it helped shape.</p>
+          ${link('/#campaign-system', 'Explore the illustrative FORMA campaign')}
+        </div>
+        <figure>
+          <img src="/assets/timra-chatgpt-capcut-reel-edit.webp" width="432" height="768" loading="lazy" decoding="async" alt="Frame from Timra’s finished Reel showing the CapCut editing timeline with captions">
+          <figcaption>Frame from Timra’s ChatGPT-to-CapCut Reel</figcaption>
+        </figure>
+      </div></section>
+      ${section(`<h2>Give every creative a reason to exist.</h2>
+        <p>We build your AI agents and skills around your brand, your offer and what makes people buy. They use competitor research and proven ad examples to find angles worth testing.</p>
+        <p>Each draft gets a clear hook, message and next step. Your editor checks the brand fit, pacing, cuts and captions before launch.</p>`)}
+      ${productionResponsibilities()}
+      ${section(`<h2>How we test your workflow</h2><p>We agree what counts as finished, then track editor time, revisions and costs on a real brief.</p>
+        <div class="actions">${link('/method/', 'Read the test method')}${link('/scoreboard/', 'Visit the Scoreboard')}</div>`)}
+      ${endCta('Scale your content. Give your editors room to do their best work.', '/pricing/', 'Compare packages')}
+      <script src="/assets/creative-workflow.js?v=production-proof" defer></script>`,
   },
   {
     path: blueprintPath, title: 'AI Video Editing Guide for CapCut, Codex and Claude Code', heading: guideTitle,

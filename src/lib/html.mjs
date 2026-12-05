@@ -158,6 +158,7 @@ export function htmlHead(page, settings) {
     <link rel="icon" href="/assets/timra-favicon.png" type="image/png">
     <link rel="stylesheet" href="/site.css">
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
+    ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}
     <link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
     ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
