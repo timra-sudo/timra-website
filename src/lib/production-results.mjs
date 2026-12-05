@@ -15,7 +15,7 @@ export function productionBenchmark(compact = false) {
       </div>
       <div class="production-result-copy">
         <p>One editor produced 50+ conversion-focused pieces in a working day using the AI workflow Timra’s founder uses in his editing work.</p>
-        <p class="production-result-note">Output depends on the footage, assets and ideas ready to use, plus how complex the edits are. This measures production volume. Campaign performance is measured separately.</p>
+        ${compact ? '' : `<p class="production-result-note">Output depends on the footage, assets and ideas ready to use, plus how complex the edits are. This measures production volume. Campaign performance is measured separately.</p>`}
         ${compact
           ? link('/results/', 'See the production results')
           : link('/pricing/', 'See what your team gets', 'button primary')}
