@@ -274,20 +274,6 @@ function creativeWorkflow() {
   </div></section>`;
 }
 
-function creativeDelivery() {
-  return `<section class="section" id="delivery"><div class="container split-section">
-
-    <div><h2>We build it. Your team runs it.</h2>
-      <p class="lede">Give your editors more time to test ideas and less editing to do by hand.</p>
-            ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}</div>
-    <ol class="creative-steps delivery-steps">
-      <li><span class="mono">01</span><h3>Find the bottleneck</h3><p>Agree on the repeat work to automate.</p></li>
-      <li><span class="mono">02</span><h3>Build your system</h3><p>Set up agents, tools and rules for your client brands.</p></li>
-      <li><span class="mono">03</span><h3>Install and test</h3><p>Use your approved accounts and test real tasks.</p></li>
-      <li><span class="mono">04</span><h3>Hand it over</h3><p>Get training and instructions. Your team runs the work and signs off.</p></li>
-    </ol>
-  </div></section>`;
-}
 
 const creativeFaq = [
   ['Should I start with an assistant or a workflow?', 'Choose Starter for one tailored assistant, Sprint for one repeat task, Production System for one brand, or Creative Engine for several workflows.'],
@@ -323,7 +309,6 @@ export function home() {
   ${campaignSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
-  ${creativeDelivery()}
   ${packagesSection()}
   <section class="section" id="capabilities"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
