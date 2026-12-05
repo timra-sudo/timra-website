@@ -70,9 +70,10 @@ export const playgroundPage = {
           </aside>
         </div>
         <p id="campaign-status" class="pg-status" role="status"></p>
+        <button type="button" class="pg-sample" id="campaign-view-sample">View sample result</button>
         <section id="campaign-results" aria-labelledby="campaign-results-title" hidden>
           <div class="pg-results-head">
-            <h2 id="campaign-results-title">Your campaign</h2>
+            <h2 id="campaign-results-title" tabindex="-1">Your campaign</h2>
             <button id="campaign-download" class="button outline">${icon('down')} Download campaign CSV</button>
           </div>
           <div id="campaign-assets"></div>
