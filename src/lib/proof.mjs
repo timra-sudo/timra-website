@@ -5,7 +5,6 @@ export function contentSystemProof() {
     <div class="container">
       <div class="section-head editable-campaign-head">
         <div><h2 id="content-system-title">Built to convert. Easy to edit.</h2></div>
-        <p>Review the FORMA campaign and make changes in the tools your team already uses.</p>
       </div>
       <figure class="editable-campaign-visual">
         <a href="/assets/forma-editable-campaign-capcut-canva-1280.webp" target="_blank" rel="noopener" aria-label="Open the FORMA editing illustration in a new tab">
