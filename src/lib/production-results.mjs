@@ -4,7 +4,7 @@ export const productionHeadline = '50+ creatives. 8 hours. One AI-powered workfl
 
 export function productionBenchmark(compact = false) {
   const heading = compact ? 'h2' : 'h1';
-  return `<section class="section production-benchmark" aria-labelledby="production-benchmark-title">
+  return `<section class="section production-benchmark${compact ? ' production-benchmark-light' : ''}" aria-labelledby="production-benchmark-title">
     <div class="container split-section">
       <div>
         <p class="eyebrow"><i></i>Founder-tested production</p>

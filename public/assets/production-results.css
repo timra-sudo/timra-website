@@ -3,6 +3,18 @@
   border-block: 1px solid var(--line);
 }
 
+.production-benchmark-light {
+  background: #fff;
+  color: var(--canvas);
+  border-color: #dfe4dd;
+}
+
+.production-benchmark-light .eyebrow { color: #424849; }
+.production-benchmark-light .eyebrow i { background: #486417; }
+.production-benchmark-light .production-result-title em,
+.production-benchmark-light .text-link .icon { color: #3f5a16; }
+.production-benchmark-light :focus-visible { outline-color: #3f5a16; }
+
 .production-benchmark .production-result-title {
   font-size: clamp(2.2rem, 4.2vw, 4.2rem);
   text-wrap: balance;
