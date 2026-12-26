@@ -1,4 +1,4 @@
-import { link } from './html.mjs';
+import { bookingLink } from './html.mjs';
 
 const steps = [
   {
@@ -43,7 +43,7 @@ export function campaignSystemProof() {
               <small>${action}</small>
             </li>`).join('')}
           </ul>
-          ${link('/contact/#enquiry', 'Get your own AI campaign system', 'button primary')}
+          ${bookingLink('Get your own AI campaign system', 'button primary')}
         </div>
         <fieldset class="campaign-system-display">
           <legend class="sr-only">Explore the FORMA example campaign</legend>

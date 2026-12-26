@@ -1,4 +1,4 @@
-import { esc, formatList, intro, link, endCta } from './html.mjs';
+import { bookingLink, esc, formatList, intro, link, endCta } from './html.mjs';
 import { services, servicePath } from './catalog.mjs';
 
 const capabilities = [
@@ -65,7 +65,7 @@ export function deliverySection() {
   return `<section class="section method-band"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Done-for-you implementation</p><h2>We handle the build.</h2>
       <p class="lede">We build and test the system, then show you how to use it.</p>
-      ${link('/contact/', 'Talk through a recurring task', 'button primary')}</div>
+      ${bookingLink('Talk through a recurring task', 'button primary')}</div>
     <ol class="method-steps">
       <li><span>01</span><div><h3>Agree the job</h3><p>Agree scope, access, costs and approvals.</p></div></li>
       <li><span>02</span><div><h3>Build and test</h3><p>We build and test with real examples.</p></div></li>
@@ -76,7 +76,7 @@ export function deliverySection() {
 
 export const capabilityPages = capabilities.map(({ symbol, summary, label, sections, ...page }) => ({
   ...page, service: true, crumbLabel: label, crumbs: [['Services', '/services/']],
-  heroLink: link('/contact/', 'Discuss your build', 'button primary'),
+  heroLink: bookingLink('Discuss your build', 'button primary'),
   render: (current) => `${intro(current, 'Timra Custom')}
     <section class="section"><div class="container detail-grid">
     <div class="prose">${sections.map(([title, detail]) => `<h2>${esc(title)}</h2><p>${esc(detail)}</p>`).join('')}</div>
@@ -127,7 +127,7 @@ export function agentShowcase() {
           <p class="agent-prompt"><strong>Example instruction</strong> ${esc(prompt)}</p></div>
           <div><p class="story-label mono">HOW IT COULD WORK</p>${formatList(steps, 'ol')}
           <p><strong>Example output</strong> ${esc(exampleOutputs[index])}</p>
-          ${link('/contact/#enquiry', 'Discuss This Agent')}</div>
+          ${bookingLink('Discuss This Agent')}</div>
         </div>`).join('')}</div>
     </div>
     ${link('/services/custom-ai-agents/', 'Explore custom AI agent development')}

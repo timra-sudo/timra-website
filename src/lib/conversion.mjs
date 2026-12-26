@@ -1,6 +1,6 @@
 import { packageNames } from './enquiry-options.mjs';
 import { workflowSprintPrice } from './catalog.mjs';
-import { esc, formatList, intro, link } from './html.mjs';
+import { bookingLink, esc, formatList, intro, link } from './html.mjs';
 
 export const creativePackages = [
   {
@@ -59,7 +59,6 @@ export const creativePackages = [
   },
 ].map(offer => ({ ...offer, name: packageNames[offer.id] }));
 
-const enquiry = (id) => '/contact/?package=' + id + '#enquiry';
 const comparisonRows = [
   ['Workflows', 'One recurring task', 'One defined task', 'One end-to-end workflow', 'Multiple connected workflows'],
   ['Custom AI agents and instructions', 'Custom instructions and prompts', 'Instructions for the agreed task', 'Custom agents and reusable instructions', 'Connected agents and reusable skills'],
@@ -88,7 +87,7 @@ function packageCards(compact) {
       <details class="package-details"><summary>What your team provides</summary>
         <p>${esc(offer.inputs)}</p><p><strong>Accounts and software:</strong> ${esc(offer.tools)}</p>
       </details>`}
-    ${link(enquiry(offer.id), offer.cta, offer.recommended ? 'button primary' : 'button outline')}
+    ${bookingLink(offer.cta, offer.recommended ? 'button primary' : 'button outline', offer.id)}
   </article>`).join('')}</div>`;
 }
 
@@ -108,7 +107,7 @@ export const pricingPage = {
   description: 'Compare Timra’s custom AI assistants, workflow sprints and creative production systems for marketing agencies.',
   intro: 'Start with one task or get a complete system for your agency.',
   crumbs: [], crumbLabel: 'Pricing', motionStyles: true,
-  heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${link('/contact/#enquiry', 'Discuss Your Project', 'text-link')}</div>`,
+  heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${bookingLink('Discuss Your Project', 'text-link')}</div>`,
   render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
       <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>Prices are in US dollars. Setup estimates start once we have your brief, assets and access. We confirm dates, required plans and separate software costs in your quote.</p></div>
@@ -124,7 +123,7 @@ export const pricingPage = {
     <section class="section" aria-labelledby="support-title"><div class="container split-section">
       <div><h2 id="support-title">Keep your system working as you grow.</h2>
       <p class="lede">Get help with fixes and updates after handover. We quote new integrations and major features separately.</p>
-      ${link(enquiry('ongoing-support'), 'Discuss Ongoing Support', 'button outline')}</div>
+      ${bookingLink('Discuss Ongoing Support', 'button outline')}</div>
       <div class="side-panel">${formatList(['Troubleshooting and technical assistance', 'Integration maintenance', 'Minor workflow improvements and AI instruction updates', 'Additional development by agreement'])}</div>
     </div></section>
     <section class="section package-comparison" aria-labelledby="other-ai-title"><div class="container split-section">

@@ -14,16 +14,9 @@ export function getSettings(env = {}) {
     (!env.TIMRA_PRODUCTION_BRANCH || env.CF_PAGES_BRANCH !== env.TIMRA_PRODUCTION_BRANCH);
   const origin = parseOrigin(official || 'https://timra.invalid');
   const email = (env.PUBLIC_CONTACT_EMAIL || '').trim();
-  const booking = (env.PUBLIC_BOOKING_URL || '').trim();
 
   if (email && !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(email)) {
     throw new Error('PUBLIC_CONTACT_EMAIL must be a public email address.');
-  }
-  if (booking) {
-    const url = new URL(booking);
-    if (url.protocol !== 'https:' || url.username || url.password) {
-      throw new Error('PUBLIC_BOOKING_URL must be an HTTPS link.');
-    }
   }
   return {
     origin,
@@ -32,7 +25,6 @@ export function getSettings(env = {}) {
     verification: previewBranch ? '' : (env.GOOGLE_SITE_VERIFICATION || '').trim(),
     directEnquiry: env.PUBLIC_ENQUIRY_FORM === 'true',
     email,
-    booking,
   };
 }
 

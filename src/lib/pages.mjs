@@ -1,5 +1,5 @@
 import { articles, services, markets, articlePath, marketPath, servicePath, workflowSprintPrice } from './catalog.mjs';
-import { esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
+import { bookingLink, esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
 import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
 import { pricingPage } from './conversion.mjs';
 import { enquiryOptions } from './enquiry-options.mjs';
@@ -62,7 +62,7 @@ const fixed = [
     description: 'Automate video edits, Reels, carousels, Stories and paid social ads from one brief. Your editors stay in charge of approval.',
     intro: 'Turn client briefs and raw footage into drafts your editors can approve. Timra builds the system around your team and your clients’ brands.',
     service: true, crumbs: serviceCrumb, crumbLabel: 'Creative Automation',
-    heroLink: link('/contact/?package=production-system#enquiry', 'Build My Creative System', 'button primary'),
+    heroLink: bookingLink('Build My Creative System', 'button primary'),
     render: (p) => `${intro(p, 'Creative production')}
       ${prose(`<h2>Get a system your editors can run</h2>
         <p>We set up custom AI agents and reusable skills in the agreed ChatGPT Codex or Claude Code workspace. They use your brand rules and ad research to prepare Reels, carousels, Stories and paid ads.</p>
@@ -93,7 +93,7 @@ const fixed = [
     path: sprintPath, title: '7-Day Workflow Fix Sprint', heading: '7-Day Workflow Fix Sprint',
     description: 'Get one small-business workflow built, tested and documented in seven days. Fixed scope with local pricing for South Africa, the UK and the US.',
     intro: 'Bring us one repetitive task. We’ll build and test it, then show your team how to run it.',
-    service: true, crumbs: serviceCrumb, heroLink: link('/contact/', 'Discuss your workflow', 'button primary'),
+    service: true, crumbs: serviceCrumb, heroLink: bookingLink('Discuss your workflow', 'button primary'),
     render: (p) => `${intro(p, 'Fixed-scope service')}
       <section class="section"><div class="container detail-grid">
         <div class="prose"><h2>What’s included</h2><ul><li>One workflow with a baseline and clear success checks.</li><li>Setup and tests in the agreed tools, including edge cases.</li><li>Setup notes and a recorded walkthrough.</li><li>14 days of fixes for issues within the agreed scope.</li></ul>
@@ -189,9 +189,6 @@ const fixed = [
 
 function contact(page, settings) {
   const emailHref = settings.email ? 'mailto:' + settings.email : '';
-  const bookingHref = settings.booking || (!settings.directEnquiry && emailHref
-    ? emailHref + '?subject=' + encodeURIComponent('20-minute Timra discovery call') : '');
-  const bookingLabel = settings.booking ? 'Book a 20-minute call' : 'Request a 20-minute call';
   return `${intro(page, 'Project enquiry')}
     <section class="section" id="enquiry"><div class="container detail-grid">
       <div class="prose" id="custom-enquiry"><h2>Tell us what you want to automate</h2>
@@ -204,10 +201,6 @@ function contact(page, settings) {
           <label for="business">Agency or business name (optional)</label><input id="business" name="business" autocomplete="organization" maxlength="150">
           <label for="task">What would you like help with?</label>
           <textarea id="task" name="task" rows="3" maxlength="1200" placeholder="A sentence or two is enough." required></textarea>
-          ${settings.booking ? '' : `<div class="enquiry-call-choice">
-            <input id="enquiry-call" type="checkbox" name="discoveryCall" value="yes">
-            <label for="enquiry-call">I’d like a 20-minute discovery call (optional)</label>
-          </div>`}
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
           <div class="actions"><button type="submit" class="button primary" id="send-brief">Send enquiry</button></div>
           <p class="small" id="brief-feedback" role="status"></p>
@@ -217,8 +210,8 @@ function contact(page, settings) {
         ${emailHref ? link(emailHref, 'Email Timra', 'button primary') : ''}`}
       </div>
       <aside class="side-panel"><h2>Prefer to talk?</h2>
-      <p>In 20 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
-      ${bookingHref ? link(bookingHref, bookingLabel, 'button outline') : '<p>Ask for a discovery call in your enquiry.</p>'}
+      <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
+      ${bookingLink('Book a Strategy Call', 'button outline')}
       </aside>
     </div></section>
     ${settings.directEnquiry ? `<script src="/assets/creative-enquiry.js?v=short-form" data-enquiry-options="${esc(JSON.stringify(enquiryOptions))}" defer></script>` : ''}`;
@@ -227,7 +220,7 @@ function contact(page, settings) {
 const servicePages = services.map((service) => ({
   path: servicePath(service.slug), title: service.title, heading: service.title, description: service.description,
   intro: service.summary, service, crumbs: serviceCrumb, crumbLabel: service.short,
-  heroLink: link('/contact/', 'Discuss your workflow', 'button primary'), render: serviceDetail,
+  heroLink: bookingLink('Discuss your workflow', 'button primary'), render: serviceDetail,
 }));
 
 const marketPages = markets.map((market) => ({

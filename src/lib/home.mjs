@@ -1,5 +1,5 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
-import { esc, icon, link } from './html.mjs';
+import { bookingLink, esc, icon, link } from './html.mjs';
 import { packagesSection } from './conversion.mjs';
 import { productionBenchmark } from './production-results.mjs';
 import { contentSystemProof } from './proof.mjs';
@@ -319,7 +319,7 @@ export function home() {
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
         <p class="lede">We build custom AI agents, tools and workflows that help your marketing agency automate content production.</p>
         <div class="actions">
-          ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
+          ${bookingLink('Build My Creative System', 'button primary')}
           ${link('#campaign-system', 'See It in Action', 'text-link')}
         </div>
       </div>
@@ -345,7 +345,7 @@ export function home() {
   </div></section>
   <section class="wrap-cta"><div class="container end-cta">
     <h2>What would you like to automate first?</h2>
-    ${link('/contact/#enquiry', 'Build My Creative System', 'button primary')}
+    ${bookingLink('Build My Creative System', 'button primary')}
   </div></section>
   <script src="/assets/creative-workflow.js?v=production-proof" defer></script>`;
 }

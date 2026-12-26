@@ -1,3 +1,4 @@
+import { bookingUrl, packageBookingUrls } from './booking.mjs';
 import { markets } from './catalog.mjs';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -8,8 +9,11 @@ export const formatList = (items, tag = 'ul') =>
 export const icon = (value = '↗') => value === '↗'
   ? '<span class="icon arrow-icon" aria-hidden="true"></span>'
   : `<span class="icon" aria-hidden="true">${esc(value)}</span>`;
-export const link = (href, label, className = 'text-link', glyph = '↗') =>
-  `<a class="${className}" href="${esc(href)}">${esc(label)}${icon(glyph)}</a>`;
+export const link = (href, label, className = 'text-link', glyph = '↗', newTab = false) =>
+  `<a class="${className}" href="${esc(href)}"${newTab ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}${icon(glyph)}</a>`;
+
+export const bookingLink = (label, className, packageId) =>
+  link(packageId === undefined ? bookingUrl : packageBookingUrls[packageId], label, className, '↗', true);
 
 const countries = ['South Africa', 'United Kingdom', 'United States'];
 const country = (name) => ({ '@type': 'Country', name });
@@ -25,17 +29,17 @@ const navItems = [
 export function chromeStart(page) {
   const links = navItems.map(([url, label]) =>
     `<a href="${url}"${page.path.startsWith(url) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
-  const enquiry = link('/contact/#enquiry', 'Build My Creative System', 'button outline');
+  const bookCall = bookingLink('Build My Creative System', 'button outline');
   return `
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Timra home"><img src="/assets/timra-lockup.webp" width="134" height="32" alt="Timra"></a>
         <nav aria-label="Main navigation">${links}</nav>
-        ${enquiry}
+        ${bookCall}
         <details class="mobile-menu">
           <summary class="button outline"><span aria-hidden="true">&#9776;</span>Menu</summary>
-          <nav aria-label="Main navigation">${links}${enquiry}</nav>
+          <nav aria-label="Main navigation">${links}${bookCall}</nav>
         </details>
       </div>
     </header>
@@ -178,9 +182,9 @@ export function intro(page, label = '') {
     ${page.heroLink ?? ''}</div></header>`;
 }
 
-export function endCta(heading = 'What would you like to automate?', href = '/contact/#custom-enquiry', label = 'Discuss your workflow') {
+export function endCta(heading = 'What would you like to automate?', href = bookingUrl, label = 'Discuss your workflow') {
   return `<section class="wrap-cta"><div class="container"><div class="end-cta">
     <h2>${esc(heading)}</h2>
-    ${link(href, label, 'button primary')}
+    ${href === bookingUrl ? bookingLink(label, 'button primary') : link(href, label, 'button primary')}
   </div></div></section>`;
 }
