@@ -317,7 +317,7 @@ export function home() {
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">We build custom AI agents, tools and workflows that help your marketing agency automate content production.</p>
+        <p class="lede">We build AI content production systems for marketing agencies. Turn a client brief into Reels, carousels and ad variations your editors can review and finish.</p>
         <div class="actions">
           ${bookingLink('Build My Creative System', 'button primary')}
           ${link('#campaign-system', 'See It in Action', 'text-link')}

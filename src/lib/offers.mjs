@@ -108,7 +108,7 @@ export const offerPages = [
         <p>Each draft gets a clear hook, message and next step. Your editor checks the brand fit, pacing, cuts and captions before launch.</p>`)}
       ${productionResponsibilities()}
       ${section(`<h2>How we test your workflow</h2><p>We agree what counts as finished, then track editor time, revisions and costs on a real brief.</p>
-        <div class="actions">${link('/method/', 'Read the test method')}${link('/scoreboard/', 'Visit the Scoreboard')}</div>`)}
+        <div class="actions">${link('/method/', 'Read the test method')}${link('/services/creative-automation/', 'See how Timra builds an agency workflow')}${link('/insights/automate-paid-social-ad-variations/', 'Read the paid social ad variation workflow')}</div>`)}
       ${endCta('Scale your content. Give your editors room to do their best work.', '/pricing/', 'Compare packages')}
       <script src="/assets/creative-workflow.js?v=production-proof" defer></script>`,
   },

@@ -13,6 +13,7 @@ const capabilities = [
     summary: 'Specialists for reporting, research, content and follow-up.',
     sections: [
       ['What an agent can help with', 'An agent can summarise reports, draft support replies or turn a brief into an onboarding checklist.'],
+      ['Example: agents for marketing agencies', 'A research agent can sort buyer objections from approved inputs. A creative agent uses those objections to draft ad angles, and an editor decides what goes into production.'],
       ['How we configure it', 'We agree the job, tool access and review rules, then test it before handover.'],
       ['How many agents make sense', 'Start with one role or connect agents that pass work between teams.'],
       ['Where people stay in control', 'You approve access and review rules. Sensitive work requires the right permissions, privacy controls and qualified review.'],
@@ -82,6 +83,7 @@ export const capabilityPages = capabilities.map(({ symbol, summary, label, secti
     <div class="prose">${sections.map(([title, detail]) => `<h2>${esc(title)}</h2><p>${esc(detail)}</p>`).join('')}</div>
     <aside class="side-panel"><p class="eyebrow"><i></i>Related services</p><h2>Explore the full build</h2>
     ${capabilities.filter((item) => item.path !== page.path).map((item) => `<p>${link(item.path, item.label)}</p>`).join('')}
+    <p>${link('/services/creative-automation/', 'Explore creative automation for agencies')}</p>
     ${link('/method/', 'See how Timra tests a build')}</aside>
     </div></section>
     ${page.path === '/services/ai-workflow-automation/' ? `<section class="section"><div class="container prose"><h2>Common workflows</h2>

@@ -95,6 +95,16 @@ export function htmlHead(page, settings) {
     },
   ];
   const webPage = graph[2];
+  if (page.path === '/about/') {
+    webPage.mainEntity = { '@id': canonical + '#henk-oelofse' };
+    graph[0].founder = webPage.mainEntity;
+    graph.push({
+      '@type': 'Person', ...webPage.mainEntity, name: 'Henk Oelofse', url: canonical,
+      jobTitle: 'Founder and paid social video editor', worksFor: { '@id': org },
+      image: absolute('/assets/henk-oelofse-480.webp'),
+      sameAs: ['https://www.linkedin.com/in/henk-oelofse-734858163/'],
+    });
+  }
   if (page.crumbs) {
     webPage.breadcrumb = { '@id': canonical + '#breadcrumbs' };
     graph.push({

@@ -1,0 +1,39 @@
+{
+  "slug": "automate-paid-social-ad-variations",
+  "title": "How to automate paid social ad variations from one brief",
+  "description": "Build a paid social workflow that turns one client brief into distinct ad angles, editor-ready drafts and a clearer creative test.",
+  "category": "Paid social workflows",
+  "date": "2026-12-27",
+  "summary": "Use one client brief to plan ad variations around different buyer objections. Automate the draft work and give your editor a clear approval step.",
+  "sections": [
+    {
+      "title": "Give the system one brief it can work from",
+      "body": [
+        "Include the audience, the offer, the desired action, approved claims, the brand rules and the footage or design assets you can use. Ask the research agent to pull possible objections from approved client notes, customer feedback or campaign learnings. Ask it to flag where an objection is still a guess.",
+        "For an agency selling an AI production system, a buyer might think their team can do it themselves, expect setup to take too long, or doubt it will work with their clients. These are example hypotheses to validate."
+      ]
+    },
+    {
+      "title": "Build one ad angle for each objection",
+      "body": [
+        "Keep the offer, audience and next step consistent for a first test. Give each variation its own hook and supporting example. Show the manual workload for the first objection, a sample onboarding process for the second, and a relevant workflow example for the third.",
+        "Have the creative agent draft a short script, a shot list and a suggested opening frame for each angle. Label each draft by the objection so your team can trace the result back to the brief."
+      ]
+    },
+    {
+      "title": "Hand drafts to an editor for review",
+      "body": [
+        "Review the brief and drafts in the agreed ChatGPT Codex or Claude Code workspace. Move approved scripts, captions and assets into CapCut for video or Canva for design, with editable project handoff where the setup supports it.",
+        "The editor checks the opening frame, claim accuracy, pacing, caption readability and brand fit. The campaign owner approves the final files and assigns the test budget."
+      ]
+    },
+    {
+      "title": "Measure production and campaign performance separately",
+      "body": [
+        "Record editor time, revisions and how many drafts pass review. Use the same definition of finished when comparing manual and automated production.",
+        "When ads go live, use the campaign’s agreed goal and a comparable test setup. Record the result by objection and note any change in audience, format or spend that could affect the comparison."
+      ]
+    }
+  ],
+  "service": "creative-automation"
+}

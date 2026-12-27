@@ -11,6 +11,8 @@ const serviceCrumb = [['Services', '/services/']];
 const insightCrumb = [['Insights', '/insights/']];
 const marketCrumb = [['Markets', '/markets/']];
 const sprintPath = '/services/workflow-fix-sprint/';
+const creativePath = '/services/creative-automation/';
+const adVariationsGuide = articlePath('automate-paid-social-ad-variations');
 
 function prose(content, className = '') {
   return `<section class="section ${className}"><div class="container"><div class="prose">${content}</div></div></section>`;
@@ -40,6 +42,7 @@ function marketDetail(page, market) {
       <p class="price mono">${esc(workflowSprintPrice)}</p><p>One workflow, tested and documented, with a recorded handover. We agree on software costs upfront.</p>
       ${link(sprintPath, 'See what’s included')}</aside>
     </div></section>
+    ${prose(`<h2>Content production for marketing agencies</h2><p>Build a workflow around your client briefs, brand rules and editor approvals. Timra works with remote teams across South Africa, the UK and the US.</p>${link(creativePath, 'Explore creative automation for agencies')}`)}
     ${prose(`<h2>Explore a custom build</h2><p>We build custom agents, tools and workflows for remote teams.</p>${link('/services/', 'Explore our AI services')}`)}
     ${prose(`<h2>Start with a common workflow</h2><p>${esc(market.service.description)}</p>${link(servicePath(market.service.slug), market.service.short)}`)}
     ${endCta()}`;
@@ -50,16 +53,16 @@ function articleDetail(page, article) {
   return `${intro(page, article.category)}
     <article>${prose(`<p class="byline mono">Timra <span>·</span> <time datetime="${article.date}">${date}</time></p>
       ${article.sections.map((section) => `<h2>${esc(section.title)}</h2>${paragraphs(section.body)}`).join('')}
-      <div class="article-next"><h2>Put it into practice</h2>${link(servicePath(article.service), 'Explore the related service')}
+      <div class="article-next"><h2>Put it into practice</h2>${link(servicePath(article.service), article.service === 'creative-automation' ? 'Explore content production automation' : 'Explore the related service')}
       ${link('/resources/owner-hours-audit/', 'Run the Owner Hours Audit')}</div>`)}</article>`;
 }
 
 const fixed = [
   pricingPage,
   {
-    path: '/services/creative-automation/', title: 'Content Production Automation for Agencies',
+    path: creativePath, title: 'AI Content Production Automation for Agencies',
     heading: 'Creative automation for marketing agencies',
-    description: 'Automate video edits, Reels, carousels, Stories and paid social ads from one brief. Your editors stay in charge of approval.',
+    description: 'Timra builds AI content production workflows for marketing agencies. Turn one brief into Reels, carousels and paid social ad drafts your editors can review.',
     intro: 'Turn client briefs and raw footage into drafts your editors can approve. Timra builds the system around your team and your clients’ brands.',
     service: true, crumbs: serviceCrumb, crumbLabel: 'Creative Automation',
     heroLink: bookingLink('Build My Creative System', 'button primary'),
@@ -68,6 +71,10 @@ const fixed = [
         <p>We set up custom AI agents and reusable skills in the agreed ChatGPT Codex or Claude Code workspace. They use your brand rules and ad research to prepare Reels, carousels, Stories and paid ads.</p>
         <p>We test the workflow on a real brief, train your team and hand over instructions. Your team can get editable CapCut or Canva projects and a scheduling handoff where the agreed tools support them.</p>
         <div class="actions">${link('/results/', 'See Timra’s production results')}${link('/pricing/#packages', 'Compare setup times and scope')}</div>`)}
+      ${prose(`<h2>Turn one brief into ads worth testing</h2>
+        <p>Start with the audience, the offer and a reason someone hesitates to buy. Your agents can use those inputs to draft different hooks, scripts and visual directions for the same offer. Your editor chooses which angles to produce and checks each draft against the client’s brand.</p>
+        <p>For example, one ad can show the time a buyer spends doing the work themselves. Another can show how setup works. The team can then compare how each message performs after launch.</p>
+        ${link(adVariationsGuide, 'Read the paid social ad variation workflow')}`)}
       ${productionResponsibilities()}
       ${prose(`<h2>Questions agencies ask</h2>${questionList([
         ['Where does the system run?', 'We agree the setup based on your tools, plan and permissions. It can run in a supported ChatGPT or Claude workspace, or through a connected app.'],
@@ -79,7 +86,7 @@ const fixed = [
   },
   {
     path: '/', title: 'AI Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
-    description: 'Timra builds custom AI agents and workflows for marketing agencies. Turn briefs and raw footage into ready-to-publish content.',
+    description: 'Timra builds custom AI agents for marketing agencies. Turn client briefs and raw footage into Reels, carousels and ad variations your editors can approve.',
     motionStyles: true, render: home,
   },
   {
@@ -146,9 +153,9 @@ const fixed = [
     render: (p) => `${intro(p, 'Markets')}<section class="section"><div class="container"><h2 class="sr-only">Markets</h2>${marketLinks()}</div></section>${endCta()}`,
   },
   {
-    path: '/insights/', title: 'AI Automation Guides for Small Businesses', heading: 'Timra Insights',
-    description: 'Practical small-business guides on automating lead follow-up, invoice reminders and choosing what to automate first.',
-    intro: 'Simple ways to spend less time on repeat admin.',
+    path: '/insights/', title: 'AI Automation Guides for Agencies and Small Businesses', heading: 'Timra Insights',
+    description: 'Learn how to plan paid social ad variations, automate lead follow-up and invoice reminders, and choose a workflow to automate first.',
+    intro: 'Practical workflows for agency creative production and recurring business tasks.',
     render: (p) => `${intro(p, 'Guides')}<section class="section"><div class="container"><h2 class="sr-only">Latest guides</h2>${articleCards()}</div></section>`,
   },
   {

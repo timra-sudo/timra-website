@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { loadEnvFile } from 'node:process';
 import { gzipSync } from 'node:zlib';
 import { routes, notFound } from '../src/lib/pages.mjs';
-import { articles, services } from '../src/lib/catalog.mjs';
+import { articles, servicePath } from '../src/lib/catalog.mjs';
 import { getSettings } from '../src/lib/config.mjs';
 
 if (existsSync('.env')) loadEnvFile('.env');
@@ -28,7 +28,7 @@ for (const article of articles) {
   assert.match(article.date, /^\d{4}-\d{2}-\d{2}$/);
   assert(!Number.isNaN(Date.parse(article.date)), article.date);
   assert(article.sections.length > 0, article.title);
-  assert(services.some(({ slug }) => slug === article.service), article.service);
+  assert(routes.some((page) => page.path === servicePath(article.service) && page.service), article.service);
 }
 for (const page of [...routes, notFound]) {
   const html = await read(routeFile(page.path));
