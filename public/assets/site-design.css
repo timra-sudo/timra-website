@@ -60,7 +60,8 @@ main[data-route="/"] .hero-grid {
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   gap: clamp(25px, 4.5vw, 65px);
 }
-main[data-route="/"] .hero h1 { font-size: clamp(50px, 6vw, 90px); line-height: .96; letter-spacing: -.074em; }
+main[data-route="/"] .hero h1 { font-size: clamp(48px, 5.2vw, 82px); line-height: .96; letter-spacing: -.074em; }
+main[data-route="/"] .hero h1 em { white-space: nowrap; }
 main[data-route="/"] .hero .lede { margin-block: 19px 22px; }
 .home-feature { margin: 0; min-width: 0; border: 1px solid #434c41; border-radius: 8px; background: #1b2220; box-shadow: 0 16px 48px #0004; }
 .home-feature-media { position: relative; overflow: hidden; border-radius: 7px 7px 0 0; background: var(--canvas); }
@@ -136,7 +137,7 @@ main[data-route="/contact/"] .interior-hero { padding-bottom: 20px; }
 main[data-route="/contact/"] .interior-hero :is(.eyebrow, .lede) { color: var(--paper-muted); }
 main[data-route="/contact/"] section#enquiry { padding-top: 20px; }
 main[data-route="/contact/"] .detail-grid {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .82fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.28fr);
   gap: clamp(24px, 6vw, 82px);
   align-items: start;
 }

@@ -200,7 +200,11 @@ function contact(page, settings) {
   const emailHref = settings.email ? 'mailto:' + settings.email : '';
   return `${intro(page, 'Project enquiry')}
     <section class="section" id="enquiry"><div class="container detail-grid">
-      <div class="prose" id="custom-enquiry"><h2>Send a short project brief</h2>
+      <aside class="side-panel contact-call"><h2>Talk through your workflow.</h2>
+      <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
+      ${bookingLink('Book a 30-minute call', 'button primary')}
+      </aside>
+      ${settings.directEnquiry || emailHref ? `<div class="prose" id="custom-enquiry"><h2>Send a short project brief</h2>
         ${settings.directEnquiry ? `
         <form class="brief" id="brief-form" method="post" action="/api/enquiry">
           <input type="hidden" name="projectType">
@@ -217,11 +221,7 @@ function contact(page, settings) {
         </form>` : `
         <p>Tell us what your team repeats and which tools you use.</p>
         ${emailHref ? link(emailHref, 'Email Timra', 'button primary') : ''}`}
-      </div>
-      <aside class="side-panel contact-call"><h2>Talk through your workflow.</h2>
-      <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
-      ${bookingLink('Book a 30-minute call', 'button primary')}
-      </aside>
+      </div>` : '<div id="custom-enquiry" hidden></div>'}
     </div></section>
     ${settings.directEnquiry ? `<script src="/assets/creative-enquiry.js?v=short-form" data-enquiry-options="${esc(JSON.stringify(enquiryOptions))}" defer></script>` : ''}`;
 }
