@@ -116,11 +116,9 @@ const fixed = [
     description: 'See how Timra measures manual work, tests workflow exceptions, records costs and makes pass or fail decisions for small-business automation.',
     intro: 'We start with one job and agree what counts as a pass.',
     render: (p) => `${intro(p, 'Our method')}${prose(`
-      <ol class="method-sequence">
-        <li><h2>Set the baseline</h2><p>Agree what finished looks like. Time the manual task and record how often it runs.</p></li>
-        <li><h2>Test the same task with automation</h2><p>Use comparable inputs. Include setup, review, fixes and what happens when a tool fails.</p></li>
-        <li><h2>Record the result</h2><p>Show the sample size, time, cost and failures. A critical failure overrides the score.</p></li>
-      </ol>
+      <h2>Set the baseline</h2><p>Record the task, inputs, volume and expected result. Track hands-on time and total time separately.</p>
+      <h2>Test the same task with automation</h2><p>Use comparable examples. Track setup, cost, reviews, fixes and failures. Check what happens if a tool goes down.</p>
+      <h2>Publish what happened</h2><p>A test receipt records the date, task, plan, sample size, time, cost and failures. Critical failures override the score.</p>
       <h2>How the Timra Score works</h2><p>Divide estimated monthly owner hands-on hours saved by verified monthly cost in US dollars. A score of 1.0 or greater is a pass when acceptance checks pass. From 0.5 to under 1.0 is borderline. Below 0.5 or a broken workflow fails.</p>
       <p>We publish the original currency and any conversion basis. We omit the score for zero-cost tests or when the inputs can’t be verified.</p>
       ${link('/scoreboard/', 'View the Timra Scoreboard')}`)}${endCta()}`,
@@ -129,24 +127,20 @@ const fixed = [
     path: '/about/', title: 'About Timra', heading: 'AI systems built for real work.',
     description: 'Meet Henk Oelofse, a paid social video editor and the founder of Timra, which builds AI agents and creative production workflows for marketing agencies.',
     intro: 'We build and test AI systems that give agencies more time for creative work.',
-    render: (p) => `<header class="section founder-opening" aria-labelledby="founder-title">
-      <div class="container founder-opening-grid">
-        <div>
-          <p class="eyebrow">About Timra</p>
-          <h1 id="founder-title">${esc(p.heading)}</h1>
-          <p class="lede">I’m Henk Oelofse, Timra’s founder and a paid-social video editor. I build the workflows I wanted when a client brief landed and an edit was due.</p>
-          <div class="actions">${link('/results/', 'See our production work')}${link('https://www.linkedin.com/in/henk-oelofse-734858163/', 'Connect on LinkedIn')}</div>
-        </div>
-        <figure class="founder-opening-image">
-          <img src="/assets/henk-oelofse-480.webp" srcset="/assets/henk-oelofse-480.webp 480w, /assets/henk-oelofse-880.webp 880w"
-            sizes="(max-width: 720px) calc(100vw - 44px), 430px" width="480" height="480" decoding="async" alt="Henk Oelofse, founder of Timra">
-          <figcaption>Henk Oelofse, founder and paid-social editor</figcaption>
-        </figure>
+    render: (p) => `${intro(p, 'About Timra')}<section class="section content-proof" aria-labelledby="founder-title"><div class="container detail-grid">
+      <div class="prose">
+      <h2 id="founder-title">Meet Henk Oelofse</h2>
+      <p><strong>Timra founder and paid social video editor</strong></p>
+      <p>Henk works inside a marketing agency and knows the pressure of turning raw footage into high-quality ads at scale. He built Timra to solve the production problems he faces in his own work, from getting to a first cut faster to preparing creative variations for review.</p>
+      ${link('https://www.linkedin.com/in/henk-oelofse-734858163/', 'Connect with Henk on LinkedIn')}
       </div>
-    </header>
-    ${prose(`<h2>Built around real client work</h2><p>Timra builds AI systems that help agency teams prepare drafts, review edits and hand off work with fewer repeat steps.</p>
-      <h2>How we work with your team</h2><p>We test the workflow on a real brief, agree what a good output looks like and show your team how to run it.</p>
-      <div class="actions">${link('/method/', 'Read our testing method')}${link('/services/', 'Explore Timra’s services')}</div>`)}
+      <figure class="about-visual"><img src="/assets/henk-oelofse-480.webp"
+        srcset="/assets/henk-oelofse-480.webp 480w, /assets/henk-oelofse-880.webp 880w"
+        sizes="(max-width: 780px) calc(100vw - 44px), (max-width: 1040px) calc((100vw - 100px) * .378), (max-width: 1336px) calc((100vw - 161px) * .378), 444px"
+        width="480" height="480" decoding="async" alt="Henk Oelofse, founder of Timra"></figure>
+    </div></section>
+    ${prose(`<h2>Why Timra exists</h2><p>We help agencies take a brief through creative production with fewer manual handoffs. We also build custom systems for recurring work in other businesses.</p>
+      <h2>How we work</h2><p>We measure the job, test real examples and agree who reviews the work. Your team gets clear handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}`)}
     ${endCta()}`,
   },
   {
@@ -200,11 +194,7 @@ function contact(page, settings) {
   const emailHref = settings.email ? 'mailto:' + settings.email : '';
   return `${intro(page, 'Project enquiry')}
     <section class="section" id="enquiry"><div class="container detail-grid">
-      <aside class="side-panel contact-call"><h2>Talk through your workflow.</h2>
-      <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
-      ${bookingLink('Book a 30-minute call', 'button primary')}
-      </aside>
-      ${settings.directEnquiry || emailHref ? `<div class="prose" id="custom-enquiry"><h2>Send a short project brief</h2>
+      <div class="prose" id="custom-enquiry"><h2>Tell us what you want to automate</h2>
         ${settings.directEnquiry ? `
         <form class="brief" id="brief-form" method="post" action="/api/enquiry">
           <input type="hidden" name="projectType">
@@ -219,9 +209,13 @@ function contact(page, settings) {
           <p class="small" id="brief-feedback" role="status"></p>
           <p class="small">${link('/privacy/', 'How we handle your details')}</p>
         </form>` : `
-        <p>Tell us what your team repeats and which tools you use.</p>
+        <p>Email us a sentence or two about your project.</p>
         ${emailHref ? link(emailHref, 'Email Timra', 'button primary') : ''}`}
-      </div>` : '<div id="custom-enquiry" hidden></div>'}
+      </div>
+      <aside class="side-panel"><h2>Prefer to talk?</h2>
+      <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
+      ${bookingLink('Book a Strategy Call', 'button outline')}
+      </aside>
     </div></section>
     ${settings.directEnquiry ? `<script src="/assets/creative-enquiry.js?v=short-form" data-enquiry-options="${esc(JSON.stringify(enquiryOptions))}" defer></script>` : ''}`;
 }

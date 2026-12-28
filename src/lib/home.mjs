@@ -156,17 +156,31 @@ function agentLabel(id, compact = false) {
 }
 
 function campaignPreview() {
-  return `<figure class="home-feature" aria-labelledby="home-feature-title">
-    <div class="home-feature-media">
-      <img src="/assets/forma-editable-campaign-capcut-canva-640.webp"
-        srcset="/assets/forma-editable-campaign-capcut-canva-640.webp 640w, /assets/forma-editable-campaign-capcut-canva-1280.webp 1280w"
-        sizes="(max-width: 780px) calc(100vw - 44px), (max-width: 1100px) 46vw, 620px"
-        width="640" height="362" alt="Illustrative FORMA campaign with editable CapCut and Canva projects" decoding="async" fetchpriority="high">
-    </div>
-    <figcaption class="home-feature-caption">
-      <div><p class="mono">FORMA campaign concept</p><strong id="home-feature-title">From one brief to editable assets.</strong></div>
-      ${link('#campaign-system', 'Explore the workflow')}
-    </figcaption>
+  const reel = 'https://www.instagram.com/reel/DdugWnRRzFr/';
+  const carousel = 'https://hauteliving.com/wp-content/uploads/2026/01/2026_HauteLiving_MediaKit1.pdf#page=34';
+  const ad = 'https://trycrush.ai/ad-library/ad/1485929809597061';
+  return `<figure class="creative-preview" aria-labelledby="creative-preview-label" data-campaign-flow>
+    <figcaption id="creative-preview-label" class="campaign-source"><span class="campaign-signal" aria-hidden="true"></span> Client brief + raw footage</figcaption>
+    <div class="campaign-connector" aria-hidden="true"></div>
+    <ol class="campaign-agents" aria-label="Agents in the creative workflow">
+      ${['atlas', 'nova', 'pixel'].map(id => `<li>${agentLabel(id, true)}<span class="campaign-activity" aria-hidden="true"></span></li>`).join('')}
+    </ol>
+    <div class="campaign-connector" aria-hidden="true"></div>
+    <ul class="campaign-outputs" aria-label="Public examples of finished content formats">
+      <li><a href="${reel}">
+        <span class="campaign-example-media phone-preview"><img src="/assets/timra-example-reel.webp" width="180" height="320" alt="Sarah Snow holding a hand-lettered sign in a vertical storytelling Reel" decoding="async"><i aria-hidden="true">▶</i></span>
+        <strong>Reel</strong><small>Sarah Snow</small>
+      </a></li>
+      <li><a href="${carousel}">
+        <span class="campaign-example-media carousel-preview"><img decoding="async" loading="lazy" src="/assets/timra-example-carousel-back.webp" width="176" height="220" alt=""><img src="/assets/timra-example-carousel.webp" width="176" height="220" alt="Haute Living’s editorial fashion carousel" decoding="async"></span>
+        <strong>Carousel</strong><small>Haute Living</small>
+      </a></li>
+      <li><a href="${ad}">
+        <span class="campaign-example-media ad-preview"><img src="/assets/timra-example-ad.webp" width="220" height="275" alt="Canva’s published social ad creative" decoding="async"></span>
+        <strong>Paid ad</strong><small>Canva</small>
+      </a></li>
+    </ul>
+    
   </figure>`;
 }
 
@@ -275,25 +289,46 @@ const creativeFaq = [
   ['Can it help with comments?', 'On supported channels, we can sort comments and draft replies for your team to review.'],
 ];
 
+function benefitMarquee() {
+  const phrases = [
+    'Produce more content.',
+    'Test more campaigns.',
+    'Create faster.',
+    'Stay on brand.',
+    'Reduce production costs.',
+    'Improve campaign performance.',
+    'Increase profitability.',
+    'Scale without growing your team.',
+  ];
+  const copy = `<div class="benefit-marquee-copy">${phrases.map(phrase =>
+    `<span class="benefit-marquee-item">${esc(phrase)}</span>`).join('')}</div>`;
+
+  return `<div class="benefit-marquee">
+    <p class="sr-only">${esc(phrases.join(' '))}</p>
+    <div class="benefit-marquee-track" aria-hidden="true">${copy}${copy}</div>
+  </div>`;
+}
+
 export function home() {
   return `
   <section class="hero creative-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
-        <h1>Your business.<br> Your own <em>AI team.</em></h1>
-        <p class="lede">Give your agency a repeatable way to turn one client brief into Reels, carousels and ad variations your editors can finish.</p>
+        <h1>Your business.<br>Your own <em>AI team.</em></h1>
+        <p class="lede">We build AI content production systems for marketing agencies. Turn a client brief into Reels, carousels and ad variations your editors can review and finish.</p>
         <div class="actions">
           ${bookingLink('Build My Creative System', 'button primary')}
-          ${link('/results/#production-sample-title', 'See a finished Reel')}
+          ${link('#campaign-system', 'See It in Action', 'text-link')}
         </div>
       </div>
       ${campaignPreview()}
     </div>
   </section>
+  ${benefitMarquee()}
   ${productionBenchmark(true)}
-  ${contentSystemProof()}
   ${campaignSystemProof()}
+  ${contentSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
   <section class="section" id="capabilities"><div class="container split-section">
@@ -307,7 +342,7 @@ export function home() {
     <div class="faq">${creativeFaq.map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div>
   </div></section>
   <section class="wrap-cta"><div class="container end-cta">
-    <h2>Bring us one client brief.</h2>
+    <h2>What would you like to automate first?</h2>
     ${bookingLink('Build My Creative System', 'button primary')}
   </div></section>
   <script src="/assets/creative-workflow.js?v=production-proof" defer></script>`;

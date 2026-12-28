@@ -63,7 +63,7 @@ export const offerPages = [
   {
     path: '/learn/', title: 'Practical AI Automation Guides', heading: 'Timra Learn',
     description: 'Explore practical AI guides for building reusable workflows, including Timra’s AI Video Editing Guide for ChatGPT Codex, Claude Code and CapCut.',
-    intro: 'Build an AI editing workflow, or start with a free guide to your first automation.',
+    intro: 'Practical guides you can use on your own projects.',
     render: (page) => `${intro(page)}
       <section class="section"><div class="container detail-grid">
         <div class="prose">
@@ -95,8 +95,8 @@ export const offerPages = [
         <div class="prose">
           <p class="eyebrow"><i></i>Finished Timra work</p>
           <h2 id="production-sample-title">From a short brief to a finished Reel.</h2>
-          <p>See the brief that shaped this Timra Reel and the CapCut timeline used to finish it.</p>
-          ${link('/#campaign-system', 'See the FORMA concept workflow')}
+          <p>This Timra Reel shows a real ChatGPT brief and the CapCut edit it helped shape.</p>
+          ${link('/#campaign-system', 'Explore the illustrative FORMA campaign')}
         </div>
         <figure>
           <img src="/assets/timra-chatgpt-capcut-reel-edit.webp" width="432" height="768" loading="lazy" decoding="async" alt="Frame from Timra’s finished Reel showing the CapCut editing timeline with captions">

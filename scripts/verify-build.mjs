@@ -36,7 +36,7 @@ for (const page of [...routes, notFound]) {
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html lang="en"/i);
   assert.equal([...html.matchAll(/<h1(?:\s|>)/gi)].length, 1, page.path);
-  assert.match(html, /<main id="main" data-route="[^"]+">/i, page.path);
+  assert.match(html, /<main id="main">/i, page.path);
   assert.match(html, /<meta name="viewport"/i, page.path);
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
   const description = html.match(desc)?.[1];

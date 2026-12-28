@@ -44,7 +44,7 @@ export function chromeStart(page) {
       </div>
     </header>
     <script src="/assets/site-menu.js" defer></script>
-    <main id="main" data-route="${esc(page.path)}">`;
+    <main id="main">`;
 }
 
 export function chromeEnd() {
@@ -175,7 +175,6 @@ export function htmlHead(page, settings) {
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
     ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}
-    <link rel="stylesheet" href="/assets/site-design.css">
     <link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
     ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
   `;

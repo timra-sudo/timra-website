@@ -103,12 +103,12 @@ export function packagesSection() {
 export const pricingPage = {
   path: '/pricing/',
   title: 'AI Assistant & Creative Automation Pricing',
-  heading: 'Choose the right AI build.',
+  heading: 'Start with one assistant. Scale to a complete AI system.',
   description: 'Compare Timra’s custom AI assistants, workflow sprints and creative production systems for marketing agencies.',
-  intro: 'Compare an assistant, a workflow sprint and full creative production systems.',
+  intro: 'Start with one task or get a complete system for your agency.',
   crumbs: [], crumbLabel: 'Pricing', motionStyles: true,
   heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore Packages', 'button primary')}${bookingLink('Discuss Your Project', 'text-link')}</div>`,
-  render: (page) => `${intro(page)}
+  render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
       <div class="section-head"><h2 id="packages-title">Implementation packages</h2><p>Prices are in US dollars. Setup estimates start once we have your brief, assets and access. We confirm dates, required plans and separate software costs in your quote.</p></div>
       ${packageCards(false)}
