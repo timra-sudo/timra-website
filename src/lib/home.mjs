@@ -1,6 +1,5 @@
 import { services, markets, articles, servicePath, marketPath, articlePath } from './catalog.mjs';
 import { bookingLink, esc, icon, link } from './html.mjs';
-import { packagesSection } from './conversion.mjs';
 import { productionBenchmark } from './production-results.mjs';
 import { contentSystemProof } from './proof.mjs';
 import { campaignSystemProof } from './campaign-proof.mjs';
@@ -332,7 +331,6 @@ export function home() {
   ${contentSystemProof()}
   ${creativeWorkflow()}
   ${clientWorkspace()}
-  ${packagesSection()}
   <section class="section" id="capabilities"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
       <p class="lede">Get a custom AI assistant or automate reports, spreadsheets and follow-ups.</p>

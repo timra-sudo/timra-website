@@ -23,7 +23,7 @@ const socialCards = {
 };
 
 const navItems = [
-  ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'], ['/about/', 'About'],
+  ['/services/', 'Services'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'], ['/about/', 'About'],
 ];
 
 export function chromeStart(page) {
@@ -171,6 +171,7 @@ export function htmlHead(page, settings) {
       <meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
     <link rel="icon" href="/assets/timra-favicon.png" type="image/png">
     <link rel="stylesheet" href="/site.css">
+    ${['/services/', '/services/paid-social-ads-automation/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/service-catalog.css">' : ''}
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
     ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}

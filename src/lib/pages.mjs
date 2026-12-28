@@ -1,11 +1,12 @@
 import { articles, services, markets, articlePath, marketPath, servicePath, workflowSprintPrice } from './catalog.mjs';
 import { bookingLink, esc, link, intro, endCta, paragraphs, formatList } from './html.mjs';
-import { home, serviceCards, marketLinks, articleCards } from './home.mjs';
+import { home, marketLinks, articleCards } from './home.mjs';
 import { pricingPage } from './conversion.mjs';
 import { enquiryOptions } from './enquiry-options.mjs';
 import { productionResponsibilities } from './production-results.mjs';
 import { offerPages } from './offers.mjs';
-import { capabilityCards, capabilityPages } from './positioning.mjs';
+import { capabilityPages } from './positioning.mjs';
+import { servicesPage, paidSocialPage } from './service-catalog.mjs';
 
 const serviceCrumb = [['Services', '/services/']];
 const insightCrumb = [['Insights', '/insights/']];
@@ -89,13 +90,8 @@ const fixed = [
     description: 'Timra builds custom AI agents for marketing agencies. Turn client briefs and raw footage into Reels, carousels and ad variations your editors can approve.',
     motionStyles: true, render: home,
   },
-  {
-    path: '/services/', title: 'Custom AI Development and Automation Services', heading: 'AI development and automation services',
-    description: 'Custom AI agents, tools and workflow automation, from one recurring job to a complete content production system.',
-    intro: 'Bring us one task or a whole workflow. We’ll help you decide what to build.',
-    render: (p) => `${intro(p, 'Services')}<section class="section"><div class="container"><div class="section-head"><h2>What we build</h2></div>${capabilityCards()}<p>${link('/services/creative-automation/', 'Explore creative automation for agencies')}</p></div></section><section class="section"><div class="container"><div class="section-head"><h2>Common workflows</h2></div>${serviceCards()}</div></section>
-      ${prose(`<h2>One workflow in seven days</h2><p>The 7-Day Workflow Fix Sprint covers one fixed-scope build, testing and handover.</p>${link(sprintPath, 'Explore the sprint', 'button primary')}`)}${endCta()}`,
-  },
+  servicesPage,
+  paidSocialPage,
   {
     path: sprintPath, title: '7-Day Workflow Fix Sprint', heading: '7-Day Workflow Fix Sprint',
     description: 'Get one small-business workflow built, tested and documented in seven days. Fixed scope with local pricing for South Africa, the UK and the US.',
