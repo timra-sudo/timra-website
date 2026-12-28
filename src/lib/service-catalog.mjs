@@ -9,8 +9,9 @@ const services = [
   {
     id: 'capcut-workflow', title: 'CapCut Workflow Automation',
     benefit: 'Move from raw footage to a first cut your editor can open and refine.',
-    evidence: 'Timra work • Reel and edit timeline',
-    image: ['/assets/timra-chatgpt-capcut-reel-edit.webp', 432, 768, 'Frame from Timra’s finished Reel with captions and the CapCut timeline'],
+    outcome: 'A pilot edit your team can open in CapCut Desktop, where compatible.',
+    evidence: 'Concept • first-cut review',
+    image: ['/assets/timra-first-cut-review-640.webp', 640, 360, 'Illustrative first-cut review workspace showing a short-form draft and timeline'],
     path: '/results/#production-sample-title', action: 'View Reel example',
     details: 'Start with idea-to-script or scope a pilot edit with linked media, an MP4 and an editable CapCut Desktop project. Timra checks compatibility before setup.',
     fiverr: 'build-your-social-media-content-automation-system-with-capcut',
@@ -18,6 +19,7 @@ const services = [
   {
     id: 'content-production', title: 'AI Content Production System',
     benefit: 'Turn one brief into brand-ready Reels, carousels and ad drafts.',
+    outcome: 'A reusable production workspace configured around your brand rules.',
     evidence: 'Concept • FORMA campaign',
     image: ['/assets/forma-editable-campaign-capcut-canva-640.webp', 640, 362, 'Illustrative FORMA campaign with editable CapCut and Canva assets'],
     path: creativePath, action: 'How it works', packageId: 'production-system',
@@ -27,6 +29,7 @@ const services = [
   {
     id: 'paid-social', title: 'Paid Social Ads Automation',
     benefit: 'Give your team more distinct ad angles to approve, test and learn from.',
+    outcome: 'A workflow for testing different buyer objections in one campaign.',
     evidence: 'Concept • creative review',
     image: ['/assets/forma-ai-campaign-creative-review.webp', 1000, 1056, 'Illustrative FORMA creative review with three ad variants'],
     path: paidSocialPath, action: 'View walkthrough',
@@ -35,6 +38,7 @@ const services = [
   {
     id: 'ai-assistants', title: 'Custom AI Assistants',
     benefit: 'Give repeat jobs to a ChatGPT or Claude assistant that follows your rules.',
+    outcome: 'An assistant configured for one recurring task or a set of related roles.',
     evidence: 'Concept • assistant workspace',
     path: '/services/custom-ai-agents/', action: 'View use cases', packageId: 'assistant-starter',
     details: 'Define one job or a set of related roles. Timra adds your instructions and approved knowledge, tests real examples and hands over a workspace your team can run.',
@@ -78,6 +82,7 @@ function card(service, featured) {
     <div class="catalog-card-copy">
       <h3 id="${heading}">${esc(service.title)}</h3>
       <p>${esc(service.benefit)}</p>
+      <p class="catalog-card-outcome">${esc(service.outcome)}</p>
       <div class="catalog-card-actions">
         ${link(service.path, service.action)}
         ${enquire(service, 'button primary')}
@@ -93,7 +98,7 @@ function card(service, featured) {
 
 export const servicesPage = {
   path: '/services/', title: 'AI Automation Services for Marketing Agencies',
-  heading: 'Give your agency room to do better work.',
+  heading: 'Turn client briefs into editable creative.',
   description: 'Explore Timra’s AI content production systems, CapCut workflows, paid social ads automation and custom assistants for marketing agencies.',
   render: (page) => `<div class="catalog-page">
     <header class="catalog-hero">
@@ -101,17 +106,17 @@ export const servicesPage = {
         <div>
           <p class="catalog-kicker">AI automation for marketing agencies</p>
           <h1>${esc(page.heading)}</h1>
-          <p class="catalog-lede">Timra builds custom AI systems for teams producing content and ads for multiple clients. Give your team a repeatable way to go from brief to editor-ready work.</p>
+          <p class="catalog-lede">Timra builds custom AI production systems for agencies that make Reels, carousels and ads. Your team briefs once, gets a head start on the creative and stays in control of the edit.</p>
           ${link('#service-catalog', 'Explore services', 'button primary', '↓')}
         </div>
-        <aside class="catalog-after" aria-labelledby="catalog-after-title">
-          <h2 id="catalog-after-title">What work looks like after handover</h2>
-          <ol>
-            <li><strong>Your team briefs once.</strong> The workflow brings the client’s rules, assets and offer into each draft.</li>
-            <li><strong>Editors start with something to work from.</strong> They refine the creative and approve it in the agreed tools.</li>
-            <li><strong>You can run it again.</strong> New briefs follow the same steps, freeing up time for feedback and creative testing.</li>
-          </ol>
-        </aside>
+        <figure class="catalog-hero-proof" aria-labelledby="catalog-proof-title">
+          <img src="/assets/timra-chatgpt-capcut-reel-edit.webp" width="432" height="768" alt="Frame from Timra’s finished Reel showing the CapCut timeline and captions" fetchpriority="high" decoding="async">
+          <figcaption>
+            <p class="catalog-kicker">From Timra’s editing work</p>
+            <h2 id="catalog-proof-title">A real Reel and its edit timeline.</h2>
+            ${link('/results/#production-sample-title', 'See the CapCut example')}
+          </figcaption>
+        </figure>
       </div>
     </header>
     <section class="catalog-products" id="service-catalog" aria-labelledby="catalog-title">
@@ -125,13 +130,23 @@ export const servicesPage = {
         </div>
       </div>
     </section>
+    <section class="catalog-handover" aria-labelledby="catalog-after-title">
+      <div class="container">
+        <h2 id="catalog-after-title">What your team gets at handover</h2>
+        <ul>
+          <li><strong>A tested workflow</strong><span>We build and review it on a real brief together.</span></li>
+          <li><strong>Files your editors can pick up</strong><span>Get editable assets in the tools agreed for your build.</span></li>
+          <li><strong>A walkthrough for the next brief</strong><span>Know what to give the system, what to check and when to approve.</span></li>
+        </ul>
+      </div>
+    </section>
     <section class="catalog-founder" aria-labelledby="catalog-founder-title">
       <div class="container catalog-founder-grid">
         <img src="/assets/henk-oelofse-480.webp" width="480" height="480" alt="Henk Oelofse, founder of Timra" loading="lazy" decoding="async">
         <div>
           <p class="catalog-kicker">Meet Timra</p>
           <h2 id="catalog-founder-title">Built by a paid-social editor.</h2>
-          <p>Timra is led by Henk Oelofse. He builds around the decisions an agency actually makes, from which buyer objection to test to what an editor needs for a clean handoff. Your team helps test the build on a real brief and learns how to run it.</p>
+          <p>Timra is led by Henk Oelofse. He builds around the decisions an agency actually makes, from which buyer objection to test to what an editor needs for a clean handoff. Timra starts with your offer, brand rules and approval process so the workflow fits the jobs your team already does.</p>
           <div class="catalog-founder-actions">${link('/about/', 'Meet Henk')}${link('/results/', 'See Timra’s production work')}</div>
         </div>
       </div>
