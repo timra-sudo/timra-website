@@ -16,7 +16,7 @@ const offers = [
     headline: 'From idea to published content.', image: 'timra-example-carousel', caption: 'Organic content production',
     build: 'We build an AI workflow that researches, writes, creates and helps manage your social content in one place.',
     steps: [
-      ['Start with your idea', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
+      ['Bring your idea or find a winning one', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
       ['Choose your content format', 'Decide what you want to create before your AI team starts writing.'],
       ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
       ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
