@@ -138,7 +138,7 @@ export const servicesPage = {
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
-    <script src="/assets/services-studio.js" defer></script>
+    <script src="/assets/services-studio.js?v=workflow-map-1" defer></script>
   </div>`,
 };
 
