@@ -1,0 +1,99 @@
+.ts{background:#111315;color:#f2f2f0;overflow:clip}
+.ts-intro,.ts-columns,.ts-close{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding-block:clamp(48px,7vw,112px)}
+.ts .ts-tag,.ts small,.ts-stack figcaption{font:13px/1.55 var(--mono);text-transform:uppercase;letter-spacing:.045em;color:var(--lime)}
+.ts h1{font-size:clamp(52px,6.4vw,94px);line-height:1;max-width:13ch;text-wrap:balance}
+.ts em{font-style:normal;color:var(--lime)}
+.ts-intro h1+p,.ts-close h2+p{font-size:clamp(18px,1.55vw,23px);color:#cdd1d2;max-width:44ch;margin:24px 0}
+.ts-down{display:inline-block;padding:13px 0;margin-left:18px;font-weight:600;text-decoration:none}
+.ts-down:hover{color:var(--lime)}
+.ts-stack{position:relative;aspect-ratio:1.15;margin:0;perspective:950px;background:radial-gradient(ellipse,#3b4631,transparent 68%)}
+.ts-stack img{position:absolute;top:20%;width:38%;border-radius:5%;box-shadow:0 16px 36px #0007;animation:deal .64s ease-out backwards;transition:translate .25s}
+.ts-stack img:first-child{left:2%;transform:rotateY(17deg) rotate(-11deg)}
+.ts-stack img:nth-child(2){right:2%;transform:rotateY(-17deg) rotate(11deg);animation-delay:.09s}
+.ts-stack img:last-of-type{left:31%;top:4%;animation-delay:.18s}
+.ts-stack img:hover{translate:0 -8px}
+.ts-stack figcaption{position:absolute;bottom:0;text-align:center;width:100%;color:#bec5c6;font-size:12px}
+@keyframes deal{from{transform:translate3d(0,25px,-180px) rotateY(38deg)}}
+.ts nav{background:var(--lime);color:#111315}
+.ts nav .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.ts nav a{display:block;padding:32px 22px;text-decoration:none;font-size:16px;line-height:1.42;border-left:1px solid #11131540;transition:background .2s}
+.ts nav a:last-child{border-right:1px solid #11131540}
+.ts nav small{display:block;color:inherit}
+.ts nav span{float:right;font-size:22px;transition:transform .2s}
+.ts nav a:is(:hover,:focus-visible){background:#dcff78}
+.ts nav a:hover span{transform:translateY(5px)}
+.ts nav strong{display:block;font:700 clamp(21px,1.95vw,30px)/1.15 var(--display);letter-spacing:-.04em;margin:12px 0}
+.ts nav b{display:block;margin-top:16px}
+.ts-feature{background:var(--paper);color:#111315;color-scheme:light;border-bottom:1px solid #cbd1c8}
+.ts-feature:nth-of-type(even){background:#e5e9e2}
+.ts :is(nav,.ts-feature) :focus-visible{outline:3px solid #304308;outline-offset:2px}
+.ts nav a:focus-visible{outline-offset:-4px}
+.ts-columns{align-items:start}
+.ts-feature :is(.ts-tag,.ts-step small){color:#415409}
+.ts h2{font-size:clamp(38px,4.5vw,68px);line-height:1.03;text-wrap:balance}
+.ts h3{font-size:clamp(22px,2vw,30px);margin-bottom:10px}
+.ts-art{margin:32px 0 0;background:var(--panel);color:white;border-radius:16px;display:grid;grid-template-columns:38% 1fr;gap:6%;align-items:center;padding:6%;perspective:800px}
+.ts-art img{width:100%;height:clamp(175px,19vw,280px);object-fit:contain}
+.ts-art span{display:block;border-top:1px solid #505458;padding:10px 0;font:14px/1.4 var(--mono)}
+.ts-art small{display:block;margin-bottom:16px}
+.ts-step{display:grid;grid-template-columns:38px 1fr;padding-block:20px;border-top:1px solid #bac1b8}
+.ts-step small{padding-top:4px}
+.ts-step p{margin:0}
+.ts-process p{color:#3d4745}
+.ts-process p a{color:#24320a;font-weight:600}
+.ts-process details{border-block:1px solid #bac1b8;margin:6px 0 28px}
+.ts-process summary{cursor:pointer;font-weight:600;padding:16px 0}
+.ts-process summary:hover{color:#425811}
+.ts-close{grid-template-columns:1fr 2fr}
+.ts-close img{border-radius:50%}
+.ts .button:active,.ts nav a:active{transform:scale(.98)}
+@media(min-width:901px) and (min-height:780px){.ts-summary{position:sticky;top:110px}}
+@keyframes unfold{from{transform:perspective(850px) rotateX(10deg) translateY(26px) scale(.96)}}
+@keyframes shiftRow{from{transform:translateX(-14px);opacity:.65}}
+@supports(animation-timeline:view()){
+ .ts-art,.ts-step,.ts-art span,.ts-close img{animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ .ts-art span,.ts-step{animation-name:shiftRow;animation-range:entry 0% cover 24%}
+}
+@media(max-width:1000px){
+ .ts nav .container{grid-template-columns:1fr 1fr}
+ .ts nav a{border-bottom:1px solid #11131540}
+ .ts-down{margin:6px 12px 0 0}
+}
+@media(max-width:900px){
+ .ts-columns,.ts-close{grid-template-columns:1fr;gap:30px}
+ .ts-intro{gap:12px}
+ .ts h1{font-size:clamp(44px,6vw,55px)}
+ .ts-art{max-width:585px}
+ .ts-close img{width:115px}
+}
+@media(max-width:700px){
+ .ts-intro{grid-template-columns:1fr;padding:40px 0 24px;gap:24px}
+ .ts h1{font-size:clamp(42px,11.8vw,65px);max-width:14ch}
+ .ts-intro h1+p{margin:18px 0;line-height:1.4}
+ .ts-stack{width:min(100%,390px);margin:auto}
+ .ts .ts-tag,.ts small,.ts-stack figcaption{font-size:11px}
+ .ts nav a{padding:18px 12px;font-size:14px}
+ .ts nav strong{font-size:20px}
+ .ts nav a:nth-child(odd){border-left:0;padding-left:4px}
+ .ts nav a:nth-child(even){border-right:0;padding-right:4px}
+ .ts-step{grid-template-columns:29px 1fr}
+ .ts-art span{font-size:12px;padding:6px 0}
+ .ts-art{margin-top:22px;padding:5%;gap:5%;grid-template-columns:34% 1fr}
+ .ts-down{font-size:15px;margin:0 0 0 8px}
+ .ts .button{font-size:15px;padding-inline:16px}
+}
+@media(max-width:390px){.ts-down{margin:5px 0 0;display:block;width:fit-content}}
+.ts-art span{transition:color .28s,transform .28s}
+.ts-art span.current{color:var(--lime);transform:translateX(5px)}
+.ts-process details[open] p{animation:shiftRow .25s ease-out}
+.ts-process summary:active{opacity:.8}
+.ts-feature:nth-of-type(2) .ts-art img{animation-name:adTilt}
+.ts-feature:nth-of-type(3) .ts-art span{background:linear-gradient(90deg,#35413b 70%,transparent 70%);padding-left:6px}
+.ts-feature:nth-of-type(3) .ts-art span:nth-of-type(even){background-size:80% 100%;background-repeat:no-repeat}
+@keyframes adTilt{from{transform:perspective(750px) rotateY(-24deg)}}
+@supports(animation-timeline:view()){
+ .ts-feature:nth-of-type(2) .ts-art img{animation-duration:auto;animation-timing-function:linear;animation-timeline:view();animation-range:entry 0% cover 50%}
+}
+@supports not (animation-timeline:view()){
+ .ts-feature:nth-of-type(2) .ts-art img{animation:none}
+}

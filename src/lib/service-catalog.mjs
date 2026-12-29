@@ -2,164 +2,133 @@ import { bookingUrl, packageBookingUrls } from './booking.mjs';
 import { esc, icon, link } from './html.mjs';
 
 export const paidSocialPath = '/services/paid-social-ads-automation/';
-const creativePath = '/services/creative-automation/';
 const adGuide = '/insights/automate-paid-social-ad-variations/';
-
-const services = [
-  {
-    id: 'capcut-workflow', title: 'CapCut Workflow Automation',
-    benefit: 'Move from raw footage to a first cut your editor can open and refine.',
-    outcome: 'A pilot edit your team can open in CapCut Desktop, where compatible.',
-    evidence: 'Concept • first-cut review',
-    image: ['/assets/timra-first-cut-review-640.webp', 640, 360, 'Illustrative first-cut review workspace showing a short-form draft and timeline'],
-    path: '/results/#production-sample-title', action: 'View Reel example',
-    details: 'Start with idea-to-script or scope a pilot edit with linked media, an MP4 and an editable CapCut Desktop project. Timra checks compatibility before setup.',
-    fiverr: 'build-your-social-media-content-automation-system-with-capcut',
-  },
-  {
-    id: 'content-production', title: 'AI Content Production System',
-    benefit: 'Turn one brief into brand-ready Reels, carousels and ad drafts.',
-    outcome: 'A reusable production workspace configured around your brand rules.',
-    evidence: 'Concept • FORMA campaign',
-    image: ['/assets/forma-editable-campaign-capcut-canva-640.webp', 640, 362, 'Illustrative FORMA campaign with editable CapCut and Canva assets'],
-    path: creativePath, action: 'How it works', packageId: 'production-system',
-    details: 'Start with one format or connect several formats in one workspace. Timra configures research, scripting, design and review around your brand rules and trains your team.',
-    fiverr: 'edit-short-form-videos-reels-and-video-ads-with-ai',
-  },
-  {
-    id: 'paid-social', title: 'Paid Social Ads Automation',
-    benefit: 'Give your team more distinct ad angles to approve, test and learn from.',
-    outcome: 'A workflow for testing different buyer objections in one campaign.',
-    evidence: 'Concept • creative review',
-    image: ['/assets/forma-ai-campaign-creative-review.webp', 1000, 1056, 'Illustrative FORMA creative review with three ad variants'],
-    path: paidSocialPath, action: 'View walkthrough',
-    details: 'Scope a repeatable brief-to-variant workflow and an approval queue. Add a reporting handoff from an agreed source if the account and access allow it.',
-  },
-  {
-    id: 'ai-assistants', title: 'Custom AI Assistants',
-    benefit: 'Give repeat jobs to a ChatGPT or Claude assistant that follows your rules.',
-    outcome: 'An assistant configured for one recurring task or a set of related roles.',
-    evidence: 'Concept • assistant workspace',
-    path: '/services/custom-ai-agents/', action: 'View use cases', packageId: 'assistant-starter',
-    details: 'Define one job or a set of related roles. Timra adds your instructions and approved knowledge, tests real examples and hands over a workspace your team can run.',
-    fiverr: 'create-custom-chatgpt-and-claude-ai-assistants',
-  },
-];
-
 function enquire(service, className = 'text-link') {
   const url = new URL(packageBookingUrls[service.packageId] ?? bookingUrl);
   url.searchParams.set('a2', 'I’m interested in ' + service.title + '.');
   return `<a class="${className}" href="${esc(url.href)}" target="_blank" rel="noopener">Enquire<span class="sr-only"> about ${esc(service.title)}</span>${icon()}</a>`;
 }
 
-function assistantVisual() {
-  return `<div class="catalog-assistant">
-    <div class="catalog-assistant-window" aria-label="Illustrative assistant workspace">
-      <div class="catalog-window-top"><span aria-hidden="true">✳</span><strong>Briefing assistant</strong></div>
-      <p>Turn our client notes into a first draft.</p>
-      <ul>
-        <li>Apply the client’s tone and rules</li>
-        <li>Flag missing details</li>
-        <li>Send the draft for review</li>
-      </ul>
-    </div>
-  </div>`;
+const offers = [
+  {
+    id: 'content-production', short: 'Organic content', title: 'Organic Content Creation + Social Media Management',
+    fit: 'Social teams juggling client calendars', benefit: 'Turn a rough idea into approved posts and a plan for next week.',
+    headline: 'Plan your next post.', image: 'timra-example-carousel', caption: 'Example carousel',
+    steps: [
+      ['I have an idea · I need ideas', 'In one chat, share a starting point or tell your AI team about the audience, goal and offer. Pick a Reel, carousel or static post. For a static or video ad, take the same brief to <a href="#paid-social">paid social</a>.'],
+      ['Choose from five concepts', 'Your strategist explains why each angle fits. Pick one or ask for changes. For “Will I lose control of my edits?”, show the editor replacing a hook in an open project.'],
+      ['Faceless or on camera?', 'Faceless options include motion graphics, realistic AI footage, licensed stock footage or a mix. On camera, follow a shot list and upload your clips to the agreed folder.'],
+      ['Edit → Review → Approve', '“Make the hook bolder. Cut faster in the first three seconds.” Give feedback in plain language. You approve the final cut before scheduling.'],
+      ['Publish and learn', 'Pick a time or use account data. Timra schedules and publishes where agreed. If viewers save the tutorial but leave before the demo, our analyst may suggest opening with the edit.']
+    ],
+    more: [
+      ['Research and script', 'Our trend scout and audience analyst look for hooks, objections and recurring questions across accessible Instagram, TikTok, Facebook, YouTube and Reddit posts. We show which sources informed the brief and compare views with similar recent posts from the same creator.'],
+      ['Direction and checks', 'We map the hook, proof and next step to shots, B-roll or slides. The script reviewer checks pacing, claims and voice. Choose a style, share a Reel or ask us to recommend one. Try a quick screen demo or a slower, narrated walkthrough.'],
+      ['Production', 'For AI scenes we test Higgsfield models against reference frames, checking light, continuity and movement. If a shot looks off, we change models, use cleared stock or animate it. For filmed scenes we guide framing and delivery and can set up a Drive folder. We check captions, sound, visuals, claims and format before approval.']
+    ],
+    hand: 'Open your calendar to see drafts, approvals and published posts. Use retention, saves, shares and enquiries to brief the next round. Agree on editable files, reporting and ongoing management upfront.'
+  },
+  {
+    id: 'paid-social', short: 'Managed Meta ads', title: 'Paid Social Ad + Meta Ads Management',
+    fit: 'Performance leads who want campaign support', benefit: 'Connect each ad to a landing page, budget and test plan.',
+    headline: 'Find the message that brings in leads.', image: 'forma-ai-campaign-creative-review', caption: 'Concept · FORMA ad review',
+    steps: [
+      ['A / Save time vs B / Keep control', 'Start with your offer, audience, objections and proof. For a demo campaign, compare a time-saving hook with an editable-project walkthrough. Match the promise and booking CTA on the landing page.'],
+      ['Approve the Meta test', 'Review static or video ads, audience, lead objective and spend limit together. Timra sets up, launches and monitors the campaign in Meta Ads Manager where agreed.'],
+      ['Pick the next test', 'If A holds attention but B brings qualified enquiries, test another opening for B. Compare lead quality and cost per lead before changing spend.']
+    ],
+    more: [['Creative and reporting', 'We research the angle, produce filmed, animated, AI or licensed stock creative and check claims and placement rights before approval. With tracking in place, we report on watch time, clicks, acquisition cost or return on ad spend to guide agreed optimisations.']],
+    hand: 'Keep approved files, your test plan, campaign access and the next recommendation. Editable projects and ongoing management depend on scope. <a href="/services/paid-social-ads-automation/">See the ad walkthrough</a>.'
+  },
+  {
+    id: 'capcut-workflow', short: 'Editing system', title: 'CapCut / Adobe Premiere Pro + Canva',
+    fit: 'Editors with footage and an existing brief', benefit: 'Get a finished cut and a timeline you can reopen.',
+    headline: 'Keep the edit in your hands.', image: 'timra-chatgpt-capcut-reel-edit', caption: 'Timra Reel · CapCut timeline',
+    steps: [
+      ['Raw footage + brand rules', 'Send clips, a brief and a reference. AI assistants organise the brief and draft captions. We check import compatibility before setting up reusable templates.'],
+      ['Cut the story', 'An editor shapes the opening frames, timing, B-roll and graphics in CapCut or Premiere Pro. Matching Canva covers and layouts keep the main message easy to read.'],
+      ['Reopen and adapt', 'Swap the first line in the timeline, update the Canva cover and export a second version without rebuilding the edit.']
+    ],
+    more: [['Sound and delivery checks', 'We reduce noise where the recording allows, balance dialogue, place effects and mix cleared music under the voice. We check captions, brand rules, relinking and exports before handover.']],
+    hand: 'Your shared folder holds final exports, the agreed editable project and media or relinking notes. Open linked designs in Canva. <a href="/results/#production-sample-title">See a Timra Reel</a>.'
+  },
+  {
+    id: 'batch-ads', short: 'Batch ads', title: 'Batch Paid Social Ads',
+    fit: 'Agencies testing at volume or across clients', benefit: 'Get organised ad variants ready for your media buyer.',
+    headline: 'Test one change at a time.', image: 'timra-example-ad', caption: 'Example · creative matrix',
+    steps: [
+      ['One approved concept', 'Choose the question first. To test openings, keep the body and CTA fixed.'],
+      ['H01 / B01 / CTA01', 'Tag each version by client, concept, hook, body, CTA and format. We check each batch against brand rules and send it for approval.'],
+      ['Release in rounds', 'Start with the most useful comparison your budget and traffic can support. Hold the rest for follow-up tests.']
+    ],
+    more: [['Illustrative batch sizes', 'Try one ad with 25 hooks, one offer with 20 bodies or 20 CTAs. A 50-piece batch could combine original concepts, modular variants and resizes for one brand, or two pieces each for 25 clients with separate approvals and folders.']],
+    hand: 'Your buyer gets labelled exports, a creative matrix and suggested test order. Agree on editable projects separately. For launch and monitoring, add <a href="#paid-social">Meta management</a>.'
+  }
+];
+
+function book(offer) {
+  const url = new URL(bookingUrl);
+  if (offer) url.searchParams.set('a2', 'I’m interested in ' + offer.title + '.');
+  return link(url.href, offer ? 'Discuss ' + offer.short : 'Book a strategy call', 'button primary', '↗', true);
 }
 
-function cardVisual(service, featured) {
-  if (!service.image) return assistantVisual();
-  const [path, width, height, alt] = service.image;
-  return `<div class="catalog-image catalog-image--${service.id}"><img src="${path}" width="${width}" height="${height}" alt="${esc(alt)}" loading="${featured ? 'eager' : 'lazy'}" decoding="async"></div>`;
-}
-
-function card(service, featured) {
-  const heading = `${service.id}-title`;
-  return `<article class="catalog-card" aria-labelledby="${heading}">
-    <figure class="catalog-visual">
-      ${cardVisual(service, featured)}
-      <figcaption>${esc(service.evidence)}</figcaption>
-    </figure>
-    <div class="catalog-card-copy">
-      <h3 id="${heading}">${esc(service.title)}</h3>
-      <p>${esc(service.benefit)}</p>
-      <p class="catalog-card-outcome">${esc(service.outcome)}</p>
-      <div class="catalog-card-actions">
-        ${link(service.path, service.action)}
-        ${enquire(service, 'button primary')}
+function feature(o, i) {
+  return `<section class="ts-feature" id="${o.id}">
+    <div class="container ts-columns">
+      <div class="ts-summary">
+        <p class="ts-tag">0${i+1} / ${o.title}</p><h2>${o.headline}</h2>
+        <figure class="ts-art">
+          <img width="${[176,1000,432,220][i]}" height="${[220,1056,768,275][i]}" loading="lazy" decoding="async" src="/assets/${o.image}.webp" alt="${o.caption}">
+          <figcaption><small>${o.caption}</small>
+          ${[
+            'Start / One brief|Pick / 5 angles|Make / Carousel|Approve → Schedule|Report / Saves + shares',
+            'A · Time vs B · Control|Meta → Lead campaign|Review / Cost per lead',
+            '00:00 / Raw footage|01 / Cuts + audio|02 / Editable cut',
+            'Hook · Body · CTA|H01   B01   C01|H02   B01   C01|H03   B01   C01'
+          ][i].split('|').map(row=>`<span>${row}</span>`).join('')}</figcaption>
+        </figure>
       </div>
-      <details>
-        <summary>What’s included</summary>
-        <p>${esc(service.details)}</p>
-        ${service.fiverr ? link('https://www.fiverr.com/timra_ops/' + service.fiverr, 'View Fiverr packages', 'text-link', '↗', true) : link(adGuide, 'Read the ad variation guide')}
-      </details>
+      <div class="ts-process">
+        ${o.steps.map(([title,body],n)=>`<div class="ts-step"><small>0${n+1}</small><div><h3>${title}</h3><p>${body}</p></div></div>`).join('')}
+        <details><summary>${['How we research and produce','How we manage ads','How we finish the edit','Compare example batches'][i]}</summary>
+        ${o.more.map(([label,body])=>`<p><strong>${label}.</strong> ${body}</p>`).join('')}</details>
+        <h3>What you keep</h3><p>${o.hand}</p>${book(o)}
+      </div>
     </div>
-  </article>`;
+  </section>`;
 }
 
 export const servicesPage = {
-  path: '/services/', title: 'AI Automation Services for Marketing Agencies',
-  heading: 'Turn client briefs into editable creative.',
-  description: 'Explore Timra’s AI content production systems, CapCut workflows, paid social ads automation and custom assistants for marketing agencies.',
-  render: (page) => `<div class="catalog-page">
-    <header class="catalog-hero">
-      <div class="container catalog-hero-grid">
-        <div>
-          <p class="catalog-kicker">AI automation for marketing agencies</p>
-          <h1>${esc(page.heading)}</h1>
-          <p class="catalog-lede">Timra builds custom AI production systems for agencies that make Reels, carousels and ads. Your team briefs once, gets a head start on the creative and stays in control of the edit.</p>
-          ${link('#service-catalog', 'Explore services', 'button primary', '↓')}
-        </div>
-        <figure class="catalog-hero-proof" aria-labelledby="catalog-proof-title">
-          <img src="/assets/timra-chatgpt-capcut-reel-edit.webp" width="432" height="768" alt="Frame from Timra’s finished Reel showing the CapCut timeline and captions" fetchpriority="high" decoding="async">
-          <figcaption>
-            <p class="catalog-kicker">From Timra’s editing work</p>
-            <h2 id="catalog-proof-title">A real Reel and its edit timeline.</h2>
-            ${link('/results/#production-sample-title', 'See the CapCut example')}
-          </figcaption>
-        </figure>
-      </div>
+  path: '/services/', title: 'AI Content Creation, Editing & Meta Ads for Agencies',
+  heading: 'Build your agency’s AI creative team.',
+  description: 'Compare Timra’s organic social management, managed Meta ads, editable video workflows and batch ad production for marketing agencies.',
+  render: () => `<div class="ts">
+    <header class="container ts-intro">
+      <div><p class="ts-tag">Timra / Services for marketing agencies</p>
+      <h1>Build your agency’s <em>AI creative team.</em></h1>
+      <p>Timra turns client briefs into posts, ads and editable projects your team can run with.</p>
+      ${book()} <a class="ts-down" href="#service-catalog">Compare services ↓</a></div>
+      <figure aria-label="Sample creative formats" class="ts-stack">
+        ${['carousel','ad','reel'].map((name,i)=>`<img width="${[176,220,180][i]}" height="${[220,275,320][i]}" src="/assets/timra-example-${name}.webp" alt="Example ${name}" fetchpriority="${i===2?'high':'auto'}">`).join('')}
+        <figcaption>Sample work / Carousel · Reel · Ad</figcaption>
+      </figure>
     </header>
-    <section class="catalog-products" id="service-catalog" aria-labelledby="catalog-title">
-      <div class="container">
-        <div class="catalog-section-head">
-          <h2 id="catalog-title">Explore Timra’s services</h2>
-          ${link('/pricing/', 'Compare Timra packages')}
-        </div>
-        <div class="catalog-grid">
-          ${services.map((service, index) => card(service, index === 0)).join('')}
-        </div>
-      </div>
-    </section>
-    <section class="catalog-handover" aria-labelledby="catalog-after-title">
-      <div class="container">
-        <h2 id="catalog-after-title">What your team gets at handover</h2>
-        <ul>
-          <li><strong>A tested workflow</strong><span>We build and review it on a real brief together.</span></li>
-          <li><strong>Files your editors can pick up</strong><span>Get editable assets in the tools agreed for your build.</span></li>
-          <li><strong>A walkthrough for the next brief</strong><span>Know what to give the system, what to check and when to approve.</span></li>
-        </ul>
-      </div>
-    </section>
-    <section class="catalog-founder" aria-labelledby="catalog-founder-title">
-      <div class="container catalog-founder-grid">
-        <img src="/assets/henk-oelofse-480.webp" width="480" height="480" alt="Henk Oelofse, founder of Timra" loading="lazy" decoding="async">
-        <div>
-          <p class="catalog-kicker">Meet Timra</p>
-          <h2 id="catalog-founder-title">Built by a paid-social editor.</h2>
-          <p>Timra is led by Henk Oelofse. He builds around the decisions an agency actually makes, from which buyer objection to test to what an editor needs for a clean handoff. Timra starts with your offer, brand rules and approval process so the workflow fits the jobs your team already does.</p>
-          <div class="catalog-founder-actions">${link('/about/', 'Meet Henk')}${link('/results/', 'See Timra’s production work')}</div>
-        </div>
-      </div>
-    </section>
-    <div class="container catalog-other">
-      ${link('/custom/', 'Explore custom AI tools and business workflows')}
-      ${link('/services/workflow-fix-sprint/', 'See the Workflow Fix Sprint')}
-    </div>
+    <nav id="service-catalog" aria-label="Compare services"><div class="container">
+      ${offers.map((o,i)=>`<a href="#${o.id}"><small>0${i+1} <span>↓</span></small><strong>${o.short}</strong>${o.benefit}<b>Best for</b>${o.fit}</a>`).join('')}
+    </div></nav>
+    ${offers.map(feature).join('')}
+    <aside class="container ts-close">
+      <img src="/assets/henk-oelofse-480.webp" loading="lazy" width="480" height="480" alt="Henk Oelofse">
+      <div><p class="ts-tag">Henk Oelofse / Founder and paid social editor</p>
+      <h2>Bring one client brief.</h2><p>Henk builds Timra’s AI workflows around the tools your agency uses. You choose the direction, review the work and approve what goes live.</p>
+      <p>No AI slop. No back-and-forth prompting.</p>
+      ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
+    </aside>
+    <script src="/assets/services-studio.js" defer></script>
   </div>`,
 };
 
-const paidSocial = services.find(({ id }) => id === 'paid-social');
-
+const paidSocial = { title: 'Paid Social Ads Automation' };
 export const paidSocialPage = {
   path: paidSocialPath, title: 'Paid Social Ads Automation for Marketing Agencies',
   heading: 'Paid Social Ads Automation',
