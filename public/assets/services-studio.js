@@ -30,6 +30,9 @@ if (picker) {
       card.querySelector('h3').textContent = choice.dataset[`${stage}Title`];
       card.querySelector('p').textContent = choice.dataset[`${stage}Body`];
     }
+    organic.querySelectorAll('[data-tool-format]').forEach(list => {
+      list.hidden = list.dataset.toolFormat !== choice.value;
+    });
     if (announce) {
       picker.querySelector('[role="status"]').textContent =
         `${choice.closest('label').querySelector('strong').textContent} selected. The writing and creation steps have been updated.`;

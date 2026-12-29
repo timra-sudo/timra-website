@@ -16,12 +16,12 @@ const offers = [
     headline: 'From idea to published content.', image: 'timra-example-carousel', caption: 'Organic content production',
     build: 'We build an AI workflow that researches, writes, creates and helps manage your social content in one place.',
     steps: [
-      ['Bring your idea or find a winning one', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
-      ['Choose your content format', 'Decide what you want to create before your AI team starts writing.'],
+      ['Bring your idea or find a winning one', 'Share your idea in Claude or ask for new ones. Your AI team researches your audience, goals and what is working in your niche. Choose from five concepts.'],
+      ['Choose your content format', 'Choose your format in Claude before your AI team starts writing.'],
       ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
       ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
-      ['Review and approve', 'Ask for changes in plain language. Your team checks the edit, captions and brand fit before anything goes live.'],
-      ['Publish and improve', 'Schedule posts, track what keeps people watching and use the results to plan your next round of content.']
+      ['Review and approve', 'Review drafts and request changes in Claude. Your team checks the content and brand fit before anything goes live.'],
+      ['Publish and improve', 'Schedule approved posts in Buffer with connected accounts. Check how they perform and use the results to plan your next posts.']
     ],
     more: [
       ['Research', 'Find strong hooks, questions and trends across accessible Instagram, TikTok, Facebook, YouTube and Reddit content. Use real performance data where available.'],
@@ -35,9 +35,9 @@ const offers = [
     headline: 'Create, launch and improve your ads.', image: 'forma-ai-campaign-creative-review', caption: 'FORMA · Ad review workflow',
     build: 'We build a workflow to create video and image ads, manage Meta campaigns and guide your next test.',
     steps: [
-      ['Create ads that speak to your buyers', 'Share your offer and audience. Your AI team researches what matters to them, writes strong hooks and creates ads with different messages.'],
+      ['Create ads that speak to your buyers', 'Share your offer and audience in Claude. Your AI team researches what matters to them, writes strong hooks and creates ads with different messages.'],
       ['Launch your campaigns', 'Approve the ads and set your budget. Timra can set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
-      ['See what is working', 'Track clicks, enquiries and cost per lead where measurement is set up. Use the results to improve your next ads and campaigns.']
+      ['See what is working', 'Track clicks, enquiries and cost per lead in Meta Ads Manager. Share results in Google Sheets where agreed and use them to improve your next ads.']
     ],
     more: [['More control', 'Agree on your campaign goals, reporting and management scope upfront. You control the budget and approve what goes live.']],
     hand: 'A repeatable ad creation and campaign workflow, approved ad files and a clear plan for what to test next. <a href="/services/paid-social-ads-automation/">Explore the paid social workflow</a>.'
@@ -48,7 +48,7 @@ const offers = [
     headline: 'Get from raw footage to finished content.', image: 'timra-chatgpt-capcut-reel-edit', caption: 'Timra Reel · CapCut timeline',
     build: 'We build an editing workflow around your team’s tools so you can spend less time on repeat tasks and more time on the edit.',
     steps: [
-      ['Upload your footage', 'Share clips, brand rules and a reference. Your AI assistants prepare the script, caption drafts and editing direction.'],
+      ['Upload your footage', 'Upload clips to Google Drive and share brand rules in Claude. Your AI assistants prepare the script, captions and editing direction.'],
       ['Edit and design', 'Use CapCut or Premiere Pro for video and Canva for covers and graphics. Add reusable templates, captions, B-roll and sound design around your editing process.'],
       ['Review and export', 'Check the finished edit, clean up dialogue where possible and export in the formats you need. Reopen your project to make changes.']
     ],
@@ -61,9 +61,9 @@ const offers = [
     headline: 'Create more ads from one idea.', image: 'timra-example-ad', caption: 'Ad production',
     build: 'We build a system that takes your instructions and creates batches of video or image ads, ready for your team to review and test.',
     steps: [
-      ['Tell your AI team what to create', 'Choose the client, offer, ad format and number of ads you need. Start with a new idea or an existing ad.'],
+      ['Tell your AI team what to create', 'Tell Claude the client, offer, format and number of ads you need. Start with a new idea or an existing ad.'],
       ['Make many versions', 'Change the opening line, the main message or the call to action. Keep the rest of the ad the same to see which change works best.'],
-      ['Review, export and test', 'Get each ad checked against the right brand rules. Approved ads are saved in organised client folders, ready for your media buyer.']
+      ['Review, export and test', 'Check each ad against the right brand rules. Save approved ads in Google Drive and track versions in Sheets, ready for your media buyer.']
     ],
     more: [['Choose your batch', 'Need 25 new hooks for one ad, or two new ads for each of 25 clients? Agree on the volume and mix of new ads and versions before production.']],
     hand: 'Your own batch production workflow, organised ad files and a suggested test order. Add <a href="#paid-social">Meta Ads management</a> if you also need help running the ads.'
@@ -72,21 +72,55 @@ const offers = [
 
 const organicFormats = [
   {
-    id: 'video', label: 'Short-form organic video', detail: 'Reel or short',
+    id: 'video', tools: ['capcut','premiere','higgsfield','remotion','elevenlabs'], label: 'Short-form organic video', detail: 'Reel or short',
     writing: ['Write a script people want to finish', 'Research hooks that are working now. Write a compelling opening, build curiosity and give viewers a reason to watch right up to the end.'],
     production: ['Produce your short-form video', 'Film yourself or go faceless with motion graphics, realistic AI footage, licensed stock or a mix. Edit for pacing, captions and sound.']
   },
   {
-    id: 'carousel', label: 'Carousel', detail: 'Swipeable slides',
+    id: 'carousel', tools: ['canva','photoshop'], label: 'Carousel', detail: 'Swipeable slides',
     writing: ['Write a story worth swiping through', 'Start with a strong cover hook, write clear copy for each slide and build toward a takeaway or call to action.'],
     production: ['Design your carousel', 'Turn the slide-by-slide copy into branded layouts and visuals. Check the reading order and mobile legibility before review.']
   },
   {
-    id: 'static', label: 'Static post', detail: 'Single image',
+    id: 'static', tools: ['canva','photoshop'], label: 'Static post', detail: 'Single image',
     writing: ['Write a headline that grabs attention', 'Create a clear headline, short on-image copy and a caption with a natural next step.'],
     production: ['Design your static post', 'Create one branded image with a clear focal point, readable text and the correct platform dimensions.']
   }
 ];
+
+// Display the tools involved in each step, according to the selected production path.
+const toolNames = {
+  claude: 'Claude', codex: 'ChatGPT / Codex', buffer: 'Buffer', drive: 'Google Drive',
+  sheets: 'Google Sheets', capcut: 'CapCut', premiere: 'Premiere Pro', canva: 'Canva',
+  higgsfield: 'Higgsfield', remotion: 'Remotion', photoshop: 'Photoshop',
+  elevenlabs: 'ElevenLabs', meta: 'Meta Ads Manager', instagram: 'Instagram', facebook: 'Facebook'
+};
+const workflowTools = [
+  [
+    ['claude','instagram','facebook'], ['claude'], ['claude'], [], ['claude','drive'], ['buffer','instagram','facebook']
+  ],
+  [
+    ['claude','canva','capcut','higgsfield'], ['meta','facebook','instagram'], ['meta','sheets']
+  ],
+  [
+    ['drive','claude'], ['capcut','premiere','canva','remotion'], ['capcut','premiere','drive']
+  ],
+  [
+    ['claude','codex'], ['codex','remotion','capcut','canva'], ['drive','sheets']
+  ]
+];
+
+function toolList(ids, format = '') {
+  if (!ids.length) return '';
+  return `<ul class="ts-tools" aria-label="Tools for this step"${format ? ` data-tool-format="${esc(format)}"${format !== 'video' ? ' hidden' : ''}` : ''}>
+    ${ids.map(id => `<li><span class="ts-tool-mark" data-tool="${id}" aria-hidden="true"></span><span>${esc(toolNames[id])}</span></li>`).join('')}
+  </ul>`;
+}
+
+function stepTools(i, n) {
+  if (i === 0 && n === 3) return organicFormats.map(f => toolList(f.tools, f.id)).join('');
+  return toolList(workflowTools[i][n]);
+}
 
 function formatChoices() {
   return `<fieldset class="ts-format-picker" disabled>
@@ -133,7 +167,7 @@ function feature(o, i) {
               <div><strong>I need ideas</strong><span>Find new angles</span></div>
             </div>
             <div class="ts-merge" aria-hidden="true"></div>` : ''}
-            <div class="ts-step"${i === 0 && n === 2 ? ' data-format-stage="writing"' : i === 0 && n === 3 ? ' data-format-stage="production"' : ''}><small aria-hidden="true">0${n+1}</small><div><h3>${title}</h3><p>${body}</p></div>${i === 0 && n === 1 ? formatChoices() : ''}</div>
+            <div class="ts-step"${i === 0 && n === 2 ? ' data-format-stage="writing"' : i === 0 && n === 3 ? ' data-format-stage="production"' : ''}><small aria-hidden="true">0${n+1}</small><div><h3>${title}</h3><p>${body}</p></div>${stepTools(i,n)}${i === 0 && n === 1 ? formatChoices() : ''}</div>
             ${n < o.steps.length-1 ? '<div class="ts-connector" aria-hidden="true"></div>' : ''}
           </li>`).join('')}
         </ol>
@@ -171,7 +205,7 @@ export const servicesPage = {
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
-    <script src="/assets/services-studio.js?v=organic-formats-1" defer></script>
+    <script src="/assets/services-studio.js?v=workflow-tools-1" defer></script>
   </div>`,
 };
 

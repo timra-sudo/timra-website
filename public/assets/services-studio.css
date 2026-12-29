@@ -197,3 +197,25 @@
  .ts-format-choice strong,.ts-format-choice span{grid-column:2}
  .ts-format-choice strong{font-size:14px}
 }
+
+/* Tool marks describe the apps used at each step, without competing with the workflow. */
+.ts-tools{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;list-style:none;padding:9px 0 0;margin:0;min-width:0;border-top:1px solid #e1e7de}
+.ts-tools[hidden]{display:none}
+.ts-tools li{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;padding:4px 8px 4px 5px;border:1px solid #d1dbce;border-radius:7px;background:#fff;color:#253128;font-size:12px;font-weight:600;line-height:1.22}
+.ts-tool-mark{display:inline-block;width:26px;height:26px;flex:none;background:url('/assets/creative-marks.svg?v=social') 0 0 / 390px 26px no-repeat;border-radius:5px}
+.ts-tool-mark[data-tool="higgsfield"]{background-position-x:-26px}
+.ts-tool-mark[data-tool="remotion"]{background-position-x:-52px;background-color:#1e2226}
+.ts-tool-mark[data-tool="capcut"]{background-position-x:-78px}
+.ts-tool-mark[data-tool="canva"]{background-position-x:-130px}
+.ts-tool-mark[data-tool="photoshop"]{background-position-x:-156px}
+.ts-tool-mark[data-tool="premiere"]{background-position-x:-182px}
+.ts-tool-mark[data-tool="elevenlabs"]{background-position-x:-208px;background-color:#1e2226}
+.ts-tool-mark[data-tool="meta"]{background-position-x:-234px}
+.ts-tool-mark[data-tool="instagram"]{background-position-x:-260px}
+.ts-tool-mark[data-tool="facebook"]{background-position-x:-286px}
+.ts-tool-mark:is([data-tool="claude"],[data-tool="buffer"],[data-tool="drive"],[data-tool="sheets"]){background-image:url('/assets/workflow-tool-marks.svg');background-size:104px 26px}
+.ts-tool-mark[data-tool="buffer"]{background-position-x:-26px}
+.ts-tool-mark[data-tool="drive"]{background-position-x:-52px}
+.ts-tool-mark[data-tool="sheets"]{background-position-x:-78px}
+@media(min-width:701px){.ts-tools{grid-column:2}}
+@media(max-width:700px){.ts-tools li{font-size:12px;padding:3px 7px 3px 4px}.ts-tools{gap:5px}}
