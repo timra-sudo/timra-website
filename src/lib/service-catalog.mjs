@@ -133,6 +133,20 @@ function formatChoices() {
   </fieldset>`;
 }
 
+// Small visual diagrams show what each reusable workflow does.
+function selectorGraphic(i) {
+  const mark = id => `<span class="ts-nav-brand"><span class="ts-tool-mark" data-tool="${id}"></span></span>`;
+  const wire = '<span class="ts-nav-wire"><i></i></span>';
+  return `<div class="ts-selector-art ts-selector-art--${i}" aria-hidden="true"><div class="ts-nav-diagram">
+    ${[
+      `${mark('claude')}${wire}<span class="ts-nav-posts"><i></i><i></i><i></i></span>`,
+      `<span class="ts-nav-adpair"><i></i><i></i></span>${wire}${mark('meta')}`,
+      `${mark('capcut')}<span class="ts-nav-timeline"><i></i><i></i><i></i><b></b></span>`,
+      `<span class="ts-nav-source"><i></i></span>${wire}<span class="ts-nav-batch">${Array.from({length:6},()=>'<i></i>').join('')}</span>`
+    ][i]}
+    </div></div>`;
+}
+
 function book(offer) {
   const url = new URL(bookingUrl);
   if (offer) url.searchParams.set('a2', 'I’m interested in ' + offer.title + '.');
@@ -195,7 +209,12 @@ export const servicesPage = {
       </figure>
     </header>
     <nav id="service-catalog" aria-label="Choose an automation workflow"><div class="container">
-      ${offers.map((o,i)=>`<a href="#${o.id}"><small>Workflow 0${i+1} <span>↓</span></small><strong>${o.short}</strong>${o.benefit}<b>Best for</b>${o.fit}</a>`).join('')}
+      ${offers.map((o,i)=>`<a class="ts-selector-card" href="#${o.id}">
+        <small>Workflow 0${i+1} <span class="ts-selector-arrow" aria-hidden="true">↓</span></small>
+        ${selectorGraphic(i)}
+        <strong>${o.short}</strong><span class="ts-selector-benefit">${o.benefit}</span>
+        <span class="ts-selector-fit"><b>Best for</b>${o.fit}</span>
+      </a>`).join('')}
     </div></nav>
     ${offers.map(feature).join('')}
     <aside class="container ts-close">
@@ -205,7 +224,7 @@ export const servicesPage = {
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
-    <script src="/assets/services-studio.js?v=workflow-tools-1" defer></script>
+    <script src="/assets/services-studio.js?v=workflow-selector-1" defer></script>
   </div>`,
 };
 

@@ -42,3 +42,14 @@ if (picker) {
   picker.addEventListener('change', () => updateFormat(true));
   updateFormat();
 }
+
+// Keep the selector's graphics moving on every screen size, only while in view.
+const catalog = document.querySelector('#service-catalog');
+if (catalog && 'IntersectionObserver' in window) {
+  catalog.classList.add('ts-selector-observed');
+  const selectorObserver = new IntersectionObserver(([entry]) => {
+    catalog.classList.toggle('ts-selector-visible', entry.isIntersecting);
+    if (entry.isIntersecting) catalog.classList.add('ts-selector-seen');
+  }, {threshold:0});
+  selectorObserver.observe(catalog);
+}
