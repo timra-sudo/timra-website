@@ -8,9 +8,11 @@ if ('IntersectionObserver' in window) {
       const row = entry.target;
       const section = row.closest('.ts-feature');
       const labels = section.querySelectorAll('.ts-art span');
-      const index = [...section.querySelectorAll('.ts-step')].indexOf(row);
+      const steps = [...section.querySelectorAll('.ts-step')];
+      const index = steps.indexOf(row);
+      steps.forEach(step => step.classList.toggle('current', step === row));
       labels.forEach((label, n) => label.classList.toggle('current', n === index));
-      if (!native) row.animate([{transform:'translateX(-14px)'},{transform:'none'}], {duration:350});
+      if (!native) row.animate([{transform:'translateY(7px)'},{transform:'none'}], {duration:350});
     }
   }, {rootMargin:'-15% 0px -30% 0px'});
   features.forEach(section => section.querySelectorAll('.ts-step').forEach(step=>observer.observe(step)));
