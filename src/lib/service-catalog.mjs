@@ -16,7 +16,7 @@ const offers = [
     headline: 'From idea to published content.', image: 'timra-example-carousel', caption: 'Organic content production',
     build: 'We build an AI workflow that researches, writes, creates and helps manage your social content in one place.',
     steps: [
-      ['Start with your brief', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
+      ['Start with your idea', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
       ['Choose your content format', 'Decide what you want to create before your AI team starts writing.'],
       ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
       ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
@@ -44,7 +44,7 @@ const offers = [
   },
   {
     id: 'capcut-workflow', short: 'Editing system', title: 'CapCut / Adobe Premiere Pro + Canva',
-    fit: 'Editors with footage and briefs', benefit: 'Automate repetitive editing and design tasks.',
+    fit: 'Editors with footage and instructions', benefit: 'Automate repetitive editing and design tasks.',
     headline: 'Get from raw footage to finished content.', image: 'timra-chatgpt-capcut-reel-edit', caption: 'Timra Reel · CapCut timeline',
     build: 'We build an editing workflow around your team’s tools so you can spend less time on repeat tasks and more time on the edit.',
     steps: [
@@ -58,10 +58,10 @@ const offers = [
   {
     id: 'batch-ads', short: 'Batch ads', title: 'Batch Paid Social Ads',
     fit: 'Agencies producing ads for one or many clients', benefit: 'Automate the creation of multiple ads at once.',
-    headline: 'Create more ads from one brief.', image: 'timra-example-ad', caption: 'Ad production',
-    build: 'We build a system that takes your briefs and creates batches of video or image ads, ready for your team to review and test.',
+    headline: 'Create more ads from one idea.', image: 'timra-example-ad', caption: 'Ad production',
+    build: 'We build a system that takes your instructions and creates batches of video or image ads, ready for your team to review and test.',
     steps: [
-      ['Tell your AI team what to create', 'Choose the client, offer, ad format and number of ads you need. Start with a new brief or an existing ad.'],
+      ['Tell your AI team what to create', 'Choose the client, offer, ad format and number of ads you need. Start with a new idea or an existing ad.'],
       ['Make many versions', 'Change the opening line, the main message or the call to action. Keep the rest of the ad the same to see which change works best.'],
       ['Review, export and test', 'Get each ad checked against the right brand rules. Approved ads are saved in organised client folders, ready for your media buyer.']
     ],
@@ -121,7 +121,7 @@ function feature(o, i) {
             'Idea + research|Choose format|Write content|Create content|Review + approve|Publish + improve',
             'Create ads|Launch in Meta|Track + improve',
             'Upload footage|Edit + design|Review + export',
-            'Choose your brief|Create ad versions|Approve + export'
+            'Choose what to create|Create ad versions|Approve + export'
           ][i].split('|').map(row=>`<span>${row}</span>`).join('')}</figcaption>
         </figure>
       </div>
@@ -167,7 +167,7 @@ export const servicesPage = {
     <aside class="container ts-close">
       <img src="/assets/henk-oelofse-480.webp" loading="lazy" width="480" height="480" alt="Henk Oelofse">
       <div><p class="ts-tag">Henk Oelofse / Founder and paid social editor</p>
-      <h2>Bring one client brief.</h2>
+      <h2>Bring one client idea.</h2>
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
