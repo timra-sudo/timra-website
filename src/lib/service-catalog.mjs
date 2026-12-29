@@ -33,7 +33,7 @@ const offers = [
     id: 'paid-social', short: 'Managed Meta ads', title: 'Paid Social Ad + Meta Ads Management',
     fit: 'Agencies running Facebook and Instagram ads', benefit: 'Automate ad creation and connect it to campaign management.',
     headline: 'Create, launch and improve your ads.', image: 'forma-ai-campaign-creative-review', caption: 'FORMA · Ad review workflow',
-    build: 'We build a workflow that creates video and image ads from your offer, helps you manage Meta campaigns and uses results to guide the next ads.',
+    build: 'We build a workflow to create video and image ads, manage Meta campaigns and guide your next test.',
     steps: [
       ['Create ads that speak to your buyers', 'Share your offer and audience. Your AI team researches what matters to them, writes strong hooks and creates ads with different messages.'],
       ['Launch your campaigns', 'Approve the ads and set your budget. Timra can set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
@@ -153,7 +153,7 @@ export const servicesPage = {
     <header class="container ts-intro">
       <div><p class="ts-tag">Timra / Services for marketing agencies</p>
       <h1>Build your agency’s <em>AI content team.</em></h1>
-      <p>Choose from four AI workflows built for your agency. Start with one, connect more as you grow and produce more content and ads with fewer manual steps.</p>
+      <p>Choose from four AI workflows built for your agency.</p>
       ${book()} <a class="ts-down" href="#service-catalog">Explore workflows ↓</a></div>
       <figure aria-label="Content formats" class="ts-stack">
         ${['carousel','ad','reel'].map((name,i)=>`<img width="${[176,220,180][i]}" height="${[220,275,320][i]}" src="/assets/timra-example-${name}.webp" alt="${name === 'carousel' ? 'Carousel design' : name === 'ad' ? 'Video ad' : 'Short-form Reel'}" fetchpriority="${i===2?'high':'auto'}">`).join('')}
@@ -167,7 +167,7 @@ export const servicesPage = {
     <aside class="container ts-close">
       <img src="/assets/henk-oelofse-480.webp" loading="lazy" width="480" height="480" alt="Henk Oelofse">
       <div><p class="ts-tag">Henk Oelofse / Founder and paid social editor</p>
-      <h2>Bring one client brief.</h2><p>Henk builds your AI workflows around the tools your agency already uses. Start with one workflow and build your AI team as you grow. You approve what goes live.</p>
+      <h2>Bring one client brief.</h2>
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
