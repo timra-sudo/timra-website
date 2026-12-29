@@ -201,7 +201,7 @@ export const servicesPage = {
     <header class="container ts-intro">
       <div><p class="ts-tag">Timra / Services for marketing agencies</p>
       <h1>Build your own <em>AI content team.</em></h1>
-      <p>Choose from four AI workflows built for your agency.</p>
+      <p>Choose from four AI workflows built for you.</p>
       ${book()} <a class="ts-down" href="#service-catalog">Explore workflows ↓</a></div>
       <figure aria-label="Content formats" class="ts-stack">
         ${['carousel','ad','reel'].map((name,i)=>`<img width="${[176,220,180][i]}" height="${[220,275,320][i]}" src="/assets/timra-example-${name}.webp" alt="${name === 'carousel' ? 'Carousel design' : name === 'ad' ? 'Video ad' : 'Short-form Reel'}" fetchpriority="${i===2?'high':'auto'}">`).join('')}
