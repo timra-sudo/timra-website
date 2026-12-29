@@ -20,7 +20,7 @@ const offers = [
       ['Choose your content format', 'Choose your format in Claude before your AI team starts writing.'],
       ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
       ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
-      ['Review and approve', 'Review drafts and request changes in Claude. Your team checks the content and brand fit before anything goes live.'],
+      ['Review and approve', 'Review drafts in Claude. Ask for changes in your own way. Your team checks the content and brand fit before anything goes live.'],
       ['Publish and improve', 'Schedule approved posts in Buffer with connected accounts. Check how they perform and use the results to plan your next posts.']
     ],
     more: [
@@ -36,7 +36,7 @@ const offers = [
     build: 'We build a workflow to create video and image ads, manage Meta campaigns and guide your next test.',
     steps: [
       ['Create ads that speak to your buyers', 'Share your offer and audience in Claude. Your AI team researches what matters to them, writes strong hooks and creates ads with different messages.'],
-      ['Launch your campaigns', 'Approve the ads and set your budget. Timra can set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
+      ['Launch your campaigns', 'Approve the ads and set your budget. The agents can set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
       ['See what is working', 'Track clicks, enquiries and cost per lead in Meta Ads Manager. Share results in Google Sheets where agreed and use them to improve your next ads.']
     ],
     more: [['More control', 'Agree on your campaign goals, reporting and management scope upfront. You control the budget and approve what goes live.']],
@@ -74,7 +74,7 @@ const organicFormats = [
   {
     id: 'video', tools: ['capcut','premiere','higgsfield','remotion','elevenlabs'], label: 'Short-form organic video', detail: 'Reel or short',
     writing: ['Write a script people want to finish', 'Research hooks that are working now. Write a compelling opening, build curiosity and give viewers a reason to watch right up to the end.'],
-    production: ['Produce your short-form video', 'Film yourself or go faceless with motion graphics, realistic AI footage, licensed stock or a mix. Edit for pacing, captions and sound.']
+    production: ['Produce your short-form video', 'Film yourself or go faceless with motion graphics, realistic AI footage, licensed stock or a mix. The agents edit for pacing, captions and sound.']
   },
   {
     id: 'carousel', tools: ['canva','photoshop'], label: 'Carousel', detail: 'Swipeable slides',
