@@ -195,12 +195,12 @@ function feature(o, i) {
 
 export const servicesPage = {
   path: '/services/', title: 'AI Content Creation, Editing & Meta Ads for Agencies',
-  heading: 'Build your agency’s AI content team.',
+  heading: 'Build your own AI content team.',
   description: 'Build and connect custom AI workflows for organic content, Meta ads, video editing and batch ad production with Timra.',
   render: () => `<div class="ts">
     <header class="container ts-intro">
       <div><p class="ts-tag">Timra / Services for marketing agencies</p>
-      <h1>Build your agency’s <em>AI content team.</em></h1>
+      <h1>Build your own <em>AI content team.</em></h1>
       <p>Choose from four AI workflows built for your agency.</p>
       ${book()} <a class="ts-down" href="#service-catalog">Explore workflows ↓</a></div>
       <figure aria-label="Content formats" class="ts-stack">
