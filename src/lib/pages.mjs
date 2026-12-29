@@ -96,7 +96,7 @@ const fixed = [
     path: sprintPath, title: '7-Day Workflow Fix Sprint', heading: '7-Day Workflow Fix Sprint',
     description: 'Get one small-business workflow built, tested and documented in seven days. Fixed scope with local pricing for South Africa, the UK and the US.',
     intro: 'Bring us one repetitive task. We’ll build and test it, then show your team how to run it.',
-    service: true, crumbs: serviceCrumb, heroLink: bookingLink('Discuss your workflow', 'button primary'),
+    service: true, crumbs: serviceCrumb, heroLink: bookingLink('Discuss My Workflow', 'button primary'),
     render: (p) => `${intro(p, 'Fixed-scope service')}
       <section class="section"><div class="container detail-grid">
         <div class="prose"><h2>What’s included</h2><ul><li>One workflow with a baseline and clear success checks.</li><li>Setup and tests in the agreed tools, including edge cases.</li><li>Setup notes and a recorded walkthrough.</li><li>14 days of fixes for issues within the agreed scope.</li></ul>
@@ -205,7 +205,7 @@ function contact(page, settings) {
           <label for="task">What would you like help with?</label>
           <textarea id="task" name="task" rows="3" maxlength="1200" placeholder="A sentence or two is enough." required></textarea>
           <div hidden><label for="company-site">Company website</label><input id="company-site" name="website" maxlength="200" tabindex="-1" autocomplete="off"></div>
-          <div class="actions"><button type="submit" class="button primary" id="send-brief">Send enquiry</button></div>
+          <div class="actions"><button type="submit" class="button primary" id="send-brief">Send My Enquiry</button></div>
           <p class="small" id="brief-feedback" role="status"></p>
           <p class="small">${link('/privacy/', 'How we handle your details')}</p>
         </form>` : `
@@ -214,7 +214,7 @@ function contact(page, settings) {
       </div>
       <aside class="side-panel"><h2>Prefer to talk?</h2>
       <p>In 30 minutes, we’ll talk through what’s slowing your team down and where automation could help.</p>
-      ${bookingLink('Book a Strategy Call', 'button outline')}
+      ${bookingLink('Book My Strategy Call', 'button outline')}
       </aside>
     </div></section>
     ${settings.directEnquiry ? `<script src="/assets/creative-enquiry.js?v=short-form" data-enquiry-options="${esc(JSON.stringify(enquiryOptions))}" defer></script>` : ''}`;
@@ -223,7 +223,7 @@ function contact(page, settings) {
 const servicePages = services.map((service) => ({
   path: servicePath(service.slug), title: service.title, heading: service.title, description: service.description,
   intro: service.summary, service, crumbs: serviceCrumb, crumbLabel: service.short,
-  heroLink: bookingLink('Discuss your workflow', 'button primary'), render: serviceDetail,
+  heroLink: bookingLink('Discuss My Workflow', 'button primary'), render: serviceDetail,
 }));
 
 const marketPages = markets.map((market) => ({

@@ -6,7 +6,7 @@ const adGuide = '/insights/automate-paid-social-ad-variations/';
 function enquire(service, className = 'text-link') {
   const url = new URL(packageBookingUrls[service.packageId] ?? bookingUrl);
   url.searchParams.set('a2', 'I’m interested in ' + service.title + '.');
-  return `<a class="${className}" href="${esc(url.href)}" target="_blank" rel="noopener">Enquire<span class="sr-only"> about ${esc(service.title)}</span>${icon()}</a>`;
+  return `<a class="${className}" href="${esc(url.href)}" target="_blank" rel="noopener">Discuss My Project<span class="sr-only"> about ${esc(service.title)}</span>${icon()}</a>`;
 }
 
 const offers = [
@@ -150,7 +150,7 @@ function selectorGraphic(i) {
 function book(offer) {
   const url = new URL(bookingUrl);
   if (offer) url.searchParams.set('a2', 'I’m interested in ' + offer.title + '.');
-  return link(url.href, offer ? 'Discuss ' + offer.short : 'Book a strategy call', 'button primary', '↗', true);
+  return link(url.href, offer ? ({'content-production':'Discuss My Organic Content','paid-social':'Discuss My Meta Ads','capcut-workflow':'Discuss My Editing System','batch-ads':'Discuss My Batch Ads'}[offer.id]) : 'Book My Strategy Call', 'button primary', '↗', true);
 }
 
 function feature(o, i) {
@@ -202,6 +202,10 @@ export const servicesPage = {
       <div><p class="ts-tag">Timra / Services for marketing agencies</p>
       <h1>Build your own <em>AI content team.</em></h1>
       <p>Choose from four AI workflows built for you.</p>
+      <ul class="ts-hero-checks">
+        <li><span aria-hidden="true">✓</span>No AI slop.</li>
+        <li><span aria-hidden="true">✓</span>No back-and-forth prompting.</li>
+      </ul>
       ${book()} <a class="ts-down" href="#service-catalog">Explore workflows ↓</a></div>
       <figure aria-label="Content formats" class="ts-stack">
         ${['carousel','ad','reel'].map((name,i)=>`<img width="${[176,220,180][i]}" height="${[220,275,320][i]}" src="/assets/timra-example-${name}.webp" alt="${name === 'carousel' ? 'Carousel design' : name === 'ad' ? 'Video ad' : 'Short-form Reel'}" fetchpriority="${i===2?'high':'auto'}">`).join('')}
@@ -222,7 +226,7 @@ export const servicesPage = {
       <div><p class="ts-tag">Henk Oelofse / Founder and paid social editor</p>
       <h2>Bring one client idea.</h2>
       <p>No AI slop. No back-and-forth prompting.</p>
-      ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
+      ${link(bookingUrl,'Book My Strategy Call','button primary','↗',true)}</div>
     </aside>
     <script src="/assets/services-studio.js?v=workflow-selector-1" defer></script>
   </div>`,

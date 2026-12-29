@@ -58,7 +58,7 @@ export const offerPages = [
       ${section(`<h2>Where this can help</h2>
         ${questions(departmentExamples)}`)}
       ${section(`<h2>Start with one workflow</h2><p>Use the free audit to choose a first task. Book the sprint for one eligible workflow or request a quote for a larger build.</p>
-        <div class="actions">${bookingLink('Explore the free workflow audit', 'button primary')}${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>`)}`,
+        <div class="actions">${bookingLink('Get My Free Workflow Audit', 'button primary')}${link('/services/workflow-fix-sprint/', 'See sprint scope and pricing')}</div>`)}`,
   },
   {
     path: '/learn/', title: 'Practical AI Automation Guides', heading: 'Timra Learn',
