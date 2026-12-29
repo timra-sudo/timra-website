@@ -171,7 +171,7 @@ export function htmlHead(page, settings) {
       <meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
     <link rel="icon" href="/assets/timra-favicon.png" type="image/png">
     <link rel="stylesheet" href="/site.css">
-    ${page.path === '/services/' ? '<link rel="stylesheet" href="/assets/services-studio.css?v=workflow-map-1">' : page.path === '/services/paid-social-ads-automation/' ? '<link rel="stylesheet" href="/assets/service-catalog.css">' : ''}
+    ${page.path === '/services/' ? '<link rel="stylesheet" href="/assets/services-studio.css?v=organic-formats-1">' : page.path === '/services/paid-social-ads-automation/' ? '<link rel="stylesheet" href="/assets/service-catalog.css">' : ''}
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
     ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}

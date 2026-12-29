@@ -13,18 +13,19 @@ const offers = [
   {
     id: 'content-production', short: 'Organic content', title: 'Organic Content Creation + Social Media Management',
     fit: 'Agencies managing social media', benefit: 'Automate the path from content ideas to published posts.',
-    headline: 'From idea to published content.', image: 'timra-example-carousel', caption: 'Carousel production',
+    headline: 'From idea to published content.', image: 'timra-example-carousel', caption: 'Organic content production',
     build: 'We build an AI workflow that researches, writes, creates and helps manage your social content in one place.',
     steps: [
       ['Start with your brief', 'Your AI team researches your audience, goals and content that is working in your niche. Choose from five concepts.'],
-      ['Write a script people want to finish', 'Research hooks that are working now. Write a compelling opening, keep curiosity alive and give viewers a reason to watch right up to the end.'],
-      ['Create your content', 'Choose Reels, carousels or static posts. Film yourself or go faceless with motion graphics, realistic AI footage, licensed stock or a mix.'],
+      ['Choose your content format', 'Decide what you want to create before your AI team starts writing.'],
+      ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
+      ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
       ['Review and approve', 'Ask for changes in plain language. Your team checks the edit, captions and brand fit before anything goes live.'],
       ['Publish and improve', 'Schedule posts, track what keeps people watching and use the results to plan your next round of content.']
     ],
     more: [
       ['Research', 'Find strong hooks, questions and trends across accessible Instagram, TikTok, Facebook, YouTube and Reddit content. Use real performance data where available.'],
-      ['Your style', 'Share a reference or choose a style. Get a script, shot list, editing direction and captions tailored to your brand. Timra can set up footage uploads and use Higgsfield to create and review AI footage.']
+      ['Your style', 'Share a reference or choose a style. Get writing and visual direction tailored to your format and brand. For video, Timra can set up footage uploads and use Higgsfield to create and review AI footage.']
     ],
     hand: 'Your AI content team, calendar, approved posts and reporting. Keep editable files and add publishing or ongoing management to your workflow as needed.'
   },
@@ -69,6 +70,35 @@ const offers = [
   }
 ];
 
+const organicFormats = [
+  {
+    id: 'video', label: 'Short-form organic video', detail: 'Reel or short',
+    writing: ['Write a script people want to finish', 'Research hooks that are working now. Write a compelling opening, build curiosity and give viewers a reason to watch right up to the end.'],
+    production: ['Produce your short-form video', 'Film yourself or go faceless with motion graphics, realistic AI footage, licensed stock or a mix. Edit for pacing, captions and sound.']
+  },
+  {
+    id: 'carousel', label: 'Carousel', detail: 'Swipeable slides',
+    writing: ['Write a story worth swiping through', 'Start with a strong cover hook, write clear copy for each slide and build toward a takeaway or call to action.'],
+    production: ['Design your carousel', 'Turn the slide-by-slide copy into branded layouts and visuals. Check the reading order and mobile legibility before review.']
+  },
+  {
+    id: 'static', label: 'Static post', detail: 'Single image',
+    writing: ['Write a headline that grabs attention', 'Create a clear headline, short on-image copy and a caption with a natural next step.'],
+    production: ['Design your static post', 'Create one branded image with a clear focal point, readable text and the correct platform dimensions.']
+  }
+];
+
+function formatChoices() {
+  return `<fieldset class="ts-format-picker" disabled>
+    <legend class="sr-only">Choose the type of organic content</legend>
+    ${organicFormats.map(format => `<label class="ts-format-choice">
+      <input type="radio" name="organic-format" value="${format.id}" data-writing-title="${esc(format.writing[0])}" data-writing-body="${esc(format.writing[1])}" data-production-title="${esc(format.production[0])}" data-production-body="${esc(format.production[1])}"${format.id === 'video' ? ' checked' : ''}>
+      <strong>${format.label}</strong><span>${format.detail}</span>
+    </label>`).join('')}
+    <span class="ts-format-status sr-only" role="status"></span>
+  </fieldset>`;
+}
+
 function book(offer) {
   const url = new URL(bookingUrl);
   if (offer) url.searchParams.set('a2', 'I’m interested in ' + offer.title + '.');
@@ -82,10 +112,13 @@ function feature(o, i) {
         <p class="ts-tag">Workflow 0${i+1} / ${o.title}</p><h2>${o.headline}</h2>
         <p class="ts-build">${o.build}</p>
         <figure class="ts-art">
-          <img width="${[176,1000,432,220][i]}" height="${[220,1056,768,275][i]}" loading="lazy" decoding="async" src="/assets/${o.image}.webp" alt="${o.caption}">
+          ${i === 0 ? `<div class="ts-organic-media">
+            <img width="176" height="220" loading="lazy" decoding="async" src="/assets/${o.image}.webp" alt="Carousel design">
+            <img width="180" height="320" loading="lazy" decoding="async" src="/assets/timra-example-reel.webp" alt="Short-form organic video">
+          </div>` : `<img width="${[176,1000,432,220][i]}" height="${[220,1056,768,275][i]}" loading="lazy" decoding="async" src="/assets/${o.image}.webp" alt="${o.caption}">`}
           <figcaption><small>${o.caption}</small>
           ${[
-            'Idea + research|Hook + script|Create content|Review + approve|Publish + improve',
+            'Idea + research|Choose format|Write content|Create content|Review + approve|Publish + improve',
             'Create ads|Launch in Meta|Track + improve',
             'Upload footage|Edit + design|Review + export',
             'Choose your brief|Create ad versions|Approve + export'
@@ -100,7 +133,7 @@ function feature(o, i) {
               <div><strong>I need ideas</strong><span>Find new angles</span></div>
             </div>
             <div class="ts-merge" aria-hidden="true"></div>` : ''}
-            <div class="ts-step"><small aria-hidden="true">0${n+1}</small><div><h3>${title}</h3><p>${body}</p></div></div>
+            <div class="ts-step"${i === 0 && n === 2 ? ' data-format-stage="writing"' : i === 0 && n === 3 ? ' data-format-stage="production"' : ''}><small aria-hidden="true">0${n+1}</small><div><h3>${title}</h3><p>${body}</p></div>${i === 0 && n === 1 ? formatChoices() : ''}</div>
             ${n < o.steps.length-1 ? '<div class="ts-connector" aria-hidden="true"></div>' : ''}
           </li>`).join('')}
         </ol>
@@ -138,7 +171,7 @@ export const servicesPage = {
       <p>No AI slop. No back-and-forth prompting.</p>
       ${link(bookingUrl,'Book a call to choose a service','button primary','↗',true)}</div>
     </aside>
-    <script src="/assets/services-studio.js?v=workflow-map-1" defer></script>
+    <script src="/assets/services-studio.js?v=organic-formats-1" defer></script>
   </div>`,
 };
 

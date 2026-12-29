@@ -17,3 +17,25 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'-15% 0px -30% 0px'});
   features.forEach(section => section.querySelectorAll('.ts-step').forEach(step=>observer.observe(step)));
 }
+
+// Let visitors follow the content-specific workflow without leaving the page.
+const organic = document.querySelector('#content-production');
+const picker = organic?.querySelector('.ts-format-picker');
+if (picker) {
+  const updateFormat = (announce = false) => {
+    const choice = picker.querySelector('input:checked');
+    if (!choice) return;
+    for (const stage of ['writing', 'production']) {
+      const card = organic.querySelector(`[data-format-stage="${stage}"]`);
+      card.querySelector('h3').textContent = choice.dataset[`${stage}Title`];
+      card.querySelector('p').textContent = choice.dataset[`${stage}Body`];
+    }
+    if (announce) {
+      picker.querySelector('[role="status"]').textContent =
+        `${choice.closest('label').querySelector('strong').textContent} selected. The writing and creation steps have been updated.`;
+    }
+  };
+  picker.disabled = false;
+  picker.addEventListener('change', () => updateFormat(true));
+  updateFormat();
+}

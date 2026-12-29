@@ -168,3 +168,32 @@
  .ts-flow .ts-step p{font-size:16px}
  .ts-branches>div{padding:11px 9px}
 }
+
+/* The organic path branches by format before the writing stage. */
+.ts-organic-media{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;gap:5px;min-width:0}
+.ts-organic-media img{height:auto;width:100%;max-height:260px;object-fit:contain;filter:drop-shadow(0 5px 8px #0005)}
+.ts-organic-media img:first-child{transform:rotate(-5deg) translateX(4px)}
+.ts-organic-media img:last-child{transform:rotate(5deg) translateX(-4px)}
+.ts-format-picker{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;width:100%;min-width:0;padding:4px 0 0;margin:0;border:0;
+}
+.ts-format-choice{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  min-width:0;padding:10px;border:1px solid #b3c0ae;border-radius:9px;background:#f1f4ee;
+  color:#1b2118;line-height:1.25;cursor:pointer;transition:background .18s,border-color .18s;
+}
+.ts-format-choice input{width:17px;height:17px;accent-color:#56770b;margin:0 0 2px;cursor:pointer}
+.ts-format-choice strong{font:700 clamp(13px,1.15vw,16px)/1.2 var(--body);overflow-wrap:anywhere}
+.ts-format-choice span{font:13px/1.3 var(--body);color:#415049}
+.ts-format-choice:has(input:checked){background:#e6f7bb;border-color:#6a842c;box-shadow:inset 0 0 0 1px #6a842c}
+.ts-format-choice:hover{border-color:#6a842c}
+.ts-format-choice:focus-within{outline:2px solid #304308;outline-offset:2px}
+.ts-format-picker:disabled .ts-format-choice{cursor:default}
+@media(max-width:540px){
+ .ts-format-picker{grid-template-columns:1fr;gap:6px}
+ .ts-format-choice{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center;padding:10px}
+ .ts-format-choice input{grid-row:1/3;margin:0}
+ .ts-format-choice strong,.ts-format-choice span{grid-column:2}
+ .ts-format-choice strong{font-size:14px}
+}
