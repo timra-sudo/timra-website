@@ -139,7 +139,7 @@ function feature(o, i) {
         </ol>
         <details><summary>${['How we research and produce','How we manage ads','How we finish the edit','Choose your batch size'][i]}</summary>
         ${o.more.map(([label,body])=>`<p><strong>${label}.</strong> ${body}</p>`).join('')}</details>
-        <h3>What you keep</h3><p>${o.hand}</p>${book(o)}
+        <details><summary>What you keep</summary><p>${o.hand}</p></details>${book(o)}
       </div>
     </div>
   </section>`;
