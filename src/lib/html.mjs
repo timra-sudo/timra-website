@@ -23,7 +23,7 @@ const socialCards = {
 };
 
 const navItems = [
-  ['/services/', 'Services'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'], ['/about/', 'About'],
+  ['/services/', 'Workflows'], ['/pricing/', 'Pricing'], ['/custom/', 'Custom AI'], ['/learn/', 'Guides'], ['/about/', 'About'],
 ];
 
 export function chromeStart(page) {
