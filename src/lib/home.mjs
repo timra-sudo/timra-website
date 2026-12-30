@@ -4,6 +4,8 @@ import { productionBenchmark } from './production-results.mjs';
 import { contentSystemProof } from './proof.mjs';
 import { campaignSystemProof } from './campaign-proof.mjs';
 import { agentShowcase } from './positioning.mjs';
+import { packagesSection } from './conversion.mjs';
+import { ecosystemSection, differentiationSection } from './system-difference.mjs';
 
 export function serviceCards() {
   return `<div class="cards">${services.map((service) => `<article class="service-card">
@@ -161,11 +163,13 @@ function campaignPreview() {
   const ad = 'https://trycrush.ai/ad-library/ad/1485929809597061';
   return `<figure class="creative-preview" aria-labelledby="creative-preview-label" data-campaign-flow>
     <figcaption id="creative-preview-label" class="campaign-source"><span class="campaign-signal" aria-hidden="true"></span> Client brief + raw footage</figcaption>
+    <div class="timra-hero-platforms" aria-label="Supported AI workspace options"><span><i class="tool-mark" data-tool="openai" aria-hidden="true"></i>ChatGPT</span><span class="timra-platform-or">or</span><span><i class="timra-claude-mark" aria-hidden="true"></i>Claude</span></div>
     <div class="campaign-connector" aria-hidden="true"></div>
     <ol class="campaign-agents" aria-label="Agents in the creative workflow">
       ${['atlas', 'nova', 'pixel'].map(id => `<li>${agentLabel(id, true)}<span class="campaign-activity" aria-hidden="true"></span></li>`).join('')}
     </ol>
     <div class="campaign-connector" aria-hidden="true"></div>
+    <div class="timra-hero-approval"><span aria-hidden="true">✓</span> Editor reviews and approves</div>
     <ul class="campaign-outputs" aria-label="Public examples of finished content formats">
       <li><a href="${reel}">
         <span class="campaign-example-media phone-preview"><img src="/assets/timra-example-reel.webp" width="180" height="320" alt="Sarah Snow holding a hand-lettered sign in a vertical storytelling Reel" decoding="async"><i aria-hidden="true">▶</i></span>
@@ -193,8 +197,8 @@ const productionPhases = [
 ];
 
 const promptPlatforms = [
-  ['ChatGPT Codex', '', 'openai'],
-  ['Claude Code', '', 'claude-code'],
+  ['ChatGPT / Codex', '', 'openai'],
+  ['Claude / Claude Code', '', 'claude-code'],
 ];
 
 const creativeTools = [
@@ -219,9 +223,9 @@ function toolGrid(tools, className = '') {
 
 function clientWorkspace() {
   const stages = [
-    ['We build your system', 'We set up your agents and teach them your brand rules.'],
+    ['We build your system', 'We connect your agents, tools and brand rules into a workflow.'],
     ['Your team opens it', 'Use your own account in the agreed AI workspace or connected app.'],
-    ['Give it an instruction', 'Start with a simple prompt.'],
+    ['Give it an instruction', 'Tell your AI team what you need in your own words.'],
     ['Your agents get to work', 'Agents plan, produce and check the work.'],
     ['Review the output', 'Your team approves the drafts and calendar.'],
   ];
@@ -276,17 +280,18 @@ function creativeWorkflow() {
 
 
 const creativeFaq = [
-  ['Should I start with an assistant or a workflow?', 'Choose Starter for one tailored assistant, Sprint for one repeat task, Production System for one brand, or Creative Engine for several workflows.'],
-  ['Does my team need to code?', 'No. Timra sets up the system and shows your team how to run it.'],
-  ['Can I use ChatGPT or Claude Code?', 'Yes. We agree on a supported setup based on your tools, access and workflow.'],
-  ['Do we use our own accounts and computers?', 'Yes. We install on approved workstations where needed and use your authorised accounts. Software subscriptions are separate.'],
-  ['What if a tool connection stops working?', 'You can ask Timra to troubleshoot or arrange ongoing support. Major changes are quoted separately.'],
-  ['Can you automate work outside marketing?', 'Yes. We also build systems for reports, spreadsheets, documents and repeat admin tasks.'],
-  ['Where does the system live?', 'We agree on your AI platform or a connected workspace before we build.'],
-  ['Who approves and publishes?', 'Your team approves the work. We agree which channels can publish from the workflow.'],
-  ['Can my editors change the work?', 'Where supported, your editor can change cuts and captions in CapCut. Some graphics are delivered as finished clips.'],
-  ['Will it follow each client’s brand?', 'We keep each client’s files, brand rules and approvals separate.'],
-  ['Can it help with comments?', 'On supported channels, we can sort comments and draft replies for your team to review.'],
+  ['Why pay if AI agents are free?', 'Free agents are useful. You pay Timra to connect, customise, test and hand over a working system.'],
+  ['How is Timra different from downloading skills?', 'Skills are instructions. We connect the right ones into a repeatable process around your tools and brand.'],
+  ['Can you build it in ChatGPT or Claude?', 'Yes, where supported. We agree on the workspace, access and tools before we build.'],
+  ['Do I need technical experience?', 'No. We set up the workflow and show your team how to run it.'],
+  ['Will my content look AI-generated?', 'We use your brand rules, creative tools, quality checks and your team’s approval.'],
+  ['Can the AI team understand my brand?', 'We configure it with your approved brand kit, audience and examples.'],
+  ['Can it work across multiple clients?', 'Yes, if included in scope. We keep client files, rules and approvals separate.'],
+  ['Do I own my workflow?', 'Where supported, you use your own accounts and keep your files and customised workflow. Licences and handover are agreed upfront.'],
+  ['Can my existing team use it?', 'Yes. We provide a walkthrough or training, and editable files where supported.'],
+  ['Are subscriptions included?', 'No. Third-party plans and usage costs may be separate. We confirm them before the build.'],
+  ['What happens after the build?', 'We test your system, hand it over and offer optional maintenance if you need it.'],
+  ['Can I start with one workflow and expand?', 'Yes. Start with one repeat task, then connect more workflows as your needs grow.'],
 ];
 
 function benefitMarquee() {
@@ -295,10 +300,10 @@ function benefitMarquee() {
     'Test more campaigns.',
     'Create faster.',
     'Stay on brand.',
-    'Reduce production costs.',
-    'Improve campaign performance.',
-    'Increase profitability.',
-    'Scale without growing your team.',
+    'Spend less time on repeat work.',
+    'Make creative testing easier.',
+    'Protect your margins.',
+    'Make room for more clients.',
   ];
   const copy = `<div class="benefit-marquee-copy">${phrases.map(phrase =>
     `<span class="benefit-marquee-item">${esc(phrase)}</span>`).join('')}</div>`;
@@ -316,9 +321,10 @@ export function home() {
       <div class="hero-copy">
         <p class="eyebrow"><i></i>AI automation for marketing agencies</p>
         <h1>Your business.<br>Your own <em>AI team.</em></h1>
-        <p class="lede">We build AI content production systems for marketing agencies. Turn a client brief into Reels, carousels and ad variations your editors can review and finish.</p>
+        <p class="lede">We build your AI team to produce more content, test more ads and cut repeat work in the tools you already use.</p>
+        <ul class="timra-hero-checks"><li><span aria-hidden="true">✓</span>No AI slop.</li><li><span aria-hidden="true">✓</span>No back-and-forth prompting.</li><li><span aria-hidden="true">✓</span>No generic instructions.</li></ul>
         <div class="actions">
-          ${bookingLink('Build My Creative System', 'button primary')}
+          ${bookingLink('Build My AI Team', 'button primary')}
           ${link('#campaign-system', 'See It in Action', 'text-link')}
         </div>
       </div>
@@ -329,8 +335,9 @@ export function home() {
   ${productionBenchmark(true)}
   ${campaignSystemProof()}
   ${contentSystemProof()}
-  ${creativeWorkflow()}
+  ${ecosystemSection()}
   ${clientWorkspace()}
+  ${packagesSection()}
   <section class="section" id="capabilities"><div class="container split-section">
     <div><p class="eyebrow"><i></i>Timra Custom AI</p><h2>Custom AI for other businesses.</h2>
       <p class="lede">Get a custom AI assistant or automate reports, spreadsheets and follow-ups.</p>
@@ -341,9 +348,10 @@ export function home() {
   <section class="section" id="faq"><div class="container split-section"><h2>Questions before we build?</h2>
     <div class="faq">${creativeFaq.map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div>
   </div></section>
+  ${differentiationSection()}
   <section class="wrap-cta"><div class="container end-cta">
     <h2>What would you like to automate first?</h2>
-    ${bookingLink('Build My Creative System', 'button primary')}
+    ${bookingLink('Book My Strategy Call', 'button primary')}
   </div></section>
   <script src="/assets/creative-workflow.js?v=production-proof" defer></script>`;
 }

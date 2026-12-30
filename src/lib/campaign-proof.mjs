@@ -34,8 +34,8 @@ export function campaignSystemProof() {
       <div class="campaign-system-grid">
         <div class="campaign-system-copy">
           <p class="eyebrow"><i></i>AI campaign systems</p>
-          <h2 id="campaign-system-title">Give it the brand. <em>Get a campaign built to win.</em></h2>
-          <p class="campaign-system-lede">Generic prompts can churn out AI slop with weak hooks and no clear reason to buy. We set up your AI team to follow your client’s brand and turn their offer into ads, Reels and carousels you can test for clicks and sales.</p>
+          <h2 id="campaign-system-title">Give it the brand. <em>Get a campaign ready to test.</em></h2>
+          <p class="campaign-system-lede">More content shouldn’t mean worse content. We build your AI team around the offer, audience and brand, with quality checks and human approval before launch.</p>
           <ul class="campaign-system-agents" aria-label="Example agent handoff">
             ${agents.map(([mark, name, role, action]) => `<li>
               <span class="campaign-system-icon" aria-hidden="true">${mark}</span>

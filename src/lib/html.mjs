@@ -29,7 +29,7 @@ const navItems = [
 export function chromeStart(page) {
   const links = navItems.map(([url, label]) =>
     `<a href="${url}"${page.path.startsWith(url) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
-  const bookCall = bookingLink('Build My Creative System', 'button outline');
+  const bookCall = bookingLink('Build My AI Team', 'button outline');
   return `
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
@@ -79,7 +79,7 @@ export function htmlHead(page, settings) {
     {
       '@type': 'Organization', '@id': org, name: 'Timra', url: absolute('/'),
       logo: { '@type': 'ImageObject', url: absolute('/assets/timra-logo.png') },
-      description: 'Timra builds custom AI agents and content production workflows for marketing agencies.',
+      description: 'Timra builds customised, connected AI systems and content production workflows for marketing agencies.',
       areaServed: countries.map(country),
       ...(settings.email ? { email: settings.email } : {}),
     },
@@ -171,10 +171,11 @@ export function htmlHead(page, settings) {
       <meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
     <link rel="icon" href="/assets/timra-favicon.png" type="image/png">
     <link rel="stylesheet" href="/site.css">
-    ${page.path === '/services/' ? '<link rel="stylesheet" href="/assets/services-studio.css?v=hero-checks-1">' : page.path === '/services/paid-social-ads-automation/' ? '<link rel="stylesheet" href="/assets/service-catalog.css">' : ''}
+    ${page.path === '/services/' ? '<link rel="stylesheet" href="/assets/services-studio.css?v=connected-team-1">' : page.path === '/services/paid-social-ads-automation/' ? '<link rel="stylesheet" href="/assets/service-catalog.css">' : ''}
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
     ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}
+    ${['/', '/pricing/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/system-difference.css?v=connected-team-1">' : ''}
     <link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
     ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
   `;

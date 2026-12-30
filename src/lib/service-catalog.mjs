@@ -21,7 +21,7 @@ const offers = [
       ['Write for your format', 'Create a strong hook and retention-focused video script, a slide-by-slide carousel or punchy copy for a static post.'],
       ['Create your content', 'Produce the video, design the carousel or create a single-image post in your brand’s style.'],
       ['Review and approve', 'Review drafts in Claude. Ask for changes in your own way. Your team checks the content and brand fit before anything goes live.'],
-      ['Publish and improve', 'Schedule approved posts in Buffer with connected accounts. Check how they perform and use the results to plan your next posts.']
+      ['Publish and improve', 'Schedule approved posts in Buffer where supported, using connected accounts. Check how they perform and use the results to plan your next posts.']
     ],
     more: [
       ['Research', 'Find strong hooks, questions and trends across accessible Instagram, TikTok, Facebook, YouTube and Reddit content. Use real performance data where available.'],
@@ -32,11 +32,11 @@ const offers = [
   {
     id: 'paid-social', short: 'Managed Meta ads', title: 'Paid Social Ad + Meta Ads Management',
     fit: 'Agencies running Facebook and Instagram ads', benefit: 'Automate ad creation and connect it to campaign management.',
-    headline: 'Create, launch and improve your ads.', image: 'forma-ai-campaign-creative-review', caption: 'FORMA · Ad review workflow',
+    headline: 'Create, launch and improve your ads.', image: 'forma-ai-campaign-creative-review', caption: 'FORMA · Concept workflow',
     build: 'We build a workflow to create video and image ads, manage Meta campaigns and guide your next test.',
     steps: [
       ['Create ads that speak to your buyers', 'Share your offer and audience in Claude. Your AI team researches what matters to them, writes strong hooks and creates ads with different messages.'],
-      ['Launch your campaigns', 'Approve the ads and set your budget. The agents can set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
+      ['Launch your campaigns', 'Approve the ads and set your budget. With approved access, the agents can help set up, launch and manage your Facebook and Instagram campaigns in Meta Ads Manager.'],
       ['See what is working', 'Track clicks, enquiries and cost per lead in Meta Ads Manager. Share results in Google Sheets where agreed and use them to improve your next ads.']
     ],
     more: [['More control', 'Agree on your campaign goals, reporting and management scope upfront. You control the budget and approve what goes live.']],
@@ -209,7 +209,7 @@ export const servicesPage = {
       ${book()} <a class="ts-down" href="#service-catalog">Explore workflows ↓</a></div>
       <figure aria-label="Content formats" class="ts-stack">
         ${['carousel','ad','reel'].map((name,i)=>`<img width="${[176,220,180][i]}" height="${[220,275,320][i]}" src="/assets/timra-example-${name}.webp" alt="${name === 'carousel' ? 'Carousel design' : name === 'ad' ? 'Video ad' : 'Short-form Reel'}" fetchpriority="${i===2?'high':'auto'}">`).join('')}
-        <figcaption>Carousel · Reel · Ad</figcaption>
+        <figcaption>Format references · Carousel · Reel · Ad</figcaption>
       </figure>
     </header>
     <nav id="service-catalog" aria-label="Choose an automation workflow"><div class="container">
@@ -225,7 +225,7 @@ export const servicesPage = {
       <img src="/assets/henk-oelofse-480.webp" loading="lazy" width="480" height="480" alt="Henk Oelofse">
       <div><p class="ts-tag">Henk Oelofse / Founder and paid social editor</p>
       <h2>Bring one client idea.</h2>
-      <p>No AI slop. No back-and-forth prompting.</p>
+      <p>We connect the agents, tools and checks for you. You get a workflow built for your business, with a clear handover.</p>
       ${link(bookingUrl,'Book My Strategy Call','button primary','↗',true)}</div>
     </aside>
     <script src="/assets/services-studio.js?v=workflow-selector-1" defer></script>

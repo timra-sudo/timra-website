@@ -40,7 +40,7 @@ function marketDetail(page, market) {
     <section class="section"><div class="container detail-grid">
       <div class="prose"><h2>Where to start</h2>${market.advice.map(([title, body]) => `<h3>${esc(title)}</h3><p>${esc(body)}</p>`).join('')}</div>
       <aside class="side-panel"><p class="eyebrow"><i></i>7-Day Workflow Fix Sprint</p>
-      <p class="price mono">${esc(workflowSprintPrice)}</p><p>One workflow, tested and documented, with a recorded handover. We agree on software costs upfront.</p>
+      <p class="price mono">${esc(workflowSprintPrice)}</p><p>One workflow, tested and documented, with a recorded handover. One-time USD launch price, depending on scope. Software costs are separate.</p>
       ${link(sprintPath, 'See what’s included')}</aside>
     </div></section>
     ${prose(`<h2>Content production for marketing agencies</h2><p>Build a workflow around your client briefs, brand rules and editor approvals. Timra works with remote teams across South Africa, the UK and the US.</p>${link(creativePath, 'Explore creative automation for agencies')}`)}
@@ -69,9 +69,9 @@ const fixed = [
     heroLink: bookingLink('Build My Creative System', 'button primary'),
     render: (p) => `${intro(p, 'Creative production')}
       ${prose(`<h2>Get a system your editors can run</h2>
-        <p>We set up custom AI agents and reusable skills in the agreed ChatGPT Codex or Claude Code workspace. They use your brand rules and ad research to prepare Reels, carousels, Stories and paid ads.</p>
+        <p>Free agents are a useful starting point. We connect the right agents, brand rules and tools inside your supported ChatGPT or Claude workspace, then test the workflow with real briefs.</p>
         <p>We test the workflow on a real brief, train your team and hand over instructions. Your team can get editable CapCut or Canva projects and a scheduling handoff where the agreed tools support them.</p>
-        <div class="actions">${link('/results/', 'See Timra’s production results')}${link('/pricing/#packages', 'Compare setup times and scope')}</div>`)}
+        <div class="actions">${link('/results/', 'See Timra’s production results')}${link('/pricing/#packages', 'Compare launch pricing and scope')}</div>`)}
       ${prose(`<h2>Turn one brief into ads worth testing</h2>
         <p>Start with the audience, the offer and a reason someone hesitates to buy. Your agents can use those inputs to draft different hooks, scripts and visual directions for the same offer. Your editor chooses which angles to produce and checks each draft against the client’s brand.</p>
         <p>For example, one ad can show the time a buyer spends doing the work themselves. Another can show how setup works. The team can then compare how each message performs after launch.</p>
@@ -87,14 +87,14 @@ const fixed = [
   },
   {
     path: '/', title: 'AI Automation for Marketing Agencies', heading: 'Your business. Your own AI team.',
-    description: 'Timra builds custom AI agents for marketing agencies. Turn client briefs and raw footage into Reels, carousels and ad variations your editors can approve.',
+    description: 'Timra builds connected AI systems for marketing agencies. Produce more content, test more ads and reduce repeat work using your own tools.',
     motionStyles: true, render: home,
   },
   servicesPage,
   paidSocialPage,
   {
     path: sprintPath, title: '7-Day Workflow Fix Sprint', heading: '7-Day Workflow Fix Sprint',
-    description: 'Get one small-business workflow built, tested and documented in seven days. Fixed scope with local pricing for South Africa, the UK and the US.',
+    description: 'Get one customised workflow built, tested and documented. Scope-based launch pricing in USD for South Africa, the UK and the US.',
     intro: 'Bring us one repetitive task. We’ll build and test it, then show your team how to run it.',
     service: true, crumbs: serviceCrumb, heroLink: bookingLink('Discuss My Workflow', 'button primary'),
     render: (p) => `${intro(p, 'Fixed-scope service')}
@@ -106,9 +106,9 @@ const fixed = [
           ['Can you automate more than one task?', 'Choose one workflow with clear inputs and a result you can check.'],
           ['What if a workflow needs a person to approve it?', 'We add that review step and show your team how to pause the workflow.'],
         ])}</div>
-        <aside class="side-panel"><p class="eyebrow"><i></i>Fixed pricing</p><h2>Your sprint</h2>
+        <aside class="side-panel"><p class="eyebrow"><i></i>Launch pricing</p><h2>Your sprint</h2>
         <p class="price mono">${esc(workflowSprintPrice)}</p>
-        <p>Any additional software or usage costs are agreed before the build.</p></aside>
+        <p>One-time implementation fee. Final price depends on scope; software or usage costs may be separate.</p></aside>
       </div></section>${endCta()}`,
   },
   {
@@ -125,7 +125,7 @@ const fixed = [
   },
   {
     path: '/about/', title: 'About Timra', heading: 'AI systems built for real work.',
-    description: 'Meet Henk Oelofse, a paid social video editor and the founder of Timra, which builds AI agents and creative production workflows for marketing agencies.',
+    description: 'Meet Henk Oelofse, a paid social video editor and the founder of Timra, which builds connected AI systems for marketing agencies.',
     intro: 'We build and test AI systems that give agencies more time for creative work.',
     render: (p) => `${intro(p, 'About Timra')}<section class="section content-proof" aria-labelledby="founder-title"><div class="container detail-grid">
       <div class="prose">
@@ -139,7 +139,7 @@ const fixed = [
         sizes="(max-width: 780px) calc(100vw - 44px), (max-width: 1040px) calc((100vw - 100px) * .378), (max-width: 1336px) calc((100vw - 161px) * .378), 444px"
         width="480" height="480" decoding="async" alt="Henk Oelofse, founder of Timra"></figure>
     </div></section>
-    ${prose(`<h2>Why Timra exists</h2><p>We help agencies take a brief through creative production with fewer manual handoffs. We also build custom systems for recurring work in other businesses.</p>
+    ${prose(`<h2>Why Timra exists</h2><p>Free AI agents can be useful. We turn them into complete workflows around your tools, brand and goals, then test the system with your content. We also build systems for recurring work outside marketing.</p>
       <h2>How we work</h2><p>We measure the job, test real examples and agree who reviews the work. Your team gets clear handover notes.</p>${link('/method/', 'Read our testing method')} ${link('/services/', 'Explore what Timra builds')}`)}
     ${endCta()}`,
   },
@@ -230,7 +230,7 @@ const marketPages = markets.map((market) => ({
   path: marketPath(market.slug), title: 'Small Business Workflow Automation in ' + market.name,
   heading: 'Workflow automation in ' + market.name, description: market.description, intro: market.intro,
   crumbs: marketCrumb, crumbLabel: market.label ?? market.name, service: true, country: market.label ?? market.name,
-  heroLink: link(sprintPath, 'Explore the ' + workflowSprintPrice + ' sprint', 'button primary'),
+  heroLink: link(sprintPath, 'Explore My Workflow Options', 'button primary'),
   render: (page) => marketDetail(page, market),
 }));
 

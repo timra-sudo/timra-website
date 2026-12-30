@@ -37,12 +37,12 @@ export const services = [
   },
 ];
 
-export const workflowSprintPrice = 'US$450';
+export const workflowSprintPrice = 'US$149–$299';
 
 export const markets = [
   {
     slug: 'south-africa', name: 'South Africa',
-    description: 'Workflow automation for South African service businesses, from WhatsApp enquiries to booking and invoice follow-up. Fixed-scope sprint at US$450.',
+    description: 'Workflow automation for South African service businesses, from WhatsApp enquiries to booking and invoice follow-up. A custom workflow with launch pricing of US$149–$299, depending on scope.',
     intro: 'Spend less time moving enquiries, bookings and invoices between tools.',
     advice: [
       ['Bring WhatsApp and web enquiries into one queue', 'Agree what to hand over, how to spot duplicates and when a person should reply.'],
@@ -53,7 +53,7 @@ export const markets = [
   },
   {
     slug: 'united-kingdom', name: 'the UK', label: 'United Kingdom',
-    description: 'Workflow automation for UK service businesses. Test and build one admin process for a fixed US$450 sprint.',
+    description: 'Workflow automation for UK service businesses. Build one admin workflow with launch pricing of US$149–$299, depending on scope.',
     intro: 'Make invoice follow-up, inbox triage and client handovers more predictable.',
     advice: [
       ['Route invoice disputes before reminders go out', 'Check terms, partial payments and disputes before sending reminders.'],
@@ -64,7 +64,7 @@ export const markets = [
   },
   {
     slug: 'united-states', name: 'the US', label: 'United States',
-    description: 'Workflow automation for US small businesses. Fix one repetitive lead, scheduling or onboarding workflow in a fixed US$450 sprint.',
+    description: 'Workflow automation for US small businesses. Build a lead, scheduling or onboarding workflow with launch pricing of US$149–$299, depending on scope.',
     intro: 'Connect web enquiries, scheduling and client intake.',
     advice: [
       ['Test the handoff for all the time zones you serve', 'Show the right local time and assign after-hours requests.'],
@@ -83,3 +83,4 @@ export const articles = readdirSync(insightsDirectory)
 export const articlePath = (slug) => '/insights/' + slug + '/';
 export const servicePath = (slug) => '/services/' + slug + '/';
 export const marketPath = (slug) => '/markets/' + slug + '/';
+
