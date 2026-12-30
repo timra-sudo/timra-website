@@ -239,3 +239,14 @@
 .package-card button:disabled { cursor:not-allowed; opacity:.72; }
 .package-card button:disabled:hover { transform:none; }
 #pricing .package-card :focus-visible { outline-color:var(--lime); }
+
+/* Give the price a clear place in the decision hierarchy. */
+.package-section .package-start { font-size:clamp(21px,2vw,29px); line-height:1.15; letter-spacing:-.045em; font-weight:700; margin:14px 0; }
+@media(min-width:1200px){
+  #packages .package-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .package-section .package-card { padding:22px; }
+  .package-section .package-card h3 { min-height:2.45em; }
+  .package-section .package-card h3+p { min-height:4.35em; }
+  .package-section .package-start { font-size:clamp(20px,1.65vw,27px); }
+  .package-section .package-card .button { padding-inline:12px; }
+}

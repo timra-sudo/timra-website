@@ -175,7 +175,7 @@ export function htmlHead(page, settings) {
     ${page.path === '/' ? '<link rel="stylesheet" href="/assets/campaign-proof.css">' : ''}
     ${['/', '/results/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/production-results.css">' : ''}
     ${page.motionStyles ? '<link rel="stylesheet" href="/home-animation.css">' : ''}
-    ${['/', '/pricing/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/system-difference.css?v=connected-team-1">' : ''}
+    ${['/', '/pricing/'].includes(page.path) ? '<link rel="stylesheet" href="/assets/system-difference.css?v=connected-team-2">' : ''}
     <link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
     ${settings.hasOfficialOrigin && !is404 && !page.noindex ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>` : ''}
   `;
