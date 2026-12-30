@@ -99,7 +99,7 @@ export const pricingPage = {
   heroLink: `<div class="actions package-hero-actions">${link('#packages', 'Explore My Options', 'button primary')}${bookingLink('Discuss My Project', 'text-link')}</div>`,
   render: (page) => `${intro(page, 'Simple, clear pricing')}
     <section class="section package-section" id="packages" aria-labelledby="packages-title"><div class="container">
-      <div class="section-head"><h2 id="packages-title">Launch pricing</h2><p>Prices are in USD. Paid builds are one-time implementation fees; your final quote depends on the scope and complexity. Third-party subscriptions and usage costs may be separate. Optional ongoing support is quoted separately.</p></div>
+      <div class="section-head"><h2 id="packages-title">Launch pricing</h2></div>
       ${packageCards(false)}
     </div></section>
     <section class="section package-comparison" aria-labelledby="comparison-title"><div class="container">
